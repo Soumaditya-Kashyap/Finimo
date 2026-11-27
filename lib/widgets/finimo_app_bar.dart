@@ -28,36 +28,15 @@ class FinimoAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // FINIMO logo + neon green dot
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'FINIMO',
-                style: AppTypography.headlineSm(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ).copyWith(
-                  letterSpacing: -0.5,
-                ),
-              ),
-              const SizedBox(width: 5),
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: AppColors.primaryFixed,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primaryFixed.withValues(alpha: 0.8),
-                      blurRadius: 8,
-                      spreadRadius: 1,
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          // FINIMO wordmark logo
+          Text(
+            'FINIMO',
+            style: AppTypography.headlineSm(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w700,
+            ).copyWith(
+              letterSpacing: -0.5,
+            ),
           ),
 
           // Action icons: Notification Bell & Profile Avatar
