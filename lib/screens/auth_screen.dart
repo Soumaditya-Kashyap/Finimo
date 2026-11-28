@@ -5,7 +5,6 @@ import '../services/home_repository.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../widgets/auth_text_field.dart';
-import '../widgets/forgot_password_sheet.dart';
 import 'main_navigation_shell.dart';
 
 enum AuthMode { login, signup }
@@ -323,37 +322,55 @@ class _AuthScreenState extends State<AuthScreen> {
 
               const SizedBox(height: 16),
 
-              // Forgot Password link below Log In
+              // Forgot Password link below Log In (Coming Soon)
               Center(
                 child: GestureDetector(
-                  onTap: () async {
-                    final messenger = ScaffoldMessenger.of(context);
-                    final successMessage = await ForgotPasswordSheet.show(
-                      context,
-                      authRepository: widget.authRepository,
-                      initialEmail: _emailController.text.trim(),
-                    );
-                    if (!mounted || successMessage == null) return;
-                    _passwordController.clear();
-                    messenger.showSnackBar(
-                      SnackBar(
-                        content: Text(successMessage),
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Forgot Password is coming soon.'),
                         backgroundColor: AppColors.surface03,
-                        duration: const Duration(seconds: 4),
+                        duration: Duration(seconds: 2),
                       ),
                     );
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                         vertical: 4, horizontal: 8),
-                    child: Text(
-                      'Forgot Password?',
-                      style: AppTypography.caption(
-                        color: AppColors.textMuted,
-                      ).copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Forgot Password?',
+                          style: AppTypography.caption(
+                            color: AppColors.textMuted,
+                          ).copyWith(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF1B1B22),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.08),
+                            ),
+                          ),
+                          child: Text(
+                            'COMING SOON',
+                            style: AppTypography.labelSm(
+                              color: AppColors.textMuted,
+                              fontWeight: FontWeight.w700,
+                            ).copyWith(fontSize: 9, letterSpacing: 0.6),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -392,15 +409,25 @@ class _AuthScreenState extends State<AuthScreen> {
 
               const SizedBox(height: 16),
 
-              // FaceID & TouchID Button
+              // FaceID & TouchID Button (Coming Soon)
               GestureDetector(
-                onTap: _handleSubmit,
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Biometric login (FaceID & TouchID) is coming soon.',
+                      ),
+                      backgroundColor: AppColors.surface03,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                },
                 child: Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFF141419),
+                    color: const Color(0xFF141419).withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.06),
+                      color: Colors.white.withValues(alpha: 0.05),
                     ),
                   ),
                   padding: const EdgeInsets.symmetric(
@@ -416,10 +443,10 @@ class _AuthScreenState extends State<AuthScreen> {
                           color: const Color(0xFF1B1B22),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.fingerprint_rounded,
                           size: 22,
-                          color: AppColors.primaryFixed,
+                          color: AppColors.primaryFixed.withValues(alpha: 0.5),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -427,25 +454,13 @@ class _AuthScreenState extends State<AuthScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              children: [
-                                Text(
-                                  'FaceID & TouchID',
-                                  style: AppTypography.bodyMd(
-                                    color: AppColors.textPrimary,
-                                    fontWeight: FontWeight.w600,
-                                  ).copyWith(fontSize: 14),
-                                ),
-                                const SizedBox(width: 6),
-                                Container(
-                                  width: 6,
-                                  height: 6,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.primaryFixed,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              ],
+                            Text(
+                              'FaceID & TouchID',
+                              style: AppTypography.bodyMd(
+                                color: AppColors.textPrimary
+                                    .withValues(alpha: 0.75),
+                                fontWeight: FontWeight.w600,
+                              ).copyWith(fontSize: 14),
                             ),
                             const SizedBox(height: 2),
                             Text(
@@ -457,10 +472,25 @@ class _AuthScreenState extends State<AuthScreen> {
                           ],
                         ),
                       ),
-                      const Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.textMuted,
-                        size: 20,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1B1B22),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.08),
+                          ),
+                        ),
+                        child: Text(
+                          'COMING SOON',
+                          style: AppTypography.labelSm(
+                            color: AppColors.textMuted,
+                            fontWeight: FontWeight.w700,
+                          ).copyWith(fontSize: 9, letterSpacing: 0.6),
+                        ),
                       ),
                     ],
                   ),
