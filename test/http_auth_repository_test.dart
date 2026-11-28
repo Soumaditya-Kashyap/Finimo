@@ -262,6 +262,94 @@ void main() {
       expect(session!.fullName, 'Arjun Mehta');
       expect(await tokenStorage.hasValidSession(), isTrue);
     });
+
+    test('requestPasswordReset posts email to forgot-password without auth', () async {
+      FlutterSecureStorage.setMockInitialValues({});
+      final tokenStorage = TokenStorage();
+      String? capturedPath;
+      String? capturedAuthHeader;
+      Map<String, dynamic>? capturedBody;
+
+      final mockClient = MockClient((request) async {
+        capturedPath = request.url.path;
+        capturedAuthHeader = request.headers['Authorization'];
+        capturedBody = jsonDecode(request.body) as Map<String, dynamic>;
+        return http.Response(
+          jsonEncode({
+            'message':
+                'If an account with that email exists, password reset instructions have been sent.',
+          }),
+          200,
+        );
+      });
+
+      final apiClient = ApiClient(tokenStorage: tokenStorage, httpClient: mockClient);
+      final repo = HttpAuthRepository(apiClient: apiClient, tokenStorage: tokenStorage);
+
+      final msg = await repo.requestPasswordReset(email: '  user@example.com ');
+      expect(capturedPath, '/api/v1/auth/forgot-password');
+      expect(capturedAuthHeader, isNull);
+      expect(capturedBody?['email'], 'user@example.com');
+      expect(msg, contains('password reset instructions'));
+    });
+
+    test('confirmPasswordReset posts token and new_password and handles 400 error', () async {
+      FlutterSecureStorage.setMockInitialValues({});
+      final tokenStorage = TokenStorage();
+
+      final successClient = MockClient((request) async {
+        expect(request.url.path, '/api/v1/auth/reset-password');
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        expect(body['token'], 'valid-token-123');
+        expect(body['new_password'], 'NewSecurePassword@12345');
+        return http.Response(
+          jsonEncode({
+            'message':
+                'Password reset successfully. You can now log in with your new password.',
+          }),
+          200,
+        );
+      });
+
+      final repo = HttpAuthRepository(
+        apiClient: ApiClient(tokenStorage: tokenStorage, httpClient: successClient),
+        tokenStorage: tokenStorage,
+      );
+      final okMsg = await repo.confirmPasswordReset(
+        token: ' valid-token-123 ',
+        newPassword: 'NewSecurePassword@12345',
+      );
+      expect(okMsg, contains('Password reset successfully'));
+
+      final errorClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'error': {
+              'code': 'AUTH_INVALID_TOKEN',
+              'message': 'Invalid or expired password reset token',
+              'details': null,
+            },
+          }),
+          400,
+        );
+      });
+
+      final errorRepo = HttpAuthRepository(
+        apiClient: ApiClient(tokenStorage: tokenStorage, httpClient: errorClient),
+        tokenStorage: tokenStorage,
+      );
+      expect(
+        () => errorRepo.confirmPasswordReset(
+          token: 'expired-token',
+          newPassword: 'NewSecurePassword@12345',
+        ),
+        throwsA(
+          isA<ApiException>()
+              .having((e) => e.statusCode, 'statusCode', 400)
+              .having((e) => e.message, 'message', 'Invalid or expired password reset token'),
+        ),
+      );
+    });
   });
 }
 

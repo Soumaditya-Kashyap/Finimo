@@ -239,6 +239,40 @@ class HttpAuthRepository implements AuthRepository {
     }
   }
 
+  @override
+  Future<String> requestPasswordReset({required String email}) async {
+    final response = await apiClient.post(
+      ApiConfig.forgotPassword,
+      body: {'email': email.trim()},
+      requiresAuth: false,
+    );
+
+    if (response is Map<String, dynamic> && response['message'] != null) {
+      return response['message'].toString();
+    }
+    return 'If an account with that email exists, password reset instructions have been sent.';
+  }
+
+  @override
+  Future<String> confirmPasswordReset({
+    required String token,
+    required String newPassword,
+  }) async {
+    final response = await apiClient.post(
+      ApiConfig.resetPassword,
+      body: {
+        'token': token.trim(),
+        'new_password': newPassword,
+      },
+      requiresAuth: false,
+    );
+
+    if (response is Map<String, dynamic> && response['message'] != null) {
+      return response['message'].toString();
+    }
+    return 'Password reset successfully. You can now log in with your new password.';
+  }
+
   void _persistFamilyContext(Map<String, dynamic> response) {
     if (response['family'] is Map<String, dynamic>) {
       final family = response['family'] as Map<String, dynamic>;

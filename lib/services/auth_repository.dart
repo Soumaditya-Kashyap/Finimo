@@ -20,6 +20,11 @@ abstract class AuthRepository {
     required String currentPassword,
     required String newPassword,
   });
+  Future<String> requestPasswordReset({required String email});
+  Future<String> confirmPasswordReset({
+    required String token,
+    required String newPassword,
+  });
 }
 
 class MockAuthRepository implements AuthRepository {
@@ -115,5 +120,20 @@ class MockAuthRepository implements AuthRepository {
     required String newPassword,
   }) async {
     await Future.delayed(const Duration(milliseconds: 300));
+  }
+
+  @override
+  Future<String> requestPasswordReset({required String email}) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    return 'If an account with that email exists, password reset instructions have been sent.';
+  }
+
+  @override
+  Future<String> confirmPasswordReset({
+    required String token,
+    required String newPassword,
+  }) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    return 'Password reset successfully. You can now log in with your new password.';
   }
 }

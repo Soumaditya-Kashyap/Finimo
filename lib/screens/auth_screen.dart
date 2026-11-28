@@ -5,6 +5,7 @@ import '../services/home_repository.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../widgets/auth_text_field.dart';
+import '../widgets/forgot_password_sheet.dart';
 import 'main_navigation_shell.dart';
 
 enum AuthMode { login, signup }
@@ -325,11 +326,20 @@ class _AuthScreenState extends State<AuthScreen> {
               // Forgot Password link below Log In
               Center(
                 child: GestureDetector(
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Password reset link sent to your email'),
-                        duration: Duration(seconds: 2),
+                  onTap: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    final successMessage = await ForgotPasswordSheet.show(
+                      context,
+                      authRepository: widget.authRepository,
+                      initialEmail: _emailController.text.trim(),
+                    );
+                    if (!mounted || successMessage == null) return;
+                    _passwordController.clear();
+                    messenger.showSnackBar(
+                      SnackBar(
+                        content: Text(successMessage),
+                        backgroundColor: AppColors.surface03,
+                        duration: const Duration(seconds: 4),
                       ),
                     );
                   },

@@ -33,6 +33,8 @@ class ApiConfig {
   static const String logout = '$apiVersion/auth/logout';
   static const String logoutAll = '$apiVersion/auth/logout-all';
   static const String changePassword = '$apiVersion/auth/change-password';
+  static const String forgotPassword = '$apiVersion/auth/forgot-password';
+  static const String resetPassword = '$apiVersion/auth/reset-password';
   static const String me = '$apiVersion/auth/me';
 
   // -------------------------------------------------------------
