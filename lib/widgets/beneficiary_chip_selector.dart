@@ -9,7 +9,7 @@ class BeneficiaryChipSelector extends StatelessWidget {
   final ValueChanged<String?> onSelected;
   final String title;
   final String subtitle;
-  final Color activeColor;
+  final Color? activeColor;
 
   const BeneficiaryChipSelector({
     super.key,
@@ -18,7 +18,7 @@ class BeneficiaryChipSelector extends StatelessWidget {
     required this.onSelected,
     this.title = 'Spent For (Whom?)',
     this.subtitle = 'Full Share',
-    this.activeColor = AppColors.tertiaryFixed,
+    this.activeColor,
   });
 
   @override
@@ -33,14 +33,14 @@ class BeneficiaryChipSelector extends StatelessWidget {
             Text(
               title,
               style: AppTypography.labelMd(
-                color: AppColors.textMuted,
+                color: AppColors.of(context).textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
             Text(
               subtitle,
               style: AppTypography.labelSm(
-                color: activeColor,
+                color: (activeColor ?? AppColors.of(context).tertiaryFixed),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -56,8 +56,7 @@ class BeneficiaryChipSelector extends StatelessWidget {
           child: Row(
             children: [
               // 1. Entire Family Chip (null member ID)
-              _buildChip(
-                label: 'Entire Family',
+              _buildChip(context, label: 'Entire Family',
                 isEntireFamily: true,
                 isSelected: selectedBeneficiaryMemberId == null,
                 onTap: () => onSelected(null),
@@ -66,8 +65,7 @@ class BeneficiaryChipSelector extends StatelessWidget {
               // 2. Dynamic Family Members
               for (final member in members) ...[
                 const SizedBox(width: 8),
-                _buildChip(
-                  label: member.name,
+                _buildChip(context, label: member.name,
                   isEntireFamily: false,
                   isSelected: selectedBeneficiaryMemberId == member.id,
                   onTap: () => onSelected(member.id),
@@ -80,7 +78,7 @@ class BeneficiaryChipSelector extends StatelessWidget {
     );
   }
 
-  Widget _buildChip({
+  Widget _buildChip(BuildContext context, {
     required String label,
     required bool isEntireFamily,
     required bool isSelected,
@@ -93,16 +91,16 @@ class BeneficiaryChipSelector extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.surface02 : AppColors.surface01,
+          color: isSelected ? AppColors.of(context).surface02 : AppColors.of(context).surface01,
           borderRadius: BorderRadius.circular(9999),
           border: Border.all(
-            color: isSelected ? activeColor : AppColors.ghostBorder,
+            color: isSelected ? (activeColor ?? AppColors.of(context).tertiaryFixed) : AppColors.of(context).ghostBorder,
             width: 1,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: activeColor.withValues(alpha: 0.18),
+                    color: (activeColor ?? AppColors.of(context).tertiaryFixed).withValues(alpha: 0.18),
                     blurRadius: 12,
                   ),
                 ]
@@ -115,7 +113,7 @@ class BeneficiaryChipSelector extends StatelessWidget {
               Icon(
                 Icons.group_rounded,
                 size: 16,
-                color: isSelected ? activeColor : AppColors.textMuted,
+                color: isSelected ? (activeColor ?? AppColors.of(context).tertiaryFixed) : AppColors.of(context).textMuted,
               )
             else
               Container(
@@ -123,14 +121,14 @@ class BeneficiaryChipSelector extends StatelessWidget {
                 height: 6,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: isSelected ? activeColor : AppColors.surface03,
+                  color: isSelected ? (activeColor ?? AppColors.of(context).tertiaryFixed) : AppColors.of(context).surface03,
                 ),
               ),
             const SizedBox(width: 6),
             Text(
               label,
               style: AppTypography.labelMd(
-                color: isSelected ? activeColor : AppColors.textMuted,
+                color: isSelected ? (activeColor ?? AppColors.of(context).tertiaryFixed) : AppColors.of(context).textMuted,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),

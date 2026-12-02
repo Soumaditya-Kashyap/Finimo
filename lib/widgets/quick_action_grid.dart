@@ -25,20 +25,18 @@ class QuickActionGrid extends StatelessWidget {
           children: [
             // Expense Button
             Expanded(
-              child: _buildExpenseButton(
-                onTap: onExpenseTap,
+              child: _buildExpenseButton(context, onTap: onExpenseTap,
               ),
             ),
             const SizedBox(width: 10),
             // Income Button
             Expanded(
-              child: _buildSecondaryButton(
-                title: 'Income',
+              child: _buildSecondaryButton(context, title: 'Income',
                 subtitle: 'Salary & Inflow',
-                subtitleColor: AppColors.textMuted,
+                subtitleColor: AppColors.of(context).textMuted,
                 icon: Icons.south_west_rounded,
-                iconColor: AppColors.primaryFixed,
-                iconBgColor: AppColors.surface03,
+                iconColor: AppColors.of(context).primaryFixed,
+                iconBgColor: AppColors.of(context).surface03,
                 onTap: onIncomeTap,
               ),
             ),
@@ -51,26 +49,24 @@ class QuickActionGrid extends StatelessWidget {
           children: [
             // Event Expense Button
             Expanded(
-              child: _buildSecondaryButton(
-                title: 'Event Expense',
+              child: _buildSecondaryButton(context, title: 'Event Expense',
                 subtitle: 'Festival & Trips',
-                subtitleColor: AppColors.secondary,
+                subtitleColor: AppColors.of(context).secondary,
                 icon: Icons.celebration_rounded,
-                iconColor: AppColors.secondary,
-                iconBgColor: AppColors.purpleSubtle,
+                iconColor: AppColors.of(context).secondary,
+                iconBgColor: AppColors.of(context).purpleSubtle,
                 onTap: onEventBillTap,
               ),
             ),
             const SizedBox(width: 10),
             // Policy Button
             Expanded(
-              child: _buildSecondaryButton(
-                title: 'Policy',
+              child: _buildSecondaryButton(context, title: 'Policy',
                 subtitle: 'Term & Health',
-                subtitleColor: AppColors.tertiaryFixed,
+                subtitleColor: AppColors.of(context).tertiaryFixed,
                 icon: Icons.shield_outlined,
-                iconColor: AppColors.tertiaryFixed,
-                iconBgColor: AppColors.surface03,
+                iconColor: AppColors.of(context).tertiaryFixed,
+                iconBgColor: AppColors.of(context).surface03,
                 onTap: onPolicyTap,
               ),
             ),
@@ -81,18 +77,18 @@ class QuickActionGrid extends StatelessWidget {
   }
 
   // Primary Kinetic Action Button: Electric Lime
-  Widget _buildExpenseButton({required VoidCallback? onTap}) {
+  Widget _buildExpenseButton(BuildContext context, {required VoidCallback? onTap}) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         decoration: BoxDecoration(
-          color: AppColors.primaryFixed,
+          color: AppColors.of(context).primaryFixed,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryFixed.withValues(alpha: 0.22),
+              color: AppColors.of(context).primaryFixed.withValues(alpha: 0.22),
               blurRadius: 20,
               offset: const Offset(0, 4),
             ),
@@ -110,7 +106,7 @@ class QuickActionGrid extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.headlineSm(
-                      color: AppColors.canvasBase,
+                      color: AppColors.of(context).onPrimaryFixed,
                       fontWeight: FontWeight.w700,
                     ).copyWith(
                       fontSize: 16,
@@ -122,7 +118,7 @@ class QuickActionGrid extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelSm(
-                      color: AppColors.canvasBase.withValues(alpha: 0.8),
+                      color: AppColors.of(context).onPrimaryFixed.withValues(alpha: 0.8),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -133,13 +129,13 @@ class QuickActionGrid extends StatelessWidget {
             Container(
               width: 34,
               height: 34,
-              decoration: const BoxDecoration(
-                color: AppColors.canvasBase,
+              decoration: BoxDecoration(
+                color: AppColors.of(context).onPrimaryFixed,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.add_rounded,
-                color: AppColors.primaryFixed,
+                color: AppColors.of(context).primaryFixed,
                 size: 20,
               ),
             ),
@@ -149,7 +145,7 @@ class QuickActionGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildSecondaryButton({
+  Widget _buildSecondaryButton(BuildContext context, {
     required String title,
     required String subtitle,
     required Color subtitleColor,
@@ -164,9 +160,9 @@ class QuickActionGrid extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         decoration: BoxDecoration(
-          color: AppColors.surface02,
+          color: AppColors.of(context).surface02,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.ghostBorder, width: 1),
+          border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
         ),
         child: Row(
           children: [
@@ -180,7 +176,7 @@ class QuickActionGrid extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ).copyWith(
                       fontSize: 16,

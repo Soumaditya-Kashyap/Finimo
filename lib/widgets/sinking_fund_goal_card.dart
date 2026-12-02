@@ -22,9 +22,9 @@ class SinkingFundGoalCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
       ),
       child: Column(
         children: [
@@ -63,8 +63,8 @@ class SinkingFundGoalCard extends StatelessWidget {
                       gradient: RadialGradient(
                         colors: [
                           goal.isSecondaryPurple
-                              ? AppColors.secondaryContainer.withValues(alpha: 0.3)
-                              : AppColors.tertiaryFixed.withValues(alpha: 0.2),
+                              ? AppColors.of(context).secondaryContainer.withValues(alpha: 0.3)
+                              : AppColors.of(context).tertiaryFixed.withValues(alpha: 0.2),
                           Colors.transparent,
                         ],
                       ),
@@ -79,8 +79,8 @@ class SinkingFundGoalCard extends StatelessWidget {
                         ? Icons.celebration_rounded
                         : Icons.flight_takeoff_rounded,
                     color: goal.isSecondaryPurple
-                        ? AppColors.secondary.withValues(alpha: 0.25)
-                        : AppColors.tertiaryFixed.withValues(alpha: 0.25),
+                        ? AppColors.of(context).secondary.withValues(alpha: 0.25)
+                        : AppColors.of(context).tertiaryFixed.withValues(alpha: 0.25),
                     size: 48,
                   ),
                 ),
@@ -96,7 +96,7 @@ class SinkingFundGoalCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: AppColors.surface02.withValues(alpha: 0.85),
+                          color: AppColors.of(context).surface02.withValues(alpha: 0.85),
                           borderRadius: BorderRadius.circular(9999),
                         ),
                         child: Row(
@@ -108,14 +108,14 @@ class SinkingFundGoalCard extends StatelessWidget {
                                   : Icons.flight_takeoff_rounded,
                               size: 15,
                               color: goal.isSecondaryPurple
-                                  ? AppColors.secondary
-                                  : AppColors.tertiaryFixed,
+                                  ? AppColors.of(context).secondary
+                                  : AppColors.of(context).tertiaryFixed,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               goal.title.toUpperCase(),
                               style: AppTypography.labelSm(
-                                color: AppColors.textPrimary,
+                                color: AppColors.of(context).textPrimary,
                                 fontWeight: FontWeight.w700,
                               ).copyWith(
                                 fontSize: 10,
@@ -128,15 +128,15 @@ class SinkingFundGoalCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
-                          color: AppColors.surface02.withValues(alpha: 0.9),
+                          color: AppColors.of(context).surface02.withValues(alpha: 0.9),
                           borderRadius: BorderRadius.circular(9999),
                         ),
                         child: Text(
                           '${goal.percentage.toStringAsFixed(goal.percentage % 1 == 0 ? 0 : 1)}%',
                           style: AppTypography.labelSm(
                             color: goal.isSecondaryPurple
-                                ? AppColors.secondary
-                                : AppColors.tertiaryFixed,
+                                ? AppColors.of(context).secondary
+                                : AppColors.of(context).tertiaryFixed,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -161,7 +161,7 @@ class SinkingFundGoalCard extends StatelessWidget {
                   Text(
                     CurrencyFormatter.formatInr(goal.currentAmount),
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 18),
                   ),
@@ -170,7 +170,7 @@ class SinkingFundGoalCard extends StatelessWidget {
                     goal.isSecondaryPurple
                         ? 'of ${CurrencyFormatter.formatInr(goal.targetGoal)} target'
                         : 'saved of ${CurrencyFormatter.formatInr(goal.targetGoal)} goal',
-                    style: AppTypography.bodySm(color: AppColors.textMuted),
+                    style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                   ),
                 ],
               ),
@@ -181,9 +181,9 @@ class SinkingFundGoalCard extends StatelessWidget {
                   final isLime = initial == 'A';
                   final isCyan = initial == 'F';
                   final bg = isLime
-                      ? AppColors.primaryFixed
-                      : (isCyan ? AppColors.tertiaryFixed : AppColors.surface02);
-                  final textCol = isLime || isCyan ? AppColors.canvasBase : AppColors.textPrimary;
+                      ? AppColors.limeText(context)
+                      : (isCyan ? AppColors.of(context).tertiaryFixed : AppColors.of(context).surface02);
+                  final textCol = isLime || isCyan ? AppColors.of(context).canvasBase : AppColors.of(context).textPrimary;
 
                   return Container(
                     margin: const EdgeInsets.only(left: 3),
@@ -192,7 +192,7 @@ class SinkingFundGoalCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: bg,
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.canvasBase, width: 1.5),
+                      border: Border.all(color: AppColors.of(context).canvasBase, width: 1.5),
                     ),
                     child: Center(
                       child: Text(
@@ -217,7 +217,7 @@ class SinkingFundGoalCard extends StatelessWidget {
             width: double.infinity,
             height: 8,
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(9999),
             ),
             child: FractionallySizedBox(
@@ -229,19 +229,19 @@ class SinkingFundGoalCard extends StatelessWidget {
                   gradient: LinearGradient(
                     colors: goal.isSecondaryPurple
                         ? [
-                            AppColors.secondary,
-                            AppColors.primaryFixed,
+                            AppColors.of(context).secondary,
+                            AppColors.limeText(context),
                           ]
                         : [
-                            AppColors.tertiaryFixed,
-                            AppColors.primaryFixed,
+                            AppColors.of(context).tertiaryFixed,
+                            AppColors.limeText(context),
                           ],
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: (goal.isSecondaryPurple
-                              ? AppColors.secondary
-                              : AppColors.tertiaryFixed)
+                              ? AppColors.of(context).secondary
+                              : AppColors.of(context).tertiaryFixed)
                           .withValues(alpha: 0.35),
                       blurRadius: 8,
                     ),
@@ -259,14 +259,14 @@ class SinkingFundGoalCard extends StatelessWidget {
             children: [
               Text(
                 goal.neededText,
-                style: AppTypography.bodySm(color: AppColors.textMuted),
+                style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
               ),
               Text(
                 goal.paceStatus,
                 style: AppTypography.bodySm(
                   color: goal.isSecondaryPurple
-                      ? AppColors.primaryFixed
-                      : AppColors.tertiaryFixed,
+                      ? AppColors.limeText(context)
+                      : AppColors.of(context).tertiaryFixed,
                 ).copyWith(
                   fontWeight: FontWeight.w600,
                 ),

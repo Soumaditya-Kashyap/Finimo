@@ -27,16 +27,16 @@ class AmountKeypadDisplay extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.ghostBorder, width: 1),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
       ),
       child: Column(
         children: [
           Text(
             'TRANSACTION VALUE',
             style: AppTypography.labelSm(
-              color: AppColors.textMuted,
+              color: AppColors.of(context).textMuted,
               fontWeight: FontWeight.w700,
             ).copyWith(
               letterSpacing: 1.2,
@@ -53,7 +53,7 @@ class AmountKeypadDisplay extends StatelessWidget {
                 Text(
                   '₹',
                   style: AppTypography.displayLg(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                   ).copyWith(
                     fontSize: 38,
                     fontWeight: FontWeight.w700,
@@ -75,18 +75,18 @@ class AmountKeypadDisplay extends StatelessWidget {
                       textInputAction: TextInputAction.done,
                       textAlign: TextAlign.left,
                       style: AppTypography.displayLg(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                       ).copyWith(
                         fontSize: 38,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -1.0,
                       ),
-                      cursorColor: AppColors.primaryFixed,
+                      cursorColor: AppColors.limeText(context),
                       decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: '0.00',
                         hintStyle: AppTypography.displayLg(
-                          color: AppColors.textMuted.withValues(alpha: 0.35),
+                          color: AppColors.of(context).textMuted.withValues(alpha: 0.35),
                         ).copyWith(
                           fontSize: 38,
                           fontWeight: FontWeight.w700,
@@ -113,11 +113,11 @@ class AmountKeypadDisplay extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildPresetPill('+₹100', () => onPresetAdd(100)),
+              _buildPresetPill(context, '+₹100', () => onPresetAdd(100)),
               const SizedBox(width: 8),
-              _buildPresetPill('+₹500', () => onPresetAdd(500)),
+              _buildPresetPill(context, '+₹500', () => onPresetAdd(500)),
               const SizedBox(width: 8),
-              _buildPresetPill('+₹2,000', () => onPresetAdd(2000)),
+              _buildPresetPill(context, '+₹2,000', () => onPresetAdd(2000)),
               const SizedBox(width: 8),
               InkWell(
                 onTap: onClear,
@@ -126,13 +126,13 @@ class AmountKeypadDisplay extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppColors.surface02,
+                    color: AppColors.of(context).surface02,
                     borderRadius: BorderRadius.circular(9999),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.backspace_outlined,
                     size: 15,
-                    color: AppColors.dangerCoral,
+                    color: AppColors.of(context).dangerCoral,
                   ),
                 ),
               ),
@@ -143,20 +143,20 @@ class AmountKeypadDisplay extends StatelessWidget {
     );
   }
 
-  Widget _buildPresetPill(String text, VoidCallback onTap) {
+  Widget _buildPresetPill(BuildContext context, String text, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(9999),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: AppColors.surface02,
+          color: AppColors.of(context).surface02,
           borderRadius: BorderRadius.circular(9999),
         ),
         child: Text(
           text,
           style: AppTypography.labelSm(
-            color: AppColors.textPrimary,
+            color: AppColors.of(context).textPrimary,
             fontWeight: FontWeight.w600,
           ),
         ),

@@ -20,7 +20,7 @@ class EventHeroVolumeCard extends StatelessWidget {
         color: const Color(0xFF140F1D), // Dark purple atmospheric container
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppColors.secondary.withValues(alpha: 0.18),
+          color: AppColors.of(context).secondary.withValues(alpha: 0.18),
           width: 1,
         ),
         boxShadow: [
@@ -68,11 +68,11 @@ class EventHeroVolumeCard extends StatelessWidget {
                           width: 8,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: AppColors.secondary,
+                            color: AppColors.of(context).secondary,
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.secondary.withValues(alpha: 0.9),
+                                color: AppColors.of(context).secondary.withValues(alpha: 0.9),
                                 blurRadius: 8,
                                 spreadRadius: 1,
                               ),
@@ -82,9 +82,9 @@ class EventHeroVolumeCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(
                           detail.poolTag,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'SpaceGrotesk',
-                            color: AppColors.secondary,
+                            color: AppColors.of(context).secondary,
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.8,
@@ -95,7 +95,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                     Text(
                       detail.poolSubtype,
                       style: AppTypography.caption(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                       ).copyWith(
                         fontSize: 10,
                         letterSpacing: 1.0,
@@ -111,7 +111,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                 Text(
                   'TOTAL EVENT SPEND',
                   style: AppTypography.caption(
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                   ).copyWith(
                     fontSize: 11,
                     letterSpacing: 1.2,
@@ -128,7 +128,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                     Text(
                       CurrencyFormatter.format(detail.totalSunkVolume),
                       style: AppTypography.displayLg(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                       ).copyWith(
                         fontSize: 34,
                         fontWeight: FontWeight.w700,
@@ -138,9 +138,9 @@ class EventHeroVolumeCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       'INR',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'SpaceGrotesk',
-                        color: AppColors.secondary,
+                        color: AppColors.of(context).secondary,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
@@ -154,22 +154,22 @@ class EventHeroVolumeCard extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     style: AppTypography.bodySm(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ).copyWith(fontSize: 13),
                     children: [
                       const TextSpan(text: 'Spent of '),
                       TextSpan(
                         text: CurrencyFormatter.format(detail.budgetCap),
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
+                        style: TextStyle(
+                          color: AppColors.of(context).textPrimary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const TextSpan(text: ' Budget Cap '),
                       TextSpan(
                         text: '(${detail.spentPercentage.toStringAsFixed(1)}%)',
-                        style: const TextStyle(
-                          color: AppColors.secondary,
+                        style: TextStyle(
+                          color: AppColors.of(context).secondary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -207,7 +207,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primaryFixed.withValues(alpha: 0.6),
+                                color: AppColors.limeText(context).withValues(alpha: 0.6),
                                 blurRadius: 8,
                                 spreadRadius: 0.5,
                               ),
@@ -229,7 +229,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                     color: const Color(0xFF0D0A13),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.04),
+                      color: AppColors.of(context).ghostBorder,
                     ),
                   ),
                   child: Row(
@@ -243,7 +243,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               'REMAINING',
                               style: AppTypography.caption(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                               ).copyWith(
                                 fontSize: 9,
                                 letterSpacing: 0.8,
@@ -277,7 +277,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               'MEMBERS',
                               style: AppTypography.caption(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                               ).copyWith(
                                 fontSize: 9,
                                 letterSpacing: 0.8,
@@ -290,7 +290,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                                 Text(
                                   '${detail.activeMembersCount}',
                                   style: AppTypography.headlineSm(
-                                    color: AppColors.textPrimary,
+                                    color: AppColors.of(context).textPrimary,
                                     fontWeight: FontWeight.w700,
                                   ).copyWith(fontSize: 16),
                                 ),
@@ -316,7 +316,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               'Active sync',
                               style: AppTypography.caption(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                               ).copyWith(fontSize: 10),
                             ),
                           ],
@@ -331,7 +331,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               'DAILY AVG',
                               style: AppTypography.caption(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                               ).copyWith(
                                 fontSize: 9,
                                 letterSpacing: 0.8,
@@ -342,7 +342,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               '₹${detail.avgDailyBurn.toInt()}',
                               style: AppTypography.headlineSm(
-                                color: AppColors.textPrimary,
+                                color: AppColors.of(context).textPrimary,
                                 fontWeight: FontWeight.w700,
                               ).copyWith(fontSize: 16),
                             ),
@@ -350,7 +350,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               '/ day avg',
                               style: AppTypography.caption(
-                                color: AppColors.primaryFixed,
+                                color: AppColors.limeText(context),
                               ).copyWith(fontSize: 10),
                             ),
                           ],

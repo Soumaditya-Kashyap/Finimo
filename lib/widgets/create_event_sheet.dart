@@ -83,7 +83,7 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Event "$title" created successfully!'),
-            backgroundColor: AppColors.secondary,
+            backgroundColor: AppColors.of(context).secondary,
           ),
         );
       }
@@ -105,9 +105,9 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
       lastDate: DateTime(2030),
       builder: (context, child) => Theme(
         data: ThemeData.dark().copyWith(
-          colorScheme: const ColorScheme.dark(
-            primary: AppColors.secondary,
-            surface: AppColors.surface02,
+          colorScheme: ColorScheme.dark(
+            primary: AppColors.of(context).secondary,
+            surface: AppColors.of(context).surface02,
           ),
         ),
         child: child!,
@@ -126,9 +126,9 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
       lastDate: DateTime(2030),
       builder: (context, child) => Theme(
         data: ThemeData.dark().copyWith(
-          colorScheme: const ColorScheme.dark(
-            primary: AppColors.secondary,
-            surface: AppColors.surface02,
+          colorScheme: ColorScheme.dark(
+            primary: AppColors.of(context).secondary,
+            surface: AppColors.of(context).surface02,
           ),
         ),
         child: child!,
@@ -159,11 +159,11 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
       ),
       child: Container(
         padding: EdgeInsets.fromLTRB(20, 12, 20, effectiveBottom),
-        decoration: const BoxDecoration(
-          color: AppColors.canvasBase,
+        decoration: BoxDecoration(
+          color: AppColors.of(context).canvasBase,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           border: Border(
-            top: BorderSide(color: AppColors.ghostBorder, width: 1),
+            top: BorderSide(color: AppColors.of(context).ghostBorder, width: 1),
           ),
         ),
         child: SingleChildScrollView(
@@ -177,12 +177,12 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
                   width: 38,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.surface03,
+                    color: AppColors.of(context).surface03,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -195,13 +195,13 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
                           color: AppColors.secondaryContainer.withValues(alpha: 0.4),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.celebration_outlined, color: AppColors.secondary, size: 20),
+                        child: Icon(Icons.celebration_outlined, color: AppColors.of(context).secondary, size: 20),
                       ),
-                      const SizedBox(width: 10),
+                      SizedBox(width: 10),
                       Text(
                         'New Sinking Fund / Event',
                         style: AppTypography.headlineSm(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                           fontWeight: FontWeight.w700,
                         ).copyWith(fontSize: 18),
                       ),
@@ -209,85 +209,85 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded, color: AppColors.textMuted),
+                    icon: Icon(Icons.close_rounded, color: AppColors.of(context).textMuted),
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               if (_errorMessage != null) ...[
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.dangerCoral.withValues(alpha: 0.15),
+                    color: AppColors.of(context).dangerCoral.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline, color: AppColors.dangerCoral, size: 18),
-                      const SizedBox(width: 8),
+                      Icon(Icons.error_outline, color: AppColors.of(context).dangerCoral, size: 18),
+                      SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           _errorMessage!,
-                          style: const TextStyle(color: AppColors.dangerCoral, fontSize: 13),
+                          style: TextStyle(color: AppColors.of(context).dangerCoral, fontSize: 13),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
               ],
 
               // Event Title
-              Text('EVENT / SINKING FUND TITLE', style: AppTypography.labelSm(color: AppColors.textMuted)),
-              const SizedBox(height: 6),
+              Text('EVENT / SINKING FUND TITLE', style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
+              SizedBox(height: 6),
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface01,
+                  color: AppColors.of(context).surface01,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.ghostBorder),
+                  border: Border.all(color: AppColors.of(context).ghostBorder),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: TextField(
                   controller: _titleController,
-                  style: const TextStyle(color: AppColors.textPrimary),
-                  decoration: const InputDecoration(
+                  style: TextStyle(color: AppColors.of(context).textPrimary),
+                  decoration: InputDecoration(
                     hintText: 'e.g. Durga Puja 2026, Goa Family Trip',
-                    hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 14),
+                    hintStyle: TextStyle(color: AppColors.of(context).textMuted, fontSize: 14),
                     border: InputBorder.none,
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Budget Cap
-              Text('TOTAL BUDGET CAP (₹)', style: AppTypography.labelSm(color: AppColors.textMuted)),
-              const SizedBox(height: 6),
+              Text('TOTAL BUDGET CAP (₹)', style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
+              SizedBox(height: 6),
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface01,
+                  color: AppColors.of(context).surface01,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.ghostBorder),
+                  border: Border.all(color: AppColors.of(context).ghostBorder),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: TextField(
                   controller: _capController,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  style: const TextStyle(
-                    color: AppColors.secondary,
+                  style: TextStyle(
+                    color: AppColors.of(context).secondary,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     prefixText: '₹ ',
-                    prefixStyle: TextStyle(color: AppColors.secondary, fontSize: 20),
+                    prefixStyle: TextStyle(color: AppColors.of(context).secondary, fontSize: 20),
                     hintText: '10000',
-                    hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 18),
+                    hintStyle: TextStyle(color: AppColors.of(context).textMuted, fontSize: 18),
                     border: InputBorder.none,
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Dates Row
               Row(
@@ -296,23 +296,23 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('START DATE', style: AppTypography.labelSm(color: AppColors.textMuted)),
-                        const SizedBox(height: 6),
+                        Text('START DATE', style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
+                        SizedBox(height: 6),
                         InkWell(
                           onTap: _pickStartDate,
                           borderRadius: BorderRadius.circular(12),
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                             decoration: BoxDecoration(
-                              color: AppColors.surface01,
+                              color: AppColors.of(context).surface01,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.ghostBorder),
+                              border: Border.all(color: AppColors.of(context).ghostBorder),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.calendar_today_outlined, size: 16, color: AppColors.secondary),
-                                const SizedBox(width: 8),
-                                Text(startStr, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13)),
+                                Icon(Icons.calendar_today_outlined, size: 16, color: AppColors.of(context).secondary),
+                                SizedBox(width: 8),
+                                Text(startStr, style: TextStyle(color: AppColors.of(context).textPrimary, fontSize: 13)),
                               ],
                             ),
                           ),
@@ -320,33 +320,33 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('END DATE', style: AppTypography.labelSm(color: AppColors.textMuted)),
-                        const SizedBox(height: 6),
+                        Text('END DATE', style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
+                        SizedBox(height: 6),
                         InkWell(
                           onTap: _pickEndDate,
                           borderRadius: BorderRadius.circular(12),
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                             decoration: BoxDecoration(
-                              color: AppColors.surface01,
+                              color: AppColors.of(context).surface01,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.ghostBorder),
+                              border: Border.all(color: AppColors.of(context).ghostBorder),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.event_available_outlined, size: 16, color: AppColors.textMuted),
-                                const SizedBox(width: 8),
+                                Icon(Icons.event_available_outlined, size: 16, color: AppColors.of(context).textMuted),
+                                SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
                                     endStr,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      color: _endDate != null ? AppColors.textPrimary : AppColors.textMuted,
+                                      color: _endDate != null ? AppColors.of(context).textPrimary : AppColors.of(context).textMuted,
                                       fontSize: 13,
                                     ),
                                   ),
@@ -360,7 +360,7 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
 
               // Submit Button
               SizedBox(
@@ -369,20 +369,20 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
                 child: ElevatedButton(
                   onPressed: _isSubmitting ? null : _submitEvent,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.secondary,
-                    foregroundColor: AppColors.canvasBase,
+                    backgroundColor: AppColors.of(context).secondary,
+                    foregroundColor: AppColors.of(context).canvasBase,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   child: _isSubmitting
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 24,
                           height: 24,
-                          child: CircularProgressIndicator(color: AppColors.canvasBase, strokeWidth: 2),
+                          child: CircularProgressIndicator(color: AppColors.of(context).canvasBase, strokeWidth: 2),
                         )
                       : Text(
                           'Launch Shared Pool',
                           style: AppTypography.headlineSm(
-                            color: AppColors.canvasBase,
+                            color: AppColors.of(context).canvasBase,
                             fontWeight: FontWeight.w700,
                           ).copyWith(fontSize: 16),
                         ),

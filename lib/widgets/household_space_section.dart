@@ -31,7 +31,7 @@ class HouseholdSpaceSection extends StatelessWidget {
             Text(
               'FAMILY SETTINGS',
               style: AppTypography.caption(
-                color: AppColors.textMuted,
+                color: AppColors.of(context).textMuted,
               ).copyWith(
                 fontSize: 11,
                 letterSpacing: 1.2,
@@ -55,10 +55,10 @@ class HouseholdSpaceSection extends StatelessWidget {
         // Main Container wrapping the 3 cards
         Container(
           decoration: BoxDecoration(
-            color: AppColors.surface01,
+            color: AppColors.of(context).surface01,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.06),
+              color: AppColors.of(context).ghostBorder,
               width: 1,
             ),
           ),
@@ -66,7 +66,7 @@ class HouseholdSpaceSection extends StatelessWidget {
           child: Column(
             children: [
               // 1. Family Name Row
-              _buildEntityTile(
+              _buildEntityTile(context, 
                 icon: Icons.home_outlined,
                 label: 'FAMILY NAME',
                 value: profile.familyEntityName,
@@ -76,13 +76,13 @@ class HouseholdSpaceSection extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.surface03.withValues(alpha: 0.6),
+                      color: AppColors.of(context).surface03.withValues(alpha: 0.6),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.edit_outlined,
                       size: 16,
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ),
                   ),
                 ),
@@ -91,7 +91,7 @@ class HouseholdSpaceSection extends StatelessWidget {
               const SizedBox(height: 10),
 
               // 2. Currency & Timezone Row
-              _buildEntityTile(
+              _buildEntityTile(context, 
                 icon: Icons.public_outlined,
                 iconColor: AppColors.tertiaryFixed,
                 label: 'CURRENCY & TIMEZONE',
@@ -102,13 +102,13 @@ class HouseholdSpaceSection extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.surface03.withValues(alpha: 0.6),
+                      color: AppColors.of(context).surface03.withValues(alpha: 0.6),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.edit_outlined,
                       size: 16,
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ),
                   ),
                 ),
@@ -119,10 +119,10 @@ class HouseholdSpaceSection extends StatelessWidget {
               // 3. Access Scope Card with Direct View & Add Member Actions
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface02,
+                  color: AppColors.of(context).surface02,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.04),
+                    color: AppColors.of(context).ghostBorder,
                   ),
                 ),
                 padding: const EdgeInsets.all(14),
@@ -137,10 +137,10 @@ class HouseholdSpaceSection extends StatelessWidget {
                             width: 40,
                             height: 40,
                             decoration: BoxDecoration(
-                              color: AppColors.surface03,
+                              color: AppColors.of(context).surface03,
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.groups_outlined,
                               size: 20,
                               color: AppColors.secondary,
@@ -154,7 +154,7 @@ class HouseholdSpaceSection extends StatelessWidget {
                                 Text(
                                   'FAMILY ACCESS',
                                   style: AppTypography.caption(
-                                    color: AppColors.textMuted,
+                                    color: AppColors.of(context).textMuted,
                                   ).copyWith(
                                     fontSize: 10,
                                     letterSpacing: 1.0,
@@ -165,7 +165,7 @@ class HouseholdSpaceSection extends StatelessWidget {
                                 Text(
                                   profile.accessScope,
                                   style: AppTypography.headlineSm(
-                                    color: AppColors.textPrimary,
+                                    color: AppColors.of(context).textPrimary,
                                     fontWeight: FontWeight.w700,
                                   ).copyWith(fontSize: 16),
                                 ),
@@ -182,7 +182,7 @@ class HouseholdSpaceSection extends StatelessWidget {
                               color: Colors.white.withValues(alpha: 0.05),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.08),
+                                color: AppColors.of(context).ghostBorder,
                               ),
                             ),
                             child: Row(
@@ -191,17 +191,17 @@ class HouseholdSpaceSection extends StatelessWidget {
                                 Text(
                                   profile.accessScopeBadge,
                                   style: AppTypography.caption(
-                                    color: AppColors.textMuted,
+                                    color: AppColors.of(context).textMuted,
                                   ).copyWith(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Icon(
+                                Icon(
                                   Icons.chevron_right_rounded,
                                   size: 14,
-                                  color: AppColors.textMuted,
+                                  color: AppColors.of(context).textMuted,
                                 ),
                               ],
                             ),
@@ -222,25 +222,25 @@ class HouseholdSpaceSection extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               decoration: BoxDecoration(
-                                color: AppColors.surface03,
+                                color: AppColors.of(context).surface03,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.06),
+                                  color: AppColors.of(context).ghostBorder,
                                 ),
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.people_outline_rounded,
                                     size: 15,
-                                    color: AppColors.textPrimary,
+                                    color: AppColors.of(context).textPrimary,
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
                                     'View Members',
                                     style: AppTypography.bodySm(
-                                      color: AppColors.textPrimary,
+                                      color: AppColors.of(context).textPrimary,
                                     ).copyWith(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 12,
@@ -268,7 +268,7 @@ class HouseholdSpaceSection extends StatelessWidget {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.person_add_alt_outlined,
                                     size: 15,
                                     color: AppColors.tertiaryFixed,
@@ -300,9 +300,9 @@ class HouseholdSpaceSection extends StatelessWidget {
     );
   }
 
-  Widget _buildEntityTile({
+  Widget _buildEntityTile(BuildContext context, {
     required IconData icon,
-    Color iconColor = AppColors.textPrimary,
+    Color? iconColor,
     required String label,
     required String value,
     VoidCallback? onTap,
@@ -313,10 +313,10 @@ class HouseholdSpaceSection extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surface02,
+          color: AppColors.of(context).surface02,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.04),
+            color: AppColors.of(context).ghostBorder,
           ),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -326,7 +326,7 @@ class HouseholdSpaceSection extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.surface03,
+                color: AppColors.of(context).surface03,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
@@ -343,7 +343,7 @@ class HouseholdSpaceSection extends StatelessWidget {
                   Text(
                     label,
                     style: AppTypography.caption(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ).copyWith(
                       fontSize: 10,
                       letterSpacing: 1.0,
@@ -354,7 +354,7 @@ class HouseholdSpaceSection extends StatelessWidget {
                   Text(
                     value,
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 16),
                   ),

@@ -190,9 +190,9 @@ class _ActivityScreenState extends State<ActivityScreen> {
         if (_transactions.isNotEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Row(
+              content: Row(
                 children: [
-                  Icon(Icons.wifi_off_rounded, color: AppColors.dangerCoral, size: 18),
+                  Icon(Icons.wifi_off_rounded, color: AppColors.of(context).dangerCoral, size: 18),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -202,7 +202,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                   ),
                 ],
               ),
-              backgroundColor: AppColors.surface02,
+              backgroundColor: AppColors.of(context).surface02,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               duration: const Duration(seconds: 3),
@@ -314,16 +314,16 @@ class _ActivityScreenState extends State<ActivityScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface02,
+        backgroundColor: AppColors.of(context).surface02,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
-          children: const [
-            Icon(Icons.delete_outline_rounded, color: AppColors.dangerCoral),
-            SizedBox(width: 8),
+          children: [
+            Icon(Icons.delete_outline_rounded, color: AppColors.of(context).dangerCoral),
+            const SizedBox(width: 8),
             Text(
               'Delete Transaction',
               style: TextStyle(
-                color: AppColors.textPrimary,
+                color: AppColors.of(context).textPrimary,
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
               ),
@@ -332,23 +332,23 @@ class _ActivityScreenState extends State<ActivityScreen> {
         ),
         content: Text(
           'Are you sure you want to delete "${tx.title}" of ₹${tx.amount.toStringAsFixed(0)}? This will permanently remove it from the ledger.',
-          style: const TextStyle(color: AppColors.textMuted, fontSize: 14),
+          style: TextStyle(color: AppColors.of(context).textMuted, fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel',
-                style: TextStyle(color: AppColors.textMuted)),
+            child: Text('Cancel',
+                style: TextStyle(color: AppColors.of(context).textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.dangerCoral,
-              foregroundColor: AppColors.textPrimary,
+              backgroundColor: AppColors.of(context).dangerCoral,
+              foregroundColor: AppColors.of(context).textPrimary,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete',
+            child: Text('Delete',
                 style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
@@ -366,7 +366,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Deleted "${tx.title}"'),
-            backgroundColor: AppColors.surface03,
+            backgroundColor: AppColors.of(context).surface03,
             duration: const Duration(seconds: 2),
           ),
         );
@@ -375,7 +375,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error deleting transaction: $e'),
-            backgroundColor: AppColors.dangerCoral,
+            backgroundColor: AppColors.of(context).dangerCoral,
           ),
         );
       }
@@ -414,7 +414,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surface01,
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -429,7 +429,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.surface03,
+                    color: AppColors.of(context).surface03,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -437,7 +437,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                 Text(
                   'Select Period',
                   style: AppTypography.headlineSm(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -457,14 +457,14 @@ class _ActivityScreenState extends State<ActivityScreen> {
                               : Icons.radio_button_off_rounded,
                           color: isSelected
                               ? AppColors.primaryFixed
-                              : AppColors.textMuted,
+                              : AppColors.of(context).textMuted,
                         ),
                         title: Text(
                           opt['label'] as String,
                           style: TextStyle(
                             color: isSelected
                                 ? AppColors.primaryFixed
-                                : AppColors.textPrimary,
+                                : AppColors.of(context).textPrimary,
                             fontWeight: isSelected
                                 ? FontWeight.w700
                                 : FontWeight.w500,
@@ -522,7 +522,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       appBar: FinimoAppBar(
         onProfileTap: () {
           Navigator.of(context).push(
@@ -534,8 +534,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
         },
       ),
       body: RefreshIndicator(
-        color: AppColors.primaryFixed,
-        backgroundColor: AppColors.surface02,
+        color: AppColors.limeText(context),
+        backgroundColor: AppColors.of(context).surface02,
         onRefresh: () => _fetchTransactions(reset: true),
         child: SingleChildScrollView(
           controller: _scrollController,
@@ -556,7 +556,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       Text(
                         'TRANSACTION HISTORY',
                         style: AppTypography.labelSm(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           fontWeight: FontWeight.w700,
                         ).copyWith(
                           letterSpacing: 1.2,
@@ -566,7 +566,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       Text(
                         'Activity',
                         style: AppTypography.headlineMd(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                         ).copyWith(
                           fontSize: 26,
                           fontWeight: FontWeight.w700,
@@ -594,7 +594,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                               : Icons.search_rounded,
                           color: _isSearchOpen
                               ? AppColors.primaryFixed
-                              : AppColors.textMuted,
+                              : AppColors.of(context).textMuted,
                         ),
                       ),
                       InkWell(
@@ -604,10 +604,10 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
-                            color: AppColors.surface02,
+                            color: AppColors.of(context).surface02,
                             borderRadius: BorderRadius.circular(9999),
                             border: Border.all(
-                                color: AppColors.ghostBorder, width: 1),
+                                color: AppColors.of(context).ghostBorder, width: 1),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -615,14 +615,14 @@ class _ActivityScreenState extends State<ActivityScreen> {
                               Text(
                                 _monthSelectorLabel,
                                 style: AppTypography.labelMd(
-                                  color: AppColors.textPrimary,
+                                  color: AppColors.of(context).textPrimary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              const Icon(
+                              Icon(
                                 Icons.keyboard_arrow_down_rounded,
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                                 size: 18,
                               ),
                             ],
@@ -640,25 +640,25 @@ class _ActivityScreenState extends State<ActivityScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
-                    color: AppColors.surface01,
+                    color: AppColors.of(context).surface01,
                     borderRadius: BorderRadius.circular(12),
                     border:
-                        Border.all(color: AppColors.primaryFixed, width: 0.8),
+                        Border.all(color: AppColors.limeText(context), width: 0.8),
                   ),
                   child: TextField(
                     controller: _searchController,
                     autofocus: true,
-                    style: const TextStyle(color: AppColors.textPrimary),
+                    style: TextStyle(color: AppColors.of(context).textPrimary),
                     decoration: InputDecoration(
                       hintText: 'Search title, category, notes, member...',
-                      hintStyle: const TextStyle(color: AppColors.textMuted),
+                      hintStyle: TextStyle(color: AppColors.of(context).textMuted),
                       border: InputBorder.none,
-                      icon: const Icon(Icons.search,
-                          color: AppColors.primaryFixed, size: 20),
+                      icon: Icon(Icons.search,
+                          color: AppColors.limeText(context), size: 20),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(Icons.clear,
-                                  color: AppColors.textMuted, size: 18),
+                              icon: Icon(Icons.clear,
+                                  color: AppColors.of(context).textMuted, size: 18),
                               onPressed: () {
                                 _searchController.clear();
                                 setState(() => _searchQuery = '');
@@ -699,12 +699,12 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? AppColors.primaryFixed
-                                : AppColors.surface01,
+                                : AppColors.of(context).surface01,
                             borderRadius: BorderRadius.circular(9999),
                             boxShadow: isSelected
                                 ? [
                                     BoxShadow(
-                                      color: AppColors.primaryFixed
+                                      color: AppColors.limeText(context)
                                           .withValues(alpha: 0.25),
                                       blurRadius: 12,
                                       offset: const Offset(0, 2),
@@ -715,30 +715,30 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              if (filter == 'Events & Goals') ...[
-                                Container(
-                                  width: 6,
-                                  height: 6,
-                                  decoration: BoxDecoration(
+                                if (filter == 'Events & Goals') ...[
+                                  Container(
+                                    width: 6,
+                                    height: 6,
+                                    decoration: BoxDecoration(
+                                      color: isSelected
+                                          ? AppColors.of(context).onPrimaryFixed
+                                          : AppColors.of(context).secondary,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                ],
+                                Text(
+                                  filter,
+                                  style: AppTypography.labelMd(
                                     color: isSelected
-                                        ? AppColors.canvasBase
-                                        : AppColors.secondary,
-                                    shape: BoxShape.circle,
+                                        ? AppColors.of(context).onPrimaryFixed
+                                        : AppColors.of(context).textMuted,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
                                   ),
                                 ),
-                                const SizedBox(width: 6),
-                              ],
-                              Text(
-                                filter,
-                                style: AppTypography.labelMd(
-                                  color: isSelected
-                                      ? AppColors.canvasBase
-                                      : AppColors.textMuted,
-                                  fontWeight: isSelected
-                                      ? FontWeight.w700
-                                      : FontWeight.w500,
-                                ),
-                              ),
                             ],
                           ),
                         ),
@@ -760,15 +760,15 @@ class _ActivityScreenState extends State<ActivityScreen> {
                       Padding(
                         padding: const EdgeInsets.only(right: 6),
                         child: ChoiceChip(
-                          label: const Text('All Members'),
+                          label: Text('All Members'),
                           selected: _selectedMemberId == null,
                           selectedColor:
-                              AppColors.surface03,
-                          backgroundColor: AppColors.surface01,
+                              AppColors.of(context).surface03,
+                          backgroundColor: AppColors.of(context).surface01,
                           labelStyle: TextStyle(
                             color: _selectedMemberId == null
-                                ? AppColors.textPrimary
-                                : AppColors.textMuted,
+                                ? AppColors.of(context).textPrimary
+                                : AppColors.of(context).textMuted,
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                           ),
@@ -785,12 +785,12 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           child: ChoiceChip(
                             label: Text(m.name),
                             selected: isSel,
-                            selectedColor: AppColors.surface03,
-                            backgroundColor: AppColors.surface01,
+                            selectedColor: AppColors.of(context).surface03,
+                            backgroundColor: AppColors.of(context).surface01,
                             labelStyle: TextStyle(
                               color: isSel
-                                  ? AppColors.textPrimary
-                                  : AppColors.textMuted,
+                                  ? AppColors.of(context).textPrimary
+                                  : AppColors.of(context).textMuted,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                             ),
@@ -815,11 +815,11 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
               // 4. Content Area
               if (_isLoading)
-                const Center(
+                Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 40),
                     child: CircularProgressIndicator(
-                        color: AppColors.primaryFixed),
+                        color: AppColors.limeText(context)),
                   ),
                 )
               else if (_errorMessage != null)
@@ -828,18 +828,18 @@ class _ActivityScreenState extends State<ActivityScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 40),
                     child: Column(
                       children: [
-                        const Icon(Icons.error_outline_rounded,
-                            color: AppColors.dangerCoral, size: 36),
+                        Icon(Icons.error_outline_rounded,
+                            color: AppColors.of(context).dangerCoral, size: 36),
                         const SizedBox(height: 12),
                         Text(
                           'Error loading activity:\n$_errorMessage',
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppColors.dangerCoral),
+                          style: TextStyle(color: AppColors.of(context).dangerCoral),
                         ),
                         const SizedBox(height: 16),
                         ElevatedButton(
                           onPressed: () => _fetchTransactions(reset: true),
-                          child: const Text('Retry'),
+                          child: Text('Retry'),
                         ),
                       ],
                     ),
@@ -856,12 +856,12 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           width: 64,
                           height: 64,
                           decoration: BoxDecoration(
-                            color: AppColors.surface02,
+                            color: AppColors.of(context).surface02,
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.receipt_long_outlined,
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                             size: 32,
                           ),
                         ),
@@ -869,7 +869,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                         Text(
                           'No Transactions Found',
                           style: AppTypography.headlineSm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -879,7 +879,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                               ? 'No results matching "$_searchQuery".'
                               : 'No activity recorded for this period.',
                           style: AppTypography.bodySm(
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                           ),
                         ),
                         const SizedBox(height: 20),
@@ -897,18 +897,18 @@ class _ActivityScreenState extends State<ActivityScreen> {
                             );
                             _fetchTransactions(reset: true);
                           },
-                          icon: const Icon(Icons.add,
-                              color: AppColors.primaryFixed, size: 18),
-                          label: const Text(
+                          icon: Icon(Icons.add,
+                              color: AppColors.limeText(context), size: 18),
+                          label: Text(
                             'Log a Transaction',
                             style: TextStyle(
-                              color: AppColors.primaryFixed,
+                              color: AppColors.limeText(context),
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(
-                                color: AppColors.primaryFixed, width: 1),
+                            side: BorderSide(
+                                color: AppColors.limeText(context), width: 1),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -933,14 +933,14 @@ class _ActivityScreenState extends State<ActivityScreen> {
                           Text(
                             sectionName,
                             style: AppTypography.headlineSm(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                           Text(
                             '${items.length} ${items.length == 1 ? "TRANSACTION" : "TRANSACTIONS"}',
                             style: AppTypography.labelSm(
-                              color: AppColors.textMuted,
+                              color: AppColors.of(context).textMuted,
                               fontWeight: FontWeight.w600,
                             ).copyWith(fontSize: 10),
                           ),
@@ -982,11 +982,11 @@ class _ActivityScreenState extends State<ActivityScreen> {
 
                 // Pagination Loading Indicator
                 if (_isLoadingMore)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
                     child: Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primaryFixed,
+                        color: AppColors.limeText(context),
                         strokeWidth: 2,
                       ),
                     ),

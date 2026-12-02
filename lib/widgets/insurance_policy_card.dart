@@ -25,25 +25,25 @@ class InsurancePolicyCard extends StatelessWidget {
 
     switch (policy.policyType) {
       case PolicyType.termLife:
-        typeColor = AppColors.tertiaryFixed;
+        typeColor = AppColors.of(context).tertiaryFixed;
         typeBg = const Color(0xFF0F262B);
         typeLabel = 'TERM LIFE';
         typeIcon = Icons.verified_user_outlined;
         break;
       case PolicyType.health:
-        typeColor = AppColors.primaryFixed;
+        typeColor = AppColors.limeText(context);
         typeBg = const Color(0xFF26260B);
         typeLabel = 'HEALTH';
         typeIcon = Icons.health_and_safety_outlined;
         break;
       case PolicyType.auto:
-        typeColor = AppColors.dangerCoral;
+        typeColor = AppColors.of(context).dangerCoral;
         typeBg = const Color(0xFF281313);
         typeLabel = 'VEHICLE';
         typeIcon = Icons.directions_car_outlined;
         break;
       case PolicyType.other:
-        typeColor = AppColors.secondary;
+        typeColor = AppColors.of(context).secondary;
         typeBg = const Color(0xFF23152E);
         typeLabel = 'ASSET';
         typeIcon = Icons.shield_outlined;
@@ -55,11 +55,11 @@ class InsurancePolicyCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: isOverdue
-              ? AppColors.dangerCoral.withValues(alpha: 0.4)
+              ? AppColors.of(context).dangerCoral.withValues(alpha: 0.4)
               : Colors.white.withValues(alpha: 0.05),
           width: 1,
         ),
@@ -107,13 +107,13 @@ class InsurancePolicyCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 8, vertical: 2.5),
                     decoration: BoxDecoration(
-                      color: AppColors.surface02,
+                      color: AppColors.of(context).surface02,
                       borderRadius: BorderRadius.circular(9999),
                     ),
                     child: Text(
                       policy.insuredMemberName,
                       style: AppTypography.caption(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                       ).copyWith(fontSize: 11, fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -122,9 +122,9 @@ class InsurancePolicyCard extends StatelessWidget {
               if (onDeleteTap != null)
                 IconButton(
                   onPressed: onDeleteTap,
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.delete_outline_rounded,
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                     size: 18,
                   ),
                   padding: EdgeInsets.zero,
@@ -144,22 +144,22 @@ class InsurancePolicyCard extends StatelessWidget {
                 color: const Color(0xFF2E0F14),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: AppColors.dangerCoral.withValues(alpha: 0.4),
+                  color: AppColors.of(context).dangerCoral.withValues(alpha: 0.4),
                 ),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.warning_amber_rounded,
                     size: 15,
-                    color: AppColors.dangerCoral,
+                    color: AppColors.of(context).dangerCoral,
                   ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       'POLICY EXPIRED · Overdue by ${policy.daysUntilRenewal.abs()} days',
                       style: AppTypography.caption(
-                        color: AppColors.dangerCoral,
+                        color: AppColors.of(context).dangerCoral,
                       ).copyWith(fontSize: 11, fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -175,22 +175,22 @@ class InsurancePolicyCard extends StatelessWidget {
                 color: const Color(0xFF200F12),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: AppColors.dangerCoral.withValues(alpha: 0.25),
+                  color: AppColors.of(context).dangerCoral.withValues(alpha: 0.25),
                 ),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.alarm_on_outlined,
                     size: 14,
-                    color: AppColors.dangerCoral,
+                    color: AppColors.of(context).dangerCoral,
                   ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       'Renewal Action Required · Expiry in ${policy.daysUntilRenewal} days',
                       style: AppTypography.caption(
-                        color: AppColors.dangerCoral,
+                        color: AppColors.of(context).dangerCoral,
                       ).copyWith(fontSize: 11, fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -212,7 +212,7 @@ class InsurancePolicyCard extends StatelessWidget {
                     Text(
                       policy.policyName,
                       style: AppTypography.headlineSm(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                         fontWeight: FontWeight.w700,
                       ).copyWith(fontSize: 15),
                     ),
@@ -222,7 +222,7 @@ class InsurancePolicyCard extends StatelessWidget {
                       Text(
                         '#${policy.policyNumber}',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 11),
                       ),
                     ],
@@ -236,7 +236,7 @@ class InsurancePolicyCard extends StatelessWidget {
                   Text(
                     'Sum Assured',
                     style: AppTypography.caption(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ).copyWith(fontSize: 10),
                   ),
                   const SizedBox(height: 2),
@@ -261,7 +261,7 @@ class InsurancePolicyCard extends StatelessWidget {
                 Text(
                   'Tenure: Year ${policy.currentYear} of ${policy.tenureYears}',
                   style: AppTypography.caption(
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                   ).copyWith(fontSize: 10),
                 ),
                 if (policy.totalPaidAmount != null &&
@@ -269,7 +269,7 @@ class InsurancePolicyCard extends StatelessWidget {
                   Text(
                     'Paid: ${CurrencyFormatter.formatInr(policy.totalPaidAmount!)}',
                     style: AppTypography.caption(
-                      color: AppColors.tertiaryFixed,
+                      color: AppColors.of(context).tertiaryFixed,
                     ).copyWith(fontSize: 10, fontWeight: FontWeight.w600),
                   ),
               ],
@@ -281,7 +281,7 @@ class InsurancePolicyCard extends StatelessWidget {
                 value: ((policy.installmentsPaid ?? 0) / policy.tenureYears!)
                     .clamp(0.0, 1.0),
                 minHeight: 4,
-                backgroundColor: AppColors.surface02,
+                backgroundColor: AppColors.of(context).surface02,
                 valueColor: AlwaysStoppedAnimation<Color>(typeColor),
               ),
             ),
@@ -293,7 +293,7 @@ class InsurancePolicyCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
@@ -301,16 +301,16 @@ class InsurancePolicyCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.calendar_today_outlined,
                       size: 13,
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       'Renewal: ${policy.renewalDueDate.day} ${_getMonthShort(policy.renewalDueDate.month)} ${policy.renewalDueDate.year}',
                       style: AppTypography.caption(
-                        color: isOverdue ? AppColors.dangerCoral : AppColors.textMuted,
+                        color: isOverdue ? AppColors.of(context).dangerCoral : AppColors.of(context).textMuted,
                       ).copyWith(
                         fontSize: 11,
                         fontWeight: isOverdue ? FontWeight.w600 : FontWeight.w400,
@@ -321,7 +321,7 @@ class InsurancePolicyCard extends StatelessWidget {
                 Text(
                   '${CurrencyFormatter.formatInr(policy.premiumAmount)}/${policy.premiumFrequency.toLowerCase()}',
                   style: AppTypography.caption(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                   ).copyWith(fontSize: 11, fontWeight: FontWeight.w600),
                 ),
               ],
@@ -338,22 +338,22 @@ class InsurancePolicyCard extends StatelessWidget {
                 onPressed: onRecordPaymentTap,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: isOverdue
-                      ? AppColors.dangerCoral
+                      ? AppColors.of(context).dangerCoral
                       : isExpiringSoon
                           ? AppColors.primaryFixed
-                          : AppColors.surface02,
+                          : AppColors.of(context).surface02,
                   foregroundColor: isOverdue
                       ? Colors.white
                       : isExpiringSoon
-                          ? AppColors.canvasBase
-                          : AppColors.textPrimary,
+                          ? AppColors.of(context).canvasBase
+                          : AppColors.of(context).textPrimary,
                   elevation: 0,
                   side: BorderSide(
                     color: isOverdue
-                        ? AppColors.dangerCoral
+                        ? AppColors.of(context).dangerCoral
                         : isExpiringSoon
                             ? AppColors.primaryFixed
-                            : AppColors.ghostBorder,
+                            : AppColors.of(context).ghostBorder,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -366,8 +366,8 @@ class InsurancePolicyCard extends StatelessWidget {
                   color: isOverdue
                       ? Colors.white
                       : isExpiringSoon
-                          ? AppColors.canvasBase
-                          : AppColors.primaryFixed,
+                          ? AppColors.of(context).canvasBase
+                          : AppColors.limeText(context),
                 ),
                 label: Text(
                   isOverdue
@@ -383,8 +383,8 @@ class InsurancePolicyCard extends StatelessWidget {
                     color: isOverdue
                         ? Colors.white
                         : isExpiringSoon
-                            ? AppColors.canvasBase
-                            : AppColors.textPrimary,
+                            ? AppColors.of(context).canvasBase
+                            : AppColors.of(context).textPrimary,
                   ),
                 ),
               ),

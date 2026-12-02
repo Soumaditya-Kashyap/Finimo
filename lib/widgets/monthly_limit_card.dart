@@ -18,9 +18,9 @@ class MonthlyLimitCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
       ),
       child: Column(
         children: [
@@ -33,8 +33,8 @@ class MonthlyLimitCard extends StatelessWidget {
                   Container(
                     width: 42,
                     height: 42,
-                    decoration: const BoxDecoration(
-                      color: AppColors.surface02,
+                    decoration: BoxDecoration(
+                      color: AppColors.of(context).surface02,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -50,7 +50,7 @@ class MonthlyLimitCard extends StatelessWidget {
                       Text(
                         item.title,
                         style: AppTypography.bodyLg(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                         ).copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
@@ -59,7 +59,7 @@ class MonthlyLimitCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         '${CurrencyFormatter.formatInr(item.limitCap)} Limit • ${CurrencyFormatter.formatInr(item.currentSpent)} spent',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                       ),
                     ],
                   ),
@@ -70,7 +70,7 @@ class MonthlyLimitCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.surface02,
+                  color: AppColors.of(context).surface02,
                   borderRadius: BorderRadius.circular(9999),
                 ),
                 child: Text(
@@ -91,7 +91,7 @@ class MonthlyLimitCard extends StatelessWidget {
             width: double.infinity,
             height: 9,
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(9999),
             ),
             child: FractionallySizedBox(
@@ -121,15 +121,15 @@ class MonthlyLimitCard extends StatelessWidget {
               Text(
                 '${item.percentageUsed.round()}% used',
                 style: AppTypography.bodySm(
-                  color: item.isWarning ? AppColors.dangerCoral : AppColors.textMuted,
+                  color: item.isWarning ? AppColors.of(context).dangerCoral : AppColors.of(context).textMuted,
                 ),
               ),
               Row(
                 children: [
                   if (item.isWarning) ...[
-                    const Icon(
+                    Icon(
                       Icons.warning_amber_rounded,
-                      color: AppColors.dangerCoral,
+                      color: AppColors.of(context).dangerCoral,
                       size: 14,
                     ),
                     const SizedBox(width: 4),
@@ -137,7 +137,7 @@ class MonthlyLimitCard extends StatelessWidget {
                   Text(
                     item.footerStatus,
                     style: AppTypography.bodySm(
-                      color: item.isWarning ? AppColors.dangerCoral : AppColors.textMuted,
+                      color: item.isWarning ? AppColors.of(context).dangerCoral : AppColors.of(context).textMuted,
                     ).copyWith(
                       fontWeight: item.isWarning ? FontWeight.w600 : FontWeight.w400,
                     ),

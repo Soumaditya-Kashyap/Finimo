@@ -32,6 +32,7 @@ class AuthTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -42,7 +43,7 @@ class AuthTextField extends StatelessWidget {
             Text(
               label,
               style: AppTypography.caption(
-                color: AppColors.textMuted,
+                color: palette.textMuted,
               ).copyWith(
                 fontSize: 11,
                 letterSpacing: 0.8,
@@ -70,10 +71,10 @@ class AuthTextField extends StatelessWidget {
         // Text Field Input Squircle Container
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF141419),
+            color: palette.surface02,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.07),
+              color: palette.ghostBorder,
               width: 1,
             ),
           ),
@@ -83,7 +84,7 @@ class AuthTextField extends StatelessWidget {
               Icon(
                 prefixIcon,
                 size: 20,
-                color: AppColors.textMuted.withValues(alpha: 0.85),
+                color: palette.textMuted.withValues(alpha: 0.85),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -91,9 +92,9 @@ class AuthTextField extends StatelessWidget {
                   controller: controller,
                   obscureText: obscureText,
                   keyboardType: keyboardType,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
-                    color: AppColors.textPrimary,
+                    color: palette.textPrimary,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -101,7 +102,7 @@ class AuthTextField extends StatelessWidget {
                     hintText: hintText,
                     hintStyle: TextStyle(
                       fontFamily: 'Manrope',
-                      color: AppColors.textMuted.withValues(alpha: 0.5),
+                      color: palette.textMuted.withValues(alpha: 0.5),
                       fontSize: 15,
                     ),
                     border: InputBorder.none,

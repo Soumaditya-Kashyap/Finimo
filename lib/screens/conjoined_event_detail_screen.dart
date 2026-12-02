@@ -94,25 +94,25 @@ class _ConjoinedEventDetailScreenState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface02,
+        backgroundColor: AppColors.of(context).surface02,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Delete Event Pool?',
-            style: TextStyle(color: AppColors.textPrimary)),
+        title: Text('Delete Event Pool?',
+            style: TextStyle(color: AppColors.of(context).textPrimary)),
         content: Text(
           'Are you sure you want to delete "$eventName"? This will remove the shared sinking pool from all dashboards.',
-          style: const TextStyle(color: AppColors.textMuted),
+          style: TextStyle(color: AppColors.of(context).textMuted),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel',
-                style: TextStyle(color: AppColors.textMuted)),
+            child: Text('Cancel',
+                style: TextStyle(color: AppColors.of(context).textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.dangerCoral),
+                backgroundColor: AppColors.of(context).dangerCoral),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete Pool'),
+            child: Text('Delete Pool'),
           ),
         ],
       ),
@@ -126,7 +126,7 @@ class _ConjoinedEventDetailScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Event "$eventName" removed'),
-            backgroundColor: AppColors.surface03,
+            backgroundColor: AppColors.of(context).surface03,
           ),
         );
       } catch (e) {
@@ -134,7 +134,7 @@ class _ConjoinedEventDetailScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Cannot delete event: $e'),
-            backgroundColor: AppColors.dangerCoral,
+            backgroundColor: AppColors.of(context).dangerCoral,
           ),
         );
       }
@@ -144,7 +144,7 @@ class _ConjoinedEventDetailScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       appBar: FinimoAppBar(
         onProfileTap: () {
           Navigator.of(context).push(
@@ -156,8 +156,8 @@ class _ConjoinedEventDetailScreenState
         },
       ),
       body: _isLoading
-          ? const Center(
-              child: CircularProgressIndicator(color: AppColors.primaryFixed),
+          ? Center(
+              child: CircularProgressIndicator(color: AppColors.limeText(context)),
             )
           : _errorMessage != null
               ? Center(
@@ -166,18 +166,18 @@ class _ConjoinedEventDetailScreenState
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.error_outline,
-                            color: AppColors.dangerCoral, size: 40),
-                        const SizedBox(height: 12),
+                        Icon(Icons.error_outline,
+                            color: AppColors.of(context).dangerCoral, size: 40),
+                        SizedBox(height: 12),
                         Text(
                           'Error loading event:\n$_errorMessage',
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppColors.dangerCoral),
+                          style: TextStyle(color: AppColors.of(context).dangerCoral),
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16),
                         ElevatedButton(
                           onPressed: _loadDetail,
-                          child: const Text('Retry'),
+                          child: Text('Retry'),
                         ),
                       ],
                     ),
@@ -200,19 +200,19 @@ class _ConjoinedEventDetailScreenState
                           // Back link + Event Title + Share & Delete Icon Top Header Row
                           _buildSubHeader(context, _detail!),
 
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
 
                           // 1. Hero Sunk Volume Card
                           EventHeroVolumeCard(detail: _detail!),
 
-                          const SizedBox(height: 24),
+                          SizedBox(height: 24),
 
                           // 2. Member Equity Split Section
                           MemberEquitySplitSection(
                             splits: _detail!.memberSplits,
                             onInfoTap: () {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
                                     'Calculated live from member expenses in this event',
                                   ),
@@ -222,14 +222,14 @@ class _ConjoinedEventDetailScreenState
                             },
                           ),
 
-                          const SizedBox(height: 24),
+                          SizedBox(height: 24),
 
                           // 3. Ledger Records Section
                           EventLedgerRecordsSection(
                             records: _detail!.ledgerRecords,
                             onSortTap: () {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text('Sorted by Most Recent Date'),
                                   duration: Duration(seconds: 1),
                                 ),
@@ -237,7 +237,7 @@ class _ConjoinedEventDetailScreenState
                             },
                           ),
 
-                          const SizedBox(height: 20),
+                          SizedBox(height: 20),
                         ],
                       ),
                     ),
@@ -267,11 +267,11 @@ class _ConjoinedEventDetailScreenState
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryFixed,
+                            color: AppColors.limeText(context),
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primaryFixed
+                                color: AppColors.limeText(context)
                                     .withValues(alpha: 0.35),
                                 blurRadius: 20,
                                 spreadRadius: 1,
@@ -282,12 +282,12 @@ class _ConjoinedEventDetailScreenState
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.add_rounded,
                                 color: Colors.black,
                                 size: 20,
                               ),
-                              const SizedBox(width: 8),
+                              SizedBox(width: 8),
                               Text(
                                 'Add Expense to Event',
                                 style: AppTypography.headlineSm(
@@ -315,16 +315,16 @@ class _ConjoinedEventDetailScreenState
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.arrow_back_rounded,
-                color: AppColors.textMuted,
+                color: AppColors.of(context).textMuted,
                 size: 16,
               ),
-              const SizedBox(width: 6),
+              SizedBox(width: 6),
               Text(
                 widget.backLabel,
                 style: AppTypography.bodySm(
-                  color: AppColors.textMuted,
+                  color: AppColors.of(context).textMuted,
                 ).copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
@@ -342,7 +342,7 @@ class _ConjoinedEventDetailScreenState
               widget.eventTitle ?? detail.eventTitle,
               textAlign: TextAlign.center,
               style: AppTypography.headlineSm(
-                color: AppColors.textPrimary,
+                color: AppColors.of(context).textPrimary,
                 fontWeight: FontWeight.w700,
               ).copyWith(fontSize: 18),
               maxLines: 1,
@@ -353,27 +353,27 @@ class _ConjoinedEventDetailScreenState
 
         // Right Action: Delete / Share PopUp
         PopupMenuButton<String>(
-          color: AppColors.surface02,
+          color: AppColors.of(context).surface02,
           icon: Container(
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               shape: BoxShape.circle,
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.06),
+                color: AppColors.of(context).ghostBorder,
               ),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.more_vert_rounded,
-              color: AppColors.textPrimary,
+              color: AppColors.of(context).textPrimary,
               size: 18,
             ),
           ),
           onSelected: (val) {
             if (val == 'share') {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
+                SnackBar(
                   content: Text('Sharing event ledger report...'),
                   duration: Duration(seconds: 1),
                 ),
@@ -383,23 +383,23 @@ class _ConjoinedEventDetailScreenState
             }
           },
           itemBuilder: (ctx) => [
-            const PopupMenuItem(
+            PopupMenuItem(
               value: 'share',
               child: Row(
                 children: [
-                  Icon(Icons.ios_share_rounded, size: 18, color: AppColors.textPrimary),
-                  SizedBox(width: 8),
-                  Text('Share Report', style: TextStyle(color: AppColors.textPrimary)),
+                  Icon(Icons.ios_share_rounded, size: 18, color: AppColors.of(context).textPrimary),
+                  const SizedBox(width: 8),
+                  Text('Share Report', style: TextStyle(color: AppColors.of(context).textPrimary)),
                 ],
               ),
             ),
-            const PopupMenuItem(
+            PopupMenuItem(
               value: 'delete',
               child: Row(
                 children: [
-                  Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.dangerCoral),
-                  SizedBox(width: 8),
-                  Text('Delete Event', style: TextStyle(color: AppColors.dangerCoral)),
+                  Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.of(context).dangerCoral),
+                  const SizedBox(width: 8),
+                  Text('Delete Event', style: TextStyle(color: AppColors.of(context).dangerCoral)),
                 ],
               ),
             ),

@@ -32,7 +32,9 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<Offset> _wordmarkSlideAnimation;
   late final Animation<double> _wordmarkFadeAnimation;
 
-  static const String _wordmarkAsset = 'assets/logos/finimo_wordmark.png';
+  static const String _wordmarkDarkAsset = 'assets/logos/finimo_wordmark.png';
+  static const String _wordmarkLightAsset =
+      'assets/logos/finimo_wordmark_light.png';
 
   @override
   void initState() {
@@ -135,8 +137,12 @@ class _SplashScreenState extends State<SplashScreen>
     const double wordmarkWidth = 185.0;
     const double spacing = 18.0;
 
+    final palette = AppColors.of(context);
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final wordmarkAsset = isLight ? _wordmarkLightAsset : _wordmarkDarkAsset;
+
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: palette.canvasBase,
       body: Center(
         child: AnimatedBuilder(
           animation: _revealController,
@@ -151,6 +157,7 @@ class _SplashScreenState extends State<SplashScreen>
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // 1. Continuously color-cycling animated Finimo logo mark
+              // (starts with brand Neon Lime #C6FF00 so lime pops on white & dark!)
               const FinimoAnimatedLogo(
                 size: iconSize,
                 duration: Duration(milliseconds: 2400),
@@ -164,7 +171,7 @@ class _SplashScreenState extends State<SplashScreen>
                 child: FadeTransition(
                   opacity: _wordmarkFadeAnimation,
                   child: Image.asset(
-                    _wordmarkAsset,
+                    wordmarkAsset,
                     width: wordmarkWidth,
                     fit: BoxFit.contain,
                     filterQuality: FilterQuality.medium,

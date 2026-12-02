@@ -94,7 +94,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
           });
           if (!silent) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text(
                   'Connection issue. Showing cached policies.',
                   style: TextStyle(color: Colors.white),
@@ -118,19 +118,19 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColors.surface01,
+        backgroundColor: AppColors.of(context).surface01,
         title: Text(
           'Remove Policy?',
-          style: AppTypography.headlineSm(color: AppColors.textPrimary),
+          style: AppTypography.headlineSm(color: AppColors.of(context).textPrimary),
         ),
         content: Text(
           'Are you sure you want to remove "${policy.policyName}" from your family protection vault?',
-          style: AppTypography.bodySm(color: AppColors.textMuted),
+          style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textMuted)),
+            child: Text('Cancel', style: TextStyle(color: AppColors.of(context).textMuted)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
@@ -138,7 +138,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
               backgroundColor: AppColors.dangerCoral,
               foregroundColor: Colors.white,
             ),
-            child: const Text('Delete'),
+            child: Text('Delete'),
           ),
         ],
       ),
@@ -218,8 +218,8 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
               constraints: BoxConstraints(
                 maxHeight: MediaQuery.of(context).size.height * 0.88,
               ),
-              decoration: const BoxDecoration(
-                color: AppColors.canvasBase,
+              decoration: BoxDecoration(
+                color: AppColors.of(context).canvasBase,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
               ),
               child: Column(
@@ -231,7 +231,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                     width: 36,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.surface02,
+                      color: AppColors.of(context).surface02,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -248,28 +248,28 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             Text(
                               'Record Premium Payment',
                               style: AppTypography.headlineSm(
-                                color: AppColors.textPrimary,
+                                color: AppColors.of(context).textPrimary,
                                 fontWeight: FontWeight.w700,
                               ).copyWith(fontSize: 18),
                             ),
-                            const SizedBox(height: 2),
+                            SizedBox(height: 2),
                             Text(
                               '${policy.policyName} · ${policy.insuredMemberName}',
                               style: AppTypography.caption(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                               ).copyWith(fontSize: 12),
                             ),
                           ],
                         ),
                         IconButton(
                           onPressed: () => Navigator.of(ctx).pop(),
-                          icon: const Icon(Icons.close_rounded, color: AppColors.textMuted),
+                          icon: Icon(Icons.close_rounded, color: AppColors.of(context).textMuted),
                         ),
                       ],
                     ),
                   ),
 
-                  const Divider(color: AppColors.ghostBorder, height: 16),
+                  Divider(color: AppColors.of(context).ghostBorder, height: 16),
 
                   Expanded(
                     child: SingleChildScrollView(
@@ -281,25 +281,25 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                             decoration: BoxDecoration(
-                              color: AppColors.surface01,
+                              color: AppColors.of(context).surface01,
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: AppColors.primaryFixed.withValues(alpha: 0.25),
+                                color: AppColors.limeText(context).withValues(alpha: 0.25),
                               ),
                             ),
                             child: Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.info_outline_rounded,
-                                  color: AppColors.primaryFixed,
+                                  color: AppColors.limeText(context),
                                   size: 16,
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
                                     'Premiums can be variable. Enter the actual renewal amount paid this cycle.',
                                     style: AppTypography.caption(
-                                      color: AppColors.textPrimary,
+                                      color: AppColors.of(context).textPrimary,
                                     ).copyWith(fontSize: 11),
                                   ),
                                 ),
@@ -307,7 +307,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             ),
                           ),
 
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
 
                           // 1. Amount Paid & Paid Date
                           Row(
@@ -320,7 +320,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                   keyboardType: TextInputType.number,
                                 ),
                               ),
-                              const SizedBox(width: 12),
+                              SizedBox(width: 12),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,11 +328,11 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                     Text(
                                       'PAYMENT DATE',
                                       style: AppTypography.labelSm(
-                                        color: AppColors.textMuted,
+                                        color: AppColors.of(context).textMuted,
                                         fontWeight: FontWeight.w700,
                                       ).copyWith(fontSize: 10),
                                     ),
-                                    const SizedBox(height: 6),
+                                    SizedBox(height: 6),
                                     InkWell(
                                       onTap: () async {
                                         final picked = await showDatePicker(
@@ -352,10 +352,10 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                           vertical: 12,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: AppColors.surface01,
+                                          color: AppColors.of(context).surface01,
                                           borderRadius: BorderRadius.circular(12),
                                           border: Border.all(
-                                            color: AppColors.ghostBorder,
+                                            color: AppColors.of(context).ghostBorder,
                                             width: 1,
                                           ),
                                         ),
@@ -365,13 +365,13 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                             Text(
                                               '${paymentDate.day}/${paymentDate.month}/${paymentDate.year}',
                                               style: AppTypography.bodySm(
-                                                color: AppColors.textPrimary,
+                                                color: AppColors.of(context).textPrimary,
                                               ),
                                             ),
-                                            const Icon(
+                                            Icon(
                                               Icons.calendar_month_outlined,
                                               size: 16,
-                                              color: AppColors.textMuted,
+                                              color: AppColors.of(context).textMuted,
                                             ),
                                           ],
                                         ),
@@ -383,17 +383,17 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             ],
                           ),
 
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
 
                           // 2. Paid By Member
                           Text(
                             'PAID BY (MEMBER ACCOUNT)',
                             style: AppTypography.labelSm(
-                              color: AppColors.textMuted,
+                              color: AppColors.of(context).textMuted,
                               fontWeight: FontWeight.w700,
                             ).copyWith(fontSize: 10),
                           ),
-                          const SizedBox(height: 8),
+                          SizedBox(height: 8),
                           if (_familyMembers.isNotEmpty)
                             Wrap(
                               spacing: 8,
@@ -409,11 +409,11 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                     }
                                   },
                                   selectedColor: AppColors.primaryFixed,
-                                  backgroundColor: AppColors.surface01,
+                                  backgroundColor: AppColors.of(context).surface01,
                                   labelStyle: TextStyle(
                                     color: isSelected
-                                        ? AppColors.canvasBase
-                                        : AppColors.textPrimary,
+                                        ? AppColors.of(context).canvasBase
+                                        : AppColors.of(context).textPrimary,
                                     fontWeight: isSelected
                                         ? FontWeight.w700
                                         : FontWeight.w500,
@@ -425,10 +425,10 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                           else
                             Text(
                               policy.insuredMemberName,
-                              style: AppTypography.bodySm(color: AppColors.textPrimary),
+                              style: AppTypography.bodySm(color: AppColors.of(context).textPrimary),
                             ),
 
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
 
                           // 3. Next Renewal Due Date & Next Expected Premium
                           Row(
@@ -440,11 +440,11 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                     Text(
                                       'NEXT RENEWAL DATE',
                                       style: AppTypography.labelSm(
-                                        color: AppColors.textMuted,
+                                        color: AppColors.of(context).textMuted,
                                         fontWeight: FontWeight.w700,
                                       ).copyWith(fontSize: 10),
                                     ),
-                                    const SizedBox(height: 6),
+                                    SizedBox(height: 6),
                                     InkWell(
                                       onTap: () async {
                                         final picked = await showDatePicker(
@@ -464,10 +464,10 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                           vertical: 12,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: AppColors.surface01,
+                                          color: AppColors.of(context).surface01,
                                           borderRadius: BorderRadius.circular(12),
                                           border: Border.all(
-                                            color: AppColors.ghostBorder,
+                                            color: AppColors.of(context).ghostBorder,
                                             width: 1,
                                           ),
                                         ),
@@ -477,13 +477,13 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                             Text(
                                               '${nextRenewalDate.day}/${nextRenewalDate.month}/${nextRenewalDate.year}',
                                               style: AppTypography.bodySm(
-                                                color: AppColors.primaryFixed,
+                                                color: AppColors.limeText(context),
                                               ).copyWith(fontWeight: FontWeight.w600),
                                             ),
-                                            const Icon(
+                                            Icon(
                                               Icons.calendar_today_outlined,
                                               size: 16,
-                                              color: AppColors.textMuted,
+                                              color: AppColors.of(context).textMuted,
                                             ),
                                           ],
                                         ),
@@ -492,7 +492,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                   ],
                                 ),
                               ),
-                              const SizedBox(width: 12),
+                              SizedBox(width: 12),
                               Expanded(
                                 child: _buildInputField(
                                   controller: nextPremiumController,
@@ -504,21 +504,21 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             ],
                           ),
 
-                          const SizedBox(height: 18),
+                          SizedBox(height: 18),
 
                           // 4. Ledger Checkbox
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             decoration: BoxDecoration(
-                              color: AppColors.surface02,
+                              color: AppColors.of(context).surface02,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Row(
                               children: [
                                 Checkbox(
                                   value: logToExpenseLedger,
-                                  activeColor: AppColors.primaryFixed,
-                                  checkColor: AppColors.canvasBase,
+                                  activeColor: AppColors.limeText(context),
+                                  checkColor: AppColors.of(context).canvasBase,
                                   onChanged: (val) {
                                     setSheetState(() => logToExpenseLedger = val ?? true);
                                   },
@@ -530,13 +530,13 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                       Text(
                                         'Log to Family Expenses',
                                         style: AppTypography.bodySm(
-                                          color: AppColors.textPrimary,
+                                          color: AppColors.of(context).textPrimary,
                                         ).copyWith(fontWeight: FontWeight.w600),
                                       ),
                                       Text(
                                         'Syncs ₹${paidAmountController.text} outflow with Family Spent and Insights',
                                         style: AppTypography.caption(
-                                          color: AppColors.textMuted,
+                                          color: AppColors.of(context).textMuted,
                                         ).copyWith(fontSize: 10),
                                       ),
                                     ],
@@ -546,7 +546,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             ),
                           ),
 
-                          const SizedBox(height: 24),
+                          SizedBox(height: 24),
 
                           // Submit Button
                           SizedBox(
@@ -559,7 +559,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                       final paidAmount = double.tryParse(paidAmountController.text.trim());
                                       if (paidAmount == null || paidAmount <= 0) {
                                         ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(content: Text('Please enter a valid amount paid')),
+                                          SnackBar(content: Text('Please enter a valid amount paid')),
                                         );
                                         return;
                                       }
@@ -628,21 +628,21 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                     },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primaryFixed,
-                                foregroundColor: AppColors.canvasBase,
+                                foregroundColor: AppColors.of(context).onPrimaryFixed,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                               ),
                               child: isSubmitting
-                                  ? const SizedBox(
+                                  ? SizedBox(
                                       width: 22,
                                       height: 22,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: AppColors.canvasBase,
+                                        color: AppColors.of(context).canvasBase,
                                       ),
                                     )
-                                  : const Text(
+                                  : Text(
                                       'Confirm & Record Payment',
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
@@ -684,7 +684,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -715,15 +715,15 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                         Text(
                           'REGISTER POLICY',
                           style: AppTypography.labelSm(
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                             fontWeight: FontWeight.w700,
                           ).copyWith(letterSpacing: 1.0),
                         ),
                         IconButton(
                           onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.close_rounded,
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                           ),
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints(
@@ -733,25 +733,25 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: 4),
                     Text(
                       'Add Family Insurance',
                       style: AppTypography.headlineSm(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
 
                     // 1. Insured Member
                     Text(
                       'INSURED FAMILY MEMBER',
                       style: AppTypography.labelSm(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w700,
                       ).copyWith(fontSize: 10),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     if (_familyMembers.isNotEmpty)
                       Wrap(
                         spacing: 8,
@@ -767,11 +767,11 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                               }
                             },
                             selectedColor: AppColors.primaryFixed,
-                            backgroundColor: AppColors.surface01,
+                            backgroundColor: AppColors.of(context).surface01,
                             labelStyle: TextStyle(
                               color: isSelected
-                                  ? AppColors.canvasBase
-                                  : AppColors.textPrimary,
+                                  ? AppColors.of(context).canvasBase
+                                  : AppColors.of(context).textPrimary,
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
@@ -783,20 +783,20 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                     else
                       Text(
                         'No family members found.',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                       ),
 
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
 
                     // 2. Policy Type
                     Text(
                       'POLICY TYPE',
                       style: AppTypography.labelSm(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w700,
                       ).copyWith(fontSize: 10),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
                       children: [
@@ -816,7 +816,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
 
                     // 3. Policy Name
                     _buildInputField(
@@ -825,7 +825,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       hintText: 'e.g. Care Supreme, HDFC Click 2 Protect',
                     ),
 
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
 
                     // 4. Policy Number (Optional)
                     _buildInputField(
@@ -834,7 +834,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       hintText: 'e.g. POL-9823412',
                     ),
 
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
 
                     // 5. Sum Assured & Premium
                     Row(
@@ -847,7 +847,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             keyboardType: TextInputType.number,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         Expanded(
                           child: _buildInputField(
                             controller: premiumController,
@@ -859,7 +859,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
 
                     // 6. Frequency & Renewal Date
                     Row(
@@ -871,31 +871,31 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                               Text(
                                 'PAYMENT CYCLE',
                                 style: AppTypography.labelSm(
-                                  color: AppColors.textMuted,
+                                  color: AppColors.of(context).textMuted,
                                   fontWeight: FontWeight.w700,
                                 ).copyWith(fontSize: 10),
                               ),
-                              const SizedBox(height: 8),
+                              SizedBox(height: 8),
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 12,
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surface01,
+                                  color: AppColors.of(context).surface01,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: AppColors.ghostBorder,
+                                    color: AppColors.of(context).ghostBorder,
                                     width: 1,
                                   ),
                                 ),
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton<String>(
                                     value: premiumFrequency,
-                                    dropdownColor: AppColors.surface01,
+                                    dropdownColor: AppColors.of(context).surface01,
                                     isExpanded: true,
                                     style: AppTypography.bodySm(
-                                      color: AppColors.textPrimary,
+                                      color: AppColors.of(context).textPrimary,
                                     ),
                                     items: const [
                                       DropdownMenuItem(
@@ -924,7 +924,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -932,11 +932,11 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                               Text(
                                 'RENEWAL DUE DATE',
                                 style: AppTypography.labelSm(
-                                  color: AppColors.textMuted,
+                                  color: AppColors.of(context).textMuted,
                                   fontWeight: FontWeight.w700,
                                 ).copyWith(fontSize: 10),
                               ),
-                              const SizedBox(height: 8),
+                              SizedBox(height: 8),
                               InkWell(
                                 onTap: () async {
                                   final picked = await showDatePicker(
@@ -947,11 +947,11 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                     builder: (context, child) {
                                       return Theme(
                                         data: Theme.of(context).copyWith(
-                                          colorScheme: const ColorScheme.dark(
-                                            primary: AppColors.primaryFixed,
-                                            onPrimary: AppColors.canvasBase,
-                                            surface: AppColors.surface01,
-                                            onSurface: AppColors.textPrimary,
+                                          colorScheme: ColorScheme.dark(
+                                            primary: AppColors.limeText(context),
+                                            onPrimary: AppColors.of(context).canvasBase,
+                                            surface: AppColors.of(context).surface01,
+                                            onSurface: AppColors.of(context).textPrimary,
                                           ),
                                         ),
                                         child: child!,
@@ -969,10 +969,10 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                     vertical: 14,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.surface01,
+                                    color: AppColors.of(context).surface01,
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
-                                      color: AppColors.ghostBorder,
+                                      color: AppColors.of(context).ghostBorder,
                                       width: 1,
                                     ),
                                   ),
@@ -983,13 +983,13 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                                       Text(
                                         '${renewalDate.day}/${renewalDate.month}/${renewalDate.year}',
                                         style: AppTypography.bodySm(
-                                          color: AppColors.textPrimary,
+                                          color: AppColors.of(context).textPrimary,
                                         ),
                                       ),
-                                      const Icon(
+                                      Icon(
                                         Icons.calendar_today_outlined,
                                         size: 16,
-                                        color: AppColors.textMuted,
+                                        color: AppColors.of(context).textMuted,
                                       ),
                                     ],
                                   ),
@@ -1001,7 +1001,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
 
                     // 7. Policy Tenure & Past History (Optional)
                     Row(
@@ -1014,7 +1014,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                             keyboardType: TextInputType.number,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         Expanded(
                           child: _buildInputField(
                             controller: installmentsPaidController,
@@ -1026,7 +1026,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 24),
+                    SizedBox(height: 24),
 
                     // Submit Button
                     SizedBox(
@@ -1046,7 +1046,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
 
                                 if (selectedMemberId == null) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
+                                    SnackBar(
                                       content: Text(
                                         'Please select an insured family member.',
                                       ),
@@ -1057,7 +1057,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
 
                                 if (name.isEmpty) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
+                                    SnackBar(
                                       content:
                                           Text('Please enter a policy name.'),
                                     ),
@@ -1111,21 +1111,21 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                               },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primaryFixed,
-                          foregroundColor: AppColors.canvasBase,
+                          foregroundColor: AppColors.of(context).onPrimaryFixed,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: isSubmitting
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: AppColors.canvasBase,
+                                  color: AppColors.of(context).canvasBase,
                                 ),
                               )
-                            : const Text(
+                            : Text(
                                 'Save & Register Policy',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w700,
@@ -1157,10 +1157,10 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
       onSelected: (val) {
         if (val) onSelect(type);
       },
-      selectedColor: AppColors.tertiaryFixed,
-      backgroundColor: AppColors.surface01,
+      selectedColor: AppColors.of(context).tertiaryFixed,
+      backgroundColor: AppColors.of(context).surface01,
       labelStyle: TextStyle(
-        color: isSelected ? AppColors.canvasBase : AppColors.textPrimary,
+        color: isSelected ? AppColors.of(context).canvasBase : AppColors.of(context).textPrimary,
         fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
         fontSize: 12,
       ),
@@ -1179,29 +1179,29 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
         Text(
           label,
           style: AppTypography.labelSm(
-            color: AppColors.textMuted,
+            color: AppColors.of(context).textMuted,
             fontWeight: FontWeight.w700,
           ).copyWith(fontSize: 10),
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: 6),
         TextField(
           controller: controller,
           keyboardType: keyboardType,
-          style: AppTypography.bodySm(color: AppColors.textPrimary),
+          style: AppTypography.bodySm(color: AppColors.of(context).textPrimary),
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: AppTypography.bodySm(color: AppColors.textMuted),
+            hintStyle: AppTypography.bodySm(color: AppColors.of(context).textMuted),
             filled: true,
-            fillColor: AppColors.surface01,
+            fillColor: AppColors.of(context).surface01,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.ghostBorder),
+              borderSide: BorderSide(color: AppColors.of(context).ghostBorder),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.primaryFixed),
+              borderSide: BorderSide(color: AppColors.limeText(context)),
             ),
           ),
         ),
@@ -1212,7 +1212,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       body: SafeArea(
         child: Column(
           children: [
@@ -1234,8 +1234,8 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
 
   Widget _buildBody() {
     if (_isLoading && _lastLoadedOverview == null) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.primaryFixed),
+      return Center(
+        child: CircularProgressIndicator(color: AppColors.limeText(context)),
       );
     }
 
@@ -1246,33 +1246,33 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline_rounded,
-                color: AppColors.dangerCoral,
+                color: AppColors.of(context).dangerCoral,
                 size: 44,
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               Text(
                 'Error loading insurance vault',
-                style: AppTypography.headlineSm(color: AppColors.textPrimary),
+                style: AppTypography.headlineSm(color: AppColors.of(context).textPrimary),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 _errorMessage!,
-                style: AppTypography.bodySm(color: AppColors.textMuted),
+                style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () => _loadData(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryFixed,
-                  foregroundColor: AppColors.canvasBase,
+                  foregroundColor: AppColors.of(context).onPrimaryFixed,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(9999),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Retry',
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -1288,8 +1288,8 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
 
     return RefreshIndicator(
       onRefresh: () => _loadData(silent: true),
-      color: AppColors.primaryFixed,
-      backgroundColor: AppColors.surface01,
+      color: AppColors.limeText(context),
+      backgroundColor: AppColors.of(context).surface01,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
@@ -1301,12 +1301,12 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
             // Hero Card: Total Family Umbrella Cover
             InsuranceVaultHeroCard(overview: overview),
 
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
 
             // Dynamic Filter Carousel
             _buildFilterRow(overview.policies),
 
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
 
             // Section Title: Active Policies & Count
             Row(
@@ -1315,14 +1315,14 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                 Text(
                   'Registered Policies',
                   style: AppTypography.headlineSm(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontWeight: FontWeight.w700,
                   ).copyWith(fontSize: 17),
                 ),
                 Text(
                   '${filteredPolicies.length} POLICIES',
                   style: AppTypography.caption(
-                    color: AppColors.primaryFixed,
+                    color: AppColors.limeText(context),
                   ).copyWith(
                     fontSize: 10,
                     letterSpacing: 0.8,
@@ -1332,7 +1332,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
               ],
             ),
 
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
 
             if (filteredPolicies.isEmpty)
               Container(
@@ -1340,42 +1340,42 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
                 decoration: BoxDecoration(
-                  color: AppColors.surface01,
+                  color: AppColors.of(context).surface01,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+                  border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
                 ),
                 child: Column(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.shield_outlined,
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       size: 40,
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     Text(
                       overview.policies.isEmpty
                           ? 'No Insurance Policies Registered'
                           : 'No policies match this filter',
-                      style: AppTypography.bodyLg(color: AppColors.textPrimary)
+                      style: AppTypography.bodyLg(color: AppColors.of(context).textPrimary)
                           .copyWith(fontWeight: FontWeight.w600),
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: 4),
                     Text(
                       overview.policies.isEmpty
                           ? 'Keep your family protected by registering your health, term life, and vehicle policies.'
                           : 'Try selecting a different filter category above.',
-                      style: AppTypography.bodySm(color: AppColors.textMuted),
+                      style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                       textAlign: TextAlign.center,
                     ),
                     if (overview.policies.isEmpty) ...[
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       ElevatedButton.icon(
                         onPressed: _showAddPolicySheet,
-                        icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('Add First Policy'),
+                        icon: Icon(Icons.add_rounded, size: 18),
+                        label: Text('Add First Policy'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primaryFixed,
-                          foregroundColor: AppColors.canvasBase,
+                          foregroundColor: AppColors.of(context).onPrimaryFixed,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(9999),
                           ),
@@ -1391,7 +1391,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: filteredPolicies.length,
                 separatorBuilder: (context, index) =>
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final policy = filteredPolicies[index];
                   return InsurancePolicyCard(
@@ -1402,7 +1402,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                 },
               ),
 
-            const SizedBox(height: 32),
+            SizedBox(height: 32),
           ],
         ),
       ),
@@ -1420,16 +1420,16 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
               Container(
                 width: 7,
                 height: 7,
-                decoration: const BoxDecoration(
-                  color: AppColors.primaryFixed,
+                decoration: BoxDecoration(
+                  color: AppColors.limeText(context),
                   shape: BoxShape.circle,
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Text(
                 'INSURANCE',
                 style: AppTypography.headlineSm(
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                   fontWeight: FontWeight.w800,
                 ).copyWith(fontSize: 15, letterSpacing: 0.5),
               ),
@@ -1447,14 +1447,14 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
             child: Container(
               width: 32,
               height: 32,
-              decoration: const BoxDecoration(
-                color: AppColors.textPrimary,
+              decoration: BoxDecoration(
+                color: AppColors.of(context).textPrimary,
                 shape: BoxShape.circle,
               ),
-              child: const Center(
+              child: Center(
                 child: Icon(
                   Icons.person,
-                  color: AppColors.canvasBase,
+                  color: AppColors.of(context).canvasBase,
                   size: 18,
                 ),
               ),
@@ -1479,24 +1479,24 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: AppColors.surface02,
+                    color: AppColors.of(context).surface02,
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.05),
                     ),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_back_rounded,
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     size: 18,
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'FAMILY PROTECTION',
                     style: TextStyle(
                       fontFamily: 'SpaceGrotesk',
@@ -1506,11 +1506,11 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       letterSpacing: 0.8,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
                     'Protection & Policies',
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 18),
                   ),
@@ -1522,16 +1522,16 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
           // + Add Policy Pill Button
           ElevatedButton.icon(
             onPressed: _showAddPolicySheet,
-            icon: const Icon(Icons.add_rounded, size: 16),
-            label: const Text('Add Policy'),
+            icon: Icon(Icons.add_rounded, size: 16),
+            label: Text('Add Policy'),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primaryFixed,
-              foregroundColor: AppColors.canvasBase,
+              foregroundColor: AppColors.of(context).onPrimaryFixed,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(9999),
               ),
-              textStyle: const TextStyle(
+              textStyle: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 12,
               ),
@@ -1579,18 +1579,18 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
                     color: _selectedFilter == f['key']
-                        ? AppColors.tertiaryFixed
-                        : AppColors.surface01,
+                        ? AppColors.of(context).tertiaryFixed
+                        : AppColors.of(context).surface01,
                     borderRadius: BorderRadius.circular(9999),
                     border: Border.all(
                       color: _selectedFilter == f['key']
-                          ? AppColors.tertiaryFixed
-                          : Colors.white.withValues(alpha: 0.06),
+                          ? AppColors.of(context).tertiaryFixed
+                          : AppColors.of(context).ghostBorder,
                     ),
                     boxShadow: _selectedFilter == f['key']
                         ? [
                             BoxShadow(
-                              color: AppColors.tertiaryFixed
+                              color: AppColors.of(context).tertiaryFixed
                                   .withValues(alpha: 0.3),
                               blurRadius: 12,
                               offset: const Offset(0, 2),
@@ -1604,7 +1604,7 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                       fontFamily: 'Manrope',
                       color: _selectedFilter == f['key']
                           ? Colors.black
-                          : AppColors.textMuted,
+                          : AppColors.of(context).textMuted,
                       fontSize: 12,
                       fontWeight: _selectedFilter == f['key']
                           ? FontWeight.w700

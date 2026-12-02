@@ -196,9 +196,9 @@ class _TargetsScreenState extends State<TargetsScreen> {
         if (_limits.isNotEmpty || _gaugeData.hasMasterBudget || _sinkingFunds.isNotEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Row(
+              content: Row(
                 children: [
-                  Icon(Icons.wifi_off_rounded, color: AppColors.dangerCoral, size: 18),
+                  Icon(Icons.wifi_off_rounded, color: AppColors.of(context).dangerCoral, size: 18),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -208,7 +208,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                   ),
                 ],
               ),
-              backgroundColor: AppColors.surface02,
+              backgroundColor: AppColors.of(context).surface02,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               duration: const Duration(seconds: 3),
@@ -249,7 +249,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surface01,
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -264,7 +264,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.surface03,
+                    color: AppColors.of(context).surface03,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -272,7 +272,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                 Text(
                   'Select Target Period',
                   style: AppTypography.headlineSm(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -292,14 +292,14 @@ class _TargetsScreenState extends State<TargetsScreen> {
                               : Icons.radio_button_off_rounded,
                           color: isSelected
                               ? AppColors.primaryFixed
-                              : AppColors.textMuted,
+                              : AppColors.of(context).textMuted,
                         ),
                         title: Text(
                           opt['label'] as String,
                           style: TextStyle(
                             color: isSelected
                                 ? AppColors.primaryFixed
-                                : AppColors.textPrimary,
+                                : AppColors.of(context).textPrimary,
                             fontWeight: isSelected
                                 ? FontWeight.w700
                                 : FontWeight.w500,
@@ -346,7 +346,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
   void _showLimitDetail(MonthlyLimitItem limit) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surface01,
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -363,7 +363,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                     width: 36,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.surface03,
+                      color: AppColors.of(context).surface03,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -387,7 +387,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           Text(
                             limit.title,
                             style: AppTypography.headlineSm(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -395,7 +395,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                             limit.isMaster
                                 ? 'Master Overall Family Cap'
                                 : 'Category: ${limit.title} • ${limit.timeFrame ?? "MONTHLY"}',
-                            style: AppTypography.bodySm(color: AppColors.textMuted),
+                            style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                           ),
                         ],
                       ),
@@ -408,9 +408,9 @@ class _TargetsScreenState extends State<TargetsScreen> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppColors.surface02,
+                    color: AppColors.of(context).surface02,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.ghostBorder),
+                    border: Border.all(color: AppColors.of(context).ghostBorder),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -420,14 +420,14 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         children: [
                           Text('CURRENT SPENT',
                               style: AppTypography.labelSm(
-                                  color: AppColors.textMuted)),
+                                  color: AppColors.of(context).textMuted)),
                           const SizedBox(height: 2),
                           Text(
                               '₹${CurrencyFormatter.formatInr(limit.currentSpent)}',
                               style: TextStyle(
                                   color: limit.isWarning
-                                      ? AppColors.dangerCoral
-                                      : AppColors.textPrimary,
+                                      ? AppColors.of(context).dangerCoral
+                                      : AppColors.of(context).textPrimary,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16)),
                         ],
@@ -437,12 +437,12 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         children: [
                           Text('MONTHLY CAP',
                               style: AppTypography.labelSm(
-                                  color: AppColors.textMuted)),
+                                  color: AppColors.of(context).textMuted)),
                           const SizedBox(height: 2),
                           Text(
                               '₹${CurrencyFormatter.formatInr(limit.limitCap)}',
-                              style: const TextStyle(
-                                  color: AppColors.primaryFixed,
+                              style: TextStyle(
+                                  color: AppColors.limeText(context),
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16)),
                         ],
@@ -457,7 +457,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                   borderRadius: BorderRadius.circular(8),
                   child: LinearProgressIndicator(
                     value: (limit.percentageUsed / 100).clamp(0.0, 1.0),
-                    backgroundColor: AppColors.surface03,
+                    backgroundColor: AppColors.of(context).surface03,
                     color: limit.accentColor,
                     minHeight: 8,
                   ),
@@ -470,7 +470,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         style: AppTypography.bodySm(color: limit.accentColor)),
                     Text(
                         '${limit.percentageUsed.toStringAsFixed(1)}% consumed',
-                        style: AppTypography.bodySm(color: AppColors.textMuted)),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted)),
                   ],
                 ),
                 const SizedBox(height: 24),
@@ -484,18 +484,18 @@ class _TargetsScreenState extends State<TargetsScreen> {
                       Navigator.of(ctx).pop();
                       _confirmDeleteTarget(limit);
                     },
-                    icon: const Icon(Icons.delete_outline,
-                        color: AppColors.dangerCoral),
+                    icon: Icon(Icons.delete_outline,
+                        color: AppColors.of(context).dangerCoral),
                     label: Text(
                         limit.isMaster
                             ? 'Delete Master Monthly Budget'
                             : 'Delete Spending Limit',
-                        style: const TextStyle(
-                            color: AppColors.dangerCoral,
+                        style: TextStyle(
+                            color: AppColors.of(context).dangerCoral,
                             fontWeight: FontWeight.bold)),
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
-                          color: AppColors.dangerCoral.withValues(alpha: 0.5)),
+                          color: AppColors.of(context).dangerCoral.withValues(alpha: 0.5)),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
                     ),
@@ -513,28 +513,28 @@ class _TargetsScreenState extends State<TargetsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        backgroundColor: AppColors.surface02,
+        backgroundColor: AppColors.of(context).surface02,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
             limit.isMaster ? 'Delete Master Budget?' : 'Delete Target?',
-            style: const TextStyle(color: AppColors.textPrimary)),
+            style: TextStyle(color: AppColors.of(context).textPrimary)),
         content: Text(
           limit.isMaster
               ? 'Are you sure you want to delete the Master Monthly Budget? Sub-category limits will also lose their master ceiling.'
               : 'Are you sure you want to delete the spending limit for "${limit.title}"?',
-          style: const TextStyle(color: AppColors.textMuted),
+          style: TextStyle(color: AppColors.of(context).textMuted),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),
-            child: const Text('Cancel',
-                style: TextStyle(color: AppColors.textMuted)),
+            child: Text('Cancel',
+                style: TextStyle(color: AppColors.of(context).textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.dangerCoral),
+                backgroundColor: AppColors.of(context).dangerCoral),
             onPressed: () => Navigator.of(c).pop(true),
-            child: const Text('Delete'),
+            child: Text('Delete'),
           ),
         ],
       ),
@@ -550,7 +550,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
               content: Text(limit.isMaster
                   ? 'Master Monthly Budget removed'
                   : 'Target "${limit.title}" removed'),
-              backgroundColor: AppColors.surface03,
+              backgroundColor: AppColors.of(context).surface03,
             ),
           );
         }
@@ -559,7 +559,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Error deleting target: $e'),
-              backgroundColor: AppColors.dangerCoral,
+              backgroundColor: AppColors.of(context).dangerCoral,
             ),
           );
         }
@@ -573,7 +573,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
     final categoryLimits = _limits.where((l) => !l.isMaster).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       appBar: FinimoAppBar(
         onProfileTap: () {
           Navigator.of(context).push(
@@ -585,8 +585,8 @@ class _TargetsScreenState extends State<TargetsScreen> {
         },
       ),
       body: RefreshIndicator(
-        color: AppColors.primaryFixed,
-        backgroundColor: AppColors.surface02,
+        color: AppColors.limeText(context),
+        backgroundColor: AppColors.of(context).surface02,
         onRefresh: _loadData,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(
@@ -606,7 +606,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                       Text(
                         'Targets & Budgets',
                         style: AppTypography.headlineMd(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                         ).copyWith(
                           fontSize: 26,
                           fontWeight: FontWeight.w700,
@@ -615,7 +615,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                       const SizedBox(height: 2),
                       Text(
                         'Monthly budget & limits',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                       ),
                     ],
                   ),
@@ -628,10 +628,10 @@ class _TargetsScreenState extends State<TargetsScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
-                        color: AppColors.surface02,
+                        color: AppColors.of(context).surface02,
                         borderRadius: BorderRadius.circular(9999),
                         border:
-                            Border.all(color: AppColors.ghostBorder, width: 1),
+                            Border.all(color: AppColors.of(context).ghostBorder, width: 1),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -639,14 +639,14 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           Text(
                             _monthSelectorLabel,
                             style: AppTypography.labelMd(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(width: 4),
-                          const Icon(
+                          Icon(
                             Icons.keyboard_arrow_down_rounded,
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                             size: 18,
                           ),
                         ],
@@ -659,11 +659,11 @@ class _TargetsScreenState extends State<TargetsScreen> {
               const SizedBox(height: 18),
 
               if (_isLoading && _limits.isEmpty && !_gaugeData.hasMasterBudget && _sinkingFunds.isEmpty)
-                const Center(
+                Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 40),
                     child: CircularProgressIndicator(
-                        color: AppColors.primaryFixed),
+                        color: AppColors.limeText(context)),
                   ),
                 )
               else if (_errorMessage != null && _limits.isEmpty && !_gaugeData.hasMasterBudget && _sinkingFunds.isEmpty)
@@ -672,16 +672,16 @@ class _TargetsScreenState extends State<TargetsScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 40),
                     child: Column(
                       children: [
-                        const Icon(Icons.error_outline,
-                            color: AppColors.dangerCoral, size: 36),
+                        Icon(Icons.error_outline,
+                            color: AppColors.of(context).dangerCoral, size: 36),
                         const SizedBox(height: 10),
                         Text('Error loading targets:\n$_errorMessage',
                             textAlign: TextAlign.center,
                             style:
-                                const TextStyle(color: AppColors.dangerCoral)),
+                                TextStyle(color: AppColors.of(context).dangerCoral)),
                         const SizedBox(height: 14),
                         ElevatedButton(
-                            onPressed: _loadData, child: const Text('Retry')),
+                            onPressed: _loadData, child: Text('Retry')),
                       ],
                     ),
                   ),
@@ -702,10 +702,10 @@ class _TargetsScreenState extends State<TargetsScreen> {
                     padding: const EdgeInsets.all(18),
                     margin: const EdgeInsets.only(bottom: 24),
                     decoration: BoxDecoration(
-                      color: AppColors.surface01,
+                      color: AppColors.of(context).surface01,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
-                        color: AppColors.primaryFixed.withValues(alpha: 0.35),
+                        color: AppColors.limeText(context).withValues(alpha: 0.35),
                         width: 1.2,
                       ),
                     ),
@@ -717,13 +717,13 @@ class _TargetsScreenState extends State<TargetsScreen> {
                             Container(
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: AppColors.primaryFixed
+                                color: AppColors.limeText(context)
                                     .withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.account_balance_wallet_outlined,
-                                color: AppColors.primaryFixed,
+                                color: AppColors.limeText(context),
                                 size: 24,
                               ),
                             ),
@@ -735,7 +735,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                                   Text(
                                     'Set Master Monthly Budget',
                                     style: AppTypography.headlineSm(
-                                      color: AppColors.textPrimary,
+                                      color: AppColors.of(context).textPrimary,
                                       fontWeight: FontWeight.w700,
                                     ).copyWith(fontSize: 16),
                                   ),
@@ -743,7 +743,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                                   Text(
                                     'Mandatory first step to activate budget pacing and category allocations.',
                                     style: AppTypography.bodySm(
-                                        color: AppColors.textMuted),
+                                        color: AppColors.of(context).textMuted),
                                   ),
                                 ],
                               ),
@@ -764,12 +764,12 @@ class _TargetsScreenState extends State<TargetsScreen> {
                                 hasMasterBudget: false,
                               );
                             },
-                            icon: const Icon(Icons.add,
-                                size: 18, color: AppColors.canvasBase),
-                            label: const Text(
+                            icon: Icon(Icons.add,
+                                size: 18, color: AppColors.of(context).canvasBase),
+                            label: Text(
                               'Set Master Monthly Budget',
                               style: TextStyle(
-                                  color: AppColors.canvasBase,
+                                  color: AppColors.of(context).canvasBase,
                                   fontWeight: FontWeight.bold),
                             ),
                             style: ElevatedButton.styleFrom(
@@ -791,10 +791,10 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           horizontal: 16, vertical: 14),
                       margin: const EdgeInsets.only(bottom: 20),
                       decoration: BoxDecoration(
-                        color: AppColors.surface01,
+                        color: AppColors.of(context).surface01,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: AppColors.primaryFixed.withValues(alpha: 0.25),
+                          color: AppColors.limeText(context).withValues(alpha: 0.25),
                         ),
                       ),
                       child: Row(
@@ -805,12 +805,12 @@ class _TargetsScreenState extends State<TargetsScreen> {
                               Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primaryFixed
+                                  color: AppColors.limeText(context)
                                       .withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
-                                child: const Icon(Icons.shield_outlined,
-                                    color: AppColors.primaryFixed, size: 20),
+                                child: Icon(Icons.shield_outlined,
+                                    color: AppColors.limeText(context), size: 20),
                               ),
                               const SizedBox(width: 12),
                               Column(
@@ -819,7 +819,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                                   Text(
                                     masterTarget.title,
                                     style: AppTypography.labelMd(
-                                      color: AppColors.textPrimary,
+                                      color: AppColors.of(context).textPrimary,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
@@ -827,7 +827,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                                   Text(
                                     'Allocated: ${CurrencyFormatter.formatInr(_gaugeData.allocatedCategoryAmount)} • Cushion: ${CurrencyFormatter.formatInr(_gaugeData.unallocatedBuffer)}',
                                     style: AppTypography.bodySm(
-                                            color: AppColors.textMuted)
+                                            color: AppColors.of(context).textMuted)
                                         .copyWith(fontSize: 11),
                                   ),
                                 ],
@@ -838,7 +838,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
-                              color: AppColors.surface02,
+                              color: AppColors.of(context).surface02,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
@@ -847,13 +847,13 @@ class _TargetsScreenState extends State<TargetsScreen> {
                                 Text(
                                   CurrencyFormatter.formatInr(masterTarget.limitCap),
                                   style: AppTypography.labelSm(
-                                    color: AppColors.primaryFixed,
+                                    color: AppColors.limeText(context),
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Icon(Icons.tune_rounded,
-                                    size: 13, color: AppColors.primaryFixed),
+                                Icon(Icons.tune_rounded,
+                                    size: 13, color: AppColors.limeText(context)),
                               ],
                             ),
                           ),
@@ -871,7 +871,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         Text(
                           'Category Allocations',
                           style: AppTypography.headlineSm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -879,7 +879,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         Text(
                           '${categoryLimits.length}',
                           style: AppTypography.labelSm(
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                             fontWeight: FontWeight.w600,
                           ).copyWith(fontSize: 12),
                         ),
@@ -905,22 +905,22 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryFixed.withValues(alpha: 0.12),
+                            color: AppColors.limeText(context).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                                color: AppColors.primaryFixed
+                                color: AppColors.limeText(context)
                                     .withValues(alpha: 0.3)),
                           ),
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(Icons.add,
-                                  size: 14, color: AppColors.primaryFixed),
+                                  size: 14, color: AppColors.limeText(context)),
                               SizedBox(width: 4),
                               Text(
                                 'Add Category',
                                 style: TextStyle(
-                                  color: AppColors.primaryFixed,
+                                  color: AppColors.limeText(context),
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -933,7 +933,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                       Text(
                         'LOCKED',
                         style: AppTypography.labelSm(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           fontWeight: FontWeight.w600,
                         ).copyWith(fontSize: 10),
                       ),
@@ -947,9 +947,9 @@ class _TargetsScreenState extends State<TargetsScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppColors.surface01,
+                      color: AppColors.of(context).surface01,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.ghostBorder),
+                      border: Border.all(color: AppColors.of(context).ghostBorder),
                     ),
                     child: Column(
                       children: [
@@ -957,7 +957,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           masterTarget == null
                               ? Icons.lock_outline_rounded
                               : Icons.pie_chart_outline_rounded,
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           size: 30,
                         ),
                         const SizedBox(height: 10),
@@ -966,7 +966,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                               ? 'Category limits locked'
                               : 'No category limits allocated yet',
                           style: AppTypography.headlineSm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                           ).copyWith(fontSize: 15),
                         ),
@@ -977,7 +977,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                               : 'Allocate sub-limits for Groceries, Dining, etc. from your ${CurrencyFormatter.formatInr(_gaugeData.unallocatedBuffer)} cushion.',
                           textAlign: TextAlign.center,
                           style:
-                              AppTypography.bodySm(color: AppColors.textMuted),
+                              AppTypography.bodySm(color: AppColors.of(context).textMuted),
                         ),
                         if (masterTarget != null) ...[
                           const SizedBox(height: 14),
@@ -995,18 +995,18 @@ class _TargetsScreenState extends State<TargetsScreen> {
                                     _gaugeData.allocatedCategoryAmount,
                               );
                             },
-                            icon: const Icon(Icons.add,
-                                size: 16, color: AppColors.primaryFixed),
-                            label: const Text(
+                            icon: Icon(Icons.add,
+                                size: 16, color: AppColors.limeText(context)),
+                            label: Text(
                               'Allocate Category Limit',
                               style: TextStyle(
-                                color: AppColors.primaryFixed,
+                                color: AppColors.limeText(context),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(
-                                  color: AppColors.primaryFixed),
+                              side: BorderSide(
+                                  color: AppColors.limeText(context)),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),
@@ -1042,7 +1042,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         Text(
                           'Savings Goals & Events',
                           style: AppTypography.headlineSm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -1050,15 +1050,15 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         Container(
                           width: 20,
                           height: 20,
-                          decoration: const BoxDecoration(
-                            color: AppColors.secondaryContainer,
+                          decoration: BoxDecoration(
+                            color: AppColors.of(context).secondaryContainer,
                             shape: BoxShape.circle,
                           ),
                           child: Center(
                             child: Text(
                               '${_sinkingFunds.length}',
-                              style: const TextStyle(
-                                color: AppColors.secondary,
+                              style: TextStyle(
+                                color: AppColors.of(context).secondary,
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -1081,22 +1081,22 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: AppColors.secondary.withValues(alpha: 0.12),
+                            color: AppColors.of(context).secondary.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
-                                color: AppColors.secondary
+                                color: AppColors.of(context).secondary
                                     .withValues(alpha: 0.3)),
                           ),
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(Icons.add,
-                                  size: 14, color: AppColors.secondary),
+                                  size: 14, color: AppColors.of(context).secondary),
                               SizedBox(width: 4),
                               Text(
                                 'New Pool',
                                 style: TextStyle(
-                                  color: AppColors.secondary,
+                                  color: AppColors.of(context).secondary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -1111,7 +1111,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         child: Text(
                           'VIEW ALL',
                           style: AppTypography.labelSm(
-                            color: AppColors.secondary,
+                            color: AppColors.of(context).secondary,
                             fontWeight: FontWeight.w700,
                           ).copyWith(fontSize: 10),
                         ),
@@ -1128,17 +1128,17 @@ class _TargetsScreenState extends State<TargetsScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.purpleSubtle,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.ghostBorder),
+                      border: Border.all(color: AppColors.of(context).ghostBorder),
                     ),
                     child: Column(
                       children: [
-                        const Icon(Icons.celebration_outlined,
-                            color: AppColors.secondary, size: 32),
+                        Icon(Icons.celebration_outlined,
+                            color: AppColors.of(context).secondary, size: 32),
                         const SizedBox(height: 10),
                         Text(
                           'No active sinking pools',
                           style: AppTypography.headlineSm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                           ).copyWith(fontSize: 16),
                         ),
@@ -1147,7 +1147,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           'Create a shared budget pool for Durga Puja, Diwali, or Family Trips.',
                           textAlign: TextAlign.center,
                           style:
-                              AppTypography.bodySm(color: AppColors.textMuted),
+                              AppTypography.bodySm(color: AppColors.of(context).textMuted),
                         ),
                         const SizedBox(height: 14),
                         OutlinedButton.icon(
@@ -1158,14 +1158,14 @@ class _TargetsScreenState extends State<TargetsScreen> {
                               onEventCreated: _loadData,
                             );
                           },
-                          icon: const Icon(Icons.add,
-                              size: 16, color: AppColors.secondary),
-                          label: const Text('New Sinking Pool',
+                          icon: Icon(Icons.add,
+                              size: 16, color: AppColors.of(context).secondary),
+                          label: Text('New Sinking Pool',
                               style: TextStyle(
-                                  color: AppColors.secondary,
+                                  color: AppColors.of(context).secondary,
                                   fontWeight: FontWeight.bold)),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: AppColors.secondary),
+                            side: BorderSide(color: AppColors.of(context).secondary),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10)),
                           ),

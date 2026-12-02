@@ -18,7 +18,7 @@ class FinimoAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.canvasBase.withValues(alpha: 0.85),
+      color: AppColors.of(context).canvasBase.withValues(alpha: 0.85),
       padding: EdgeInsets.only(
         top: MediaQuery.paddingOf(context).top + 8,
         bottom: 8,
@@ -32,7 +32,7 @@ class FinimoAppBar extends StatelessWidget implements PreferredSizeWidget {
           Text(
             'FINIMO',
             style: AppTypography.headlineSm(
-              color: AppColors.textPrimary,
+              color: AppColors.of(context).textPrimary,
               fontWeight: FontWeight.w700,
             ).copyWith(
               letterSpacing: -0.5,
@@ -45,9 +45,9 @@ class FinimoAppBar extends StatelessWidget implements PreferredSizeWidget {
             children: [
               IconButton(
                 onPressed: onNotificationTap,
-                icon: const Icon(
+                icon: Icon(
                   Icons.notifications_outlined,
-                  color: AppColors.textMuted,
+                  color: AppColors.of(context).textMuted,
                   size: 22,
                 ),
                 padding: EdgeInsets.zero,
@@ -60,19 +60,19 @@ class FinimoAppBar extends StatelessWidget implements PreferredSizeWidget {
                   width: 34,
                   height: 34,
                   decoration: BoxDecoration(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.white.withValues(alpha: 0.15),
+                        color: AppColors.of(context).ghostBorder,
                         blurRadius: 12,
                       ),
                     ],
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.person,
-                      color: AppColors.canvasBase,
+                      color: AppColors.of(context).canvasBase,
                       size: 20,
                     ),
                   ),

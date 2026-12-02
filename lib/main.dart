@@ -4,19 +4,12 @@ import 'screens/splash_screen.dart';
 import 'services/auth_repository.dart';
 import 'services/home_repository.dart';
 import 'theme/app_colors.dart';
+import 'theme/app_theme.dart';
+import 'theme/theme_controller.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Dark navigation bar and status bar matching OLED black theme
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: AppColors.canvasBase,
-      systemNavigationBarIconBrightness: Brightness.light,
-    ),
-  );
+  await ThemeController.instance.loadSavedThemeMode();
 
   runApp(const FinimoApp());
 }
@@ -36,24 +29,36 @@ class FinimoApp extends StatelessWidget {
     final effectiveHomeRepository = homeRepository ?? MockHomeRepository();
     final effectiveAuthRepository = authRepository ?? HttpAuthRepository();
 
-    return MaterialApp(
-      title: 'FINIMO',
-      debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.dark,
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: AppColors.canvasBase,
-        colorScheme: const ColorScheme.dark(
-          surface: AppColors.canvasBase,
-          primary: AppColors.primaryFixed,
-          secondary: AppColors.secondary,
-          error: AppColors.dangerCoral,
-        ),
-      ),
-      home: SplashScreen(
-        authRepository: effectiveAuthRepository,
-        homeRepository: effectiveHomeRepository,
-      ),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.instance,
+      builder: (context, themeMode, _) {
+        return MaterialApp(
+          title: 'FINIMO',
+          debugShowCheckedModeBanner: false,
+          themeMode: themeMode,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          builder: (context, child) {
+            final isLight = Theme.of(context).brightness == Brightness.light;
+            final palette = AppColors.of(context);
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle(
+                statusBarColor: Colors.transparent,
+                statusBarIconBrightness:
+                    isLight ? Brightness.dark : Brightness.light,
+                systemNavigationBarColor: palette.canvasBase,
+                systemNavigationBarIconBrightness:
+                    isLight ? Brightness.dark : Brightness.light,
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
+          home: SplashScreen(
+            authRepository: effectiveAuthRepository,
+            homeRepository: effectiveHomeRepository,
+          ),
+        );
+      },
     );
   }
 }

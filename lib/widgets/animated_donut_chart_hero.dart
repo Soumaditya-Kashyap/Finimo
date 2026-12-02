@@ -70,10 +70,10 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
       final score = widget.data.budgetHealthScorePct!;
       badgeLabel = 'Health: $score%';
       badgeColor =
-          score >= 70 ? AppColors.primaryFixed : AppColors.dangerCoral;
+          score >= 70 ? AppColors.primaryFixed : AppColors.of(context).dangerCoral;
     } else if (widget.data.totalOutflow == 0) {
       badgeLabel = 'Zero Outflow';
-      badgeColor = AppColors.tertiaryFixed;
+      badgeColor = AppColors.of(context).tertiaryFixed;
     } else {
       badgeLabel = 'Active Pacing';
       badgeColor = const Color(0xFFA6CF00);
@@ -95,9 +95,9 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.ghostBorder, width: 1),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.5),
@@ -119,7 +119,7 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.primaryFixed.withValues(alpha: 0.12),
+                    AppColors.limeText(context).withValues(alpha: 0.12),
                     Colors.transparent,
                   ],
                 ),
@@ -136,7 +136,7 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.secondary.withValues(alpha: 0.1),
+                    AppColors.of(context).secondary.withValues(alpha: 0.1),
                     Colors.transparent,
                   ],
                 ),
@@ -158,6 +158,7 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
                       painter: _DonutChartPainter(
                         categories: widget.data.categories,
                         animationProgress: progress,
+                        trackColor: AppColors.of(context).surface02,
                       ),
                       child: Center(
                         child: Column(
@@ -166,7 +167,7 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
                             Text(
                               'TOTAL EXPENSES',
                               style: AppTypography.labelSm(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                                 fontWeight: FontWeight.w700,
                               ).copyWith(
                                 fontSize: 9.5,
@@ -179,7 +180,7 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
                                 widget.data.totalOutflow * progress,
                               ),
                               style: AppTypography.displayLg(
-                                color: AppColors.textPrimary,
+                                color: AppColors.of(context).textPrimary,
                               ).copyWith(
                                 fontSize: 32,
                                 fontWeight: FontWeight.w800,
@@ -193,7 +194,7 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
                                 vertical: 3,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.surface02,
+                                color: AppColors.of(context).surface02,
                                 borderRadius: BorderRadius.circular(9999),
                               ),
                               child: Row(
@@ -240,12 +241,12 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
                 children: [
                   Text(
                     paceLabel,
-                    style: AppTypography.bodySm(color: AppColors.textMuted),
+                    style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                   ),
                   Text(
                     '$daysRecorded DAYS RECORDED',
                     style: AppTypography.labelSm(
-                      color: AppColors.primaryFixed,
+                      color: AppColors.limeText(context),
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 10, letterSpacing: 0.8),
                   ),
@@ -262,10 +263,12 @@ class _AnimatedDonutChartHeroState extends State<AnimatedDonutChartHero>
 class _DonutChartPainter extends CustomPainter {
   final List<InsightCategoryBurn> categories;
   final double animationProgress;
+  final Color trackColor;
 
   _DonutChartPainter({
     required this.categories,
     required this.animationProgress,
+    required this.trackColor,
   });
 
   @override
@@ -276,7 +279,7 @@ class _DonutChartPainter extends CustomPainter {
 
     // Background track
     final trackPaint = Paint()
-      ..color = AppColors.surface02
+      ..color = trackColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth;
 

@@ -186,11 +186,11 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: Container(
-        decoration: const BoxDecoration(
-          color: Color(0xFF101014),
+        decoration: BoxDecoration(
+          color: AppColors.of(context).surface01,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           border: Border(
-            top: BorderSide(color: AppColors.ghostBorder, width: 1),
+            top: BorderSide(color: AppColors.of(context).ghostBorder, width: 1),
           ),
         ),
         padding: EdgeInsets.fromLTRB(
@@ -209,7 +209,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.surface03,
+                    color: AppColors.of(context).surface03,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -224,7 +224,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                       Text(
                         _step == 0 ? 'FORGOT PASSWORD' : 'RESET PASSWORD',
                         style: AppTypography.labelSm(
-                          color: AppColors.primaryFixed,
+                          color: AppColors.limeText(context),
                           fontWeight: FontWeight.w700,
                         ).copyWith(letterSpacing: 1.0),
                       ),
@@ -234,7 +234,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                             ? 'Request Reset Token'
                             : 'Create New Password',
                         style: AppTypography.headlineSm(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -243,12 +243,12 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   IconButton(
                     onPressed:
                         _isSubmitting ? null : () => Navigator.of(context).pop(),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close_rounded,
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ),
                     style: IconButton.styleFrom(
-                      backgroundColor: AppColors.surface02,
+                      backgroundColor: AppColors.of(context).surface02,
                       minimumSize: const Size(34, 34),
                       padding: const EdgeInsets.all(6),
                     ),
@@ -260,7 +260,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                 _step == 0
                     ? 'Enter your registered email address. We will generate a single-use reset token valid for 30 minutes.'
                     : 'Paste the single-use reset token and choose a strong password (minimum 10 characters).',
-                style: AppTypography.bodySm(color: AppColors.textMuted)
+                style: AppTypography.bodySm(color: AppColors.of(context).textMuted)
                     .copyWith(height: 1.4),
               ),
               const SizedBox(height: 18),
@@ -269,18 +269,18 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryFixed.withValues(alpha: 0.1),
+                    color: AppColors.limeText(context).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: AppColors.primaryFixed.withValues(alpha: 0.3),
+                      color: AppColors.limeText(context).withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.mark_email_read_outlined,
-                        color: AppColors.primaryFixed,
+                        color: AppColors.limeText(context),
                         size: 18,
                       ),
                       const SizedBox(width: 10),
@@ -288,7 +288,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                         child: Text(
                           _infoMessage!,
                           style: AppTypography.caption(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                           ).copyWith(fontSize: 12, height: 1.35),
                         ),
                       ),
@@ -302,18 +302,18 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.dangerCoral.withValues(alpha: 0.12),
+                    color: AppColors.of(context).dangerCoral.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: AppColors.dangerCoral.withValues(alpha: 0.35),
+                      color: AppColors.of(context).dangerCoral.withValues(alpha: 0.35),
                     ),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.error_outline_rounded,
-                        color: AppColors.dangerCoral,
+                        color: AppColors.of(context).dangerCoral,
                         size: 18,
                       ),
                       const SizedBox(width: 10),
@@ -321,7 +321,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                         child: Text(
                           _errorMessage!,
                           style: AppTypography.caption(
-                            color: AppColors.dangerCoral,
+                            color: AppColors.of(context).dangerCoral,
                           ).copyWith(fontSize: 12, height: 1.35),
                         ),
                       ),
@@ -362,7 +362,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                       child: Text(
                         'Already have a reset token? Enter it',
                         style: AppTypography.caption(
-                          color: AppColors.primaryFixed,
+                          color: AppColors.limeText(context),
                         ).copyWith(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -392,7 +392,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                       _obscureNewPassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       size: 20,
                     ),
                     onPressed: () {
@@ -414,7 +414,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                       _obscureConfirmPassword
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       size: 20,
                     ),
                     onPressed: () {
@@ -449,7 +449,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                       child: Text(
                         '← Request a new token',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -476,11 +476,11 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
         width: double.infinity,
         height: 52,
         decoration: BoxDecoration(
-          color: AppColors.primaryFixed,
+          color: AppColors.limeText(context),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryFixed.withValues(alpha: 0.3),
+              color: AppColors.limeText(context).withValues(alpha: 0.3),
               blurRadius: 18,
               spreadRadius: 1,
               offset: const Offset(0, 4),
@@ -508,7 +508,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                 ).copyWith(fontSize: 16),
               ),
               const SizedBox(width: 8),
-              const Icon(
+              Icon(
                 Icons.arrow_forward_rounded,
                 color: Colors.black,
                 size: 20,

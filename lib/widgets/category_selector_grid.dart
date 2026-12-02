@@ -7,14 +7,14 @@ class CategorySelectorGrid extends StatelessWidget {
   final List<TransactionCategory> categories;
   final String selectedCategoryId;
   final ValueChanged<String> onSelected;
-  final Color activeColor;
+  final Color? activeColor;
 
   const CategorySelectorGrid({
     super.key,
     required this.categories,
     required this.selectedCategoryId,
     required this.onSelected,
-    this.activeColor = AppColors.primaryFixed,
+    this.activeColor,
   });
 
   @override
@@ -28,7 +28,7 @@ class CategorySelectorGrid extends StatelessWidget {
             Text(
               'Category',
               style: AppTypography.labelMd(
-                color: AppColors.textMuted,
+                color: AppColors.of(context).textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -36,7 +36,7 @@ class CategorySelectorGrid extends StatelessWidget {
               Text(
                 '${categories.length} available',
                 style: AppTypography.labelSm(
-                  color: AppColors.textMuted,
+                  color: AppColors.of(context).textMuted,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -49,13 +49,13 @@ class CategorySelectorGrid extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 20),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.surface01,
+              color: AppColors.of(context).surface01,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.ghostBorder),
+              border: Border.all(color: AppColors.of(context).ghostBorder),
             ),
-            child: const Text(
+            child: Text(
               'No categories found',
-              style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+              style: TextStyle(color: AppColors.of(context).textMuted, fontSize: 13),
             ),
           )
         else
@@ -83,16 +83,16 @@ class CategorySelectorGrid extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                   decoration: BoxDecoration(
                     color:
-                        isSelected ? AppColors.surface02 : AppColors.surface01,
+                        isSelected ? AppColors.of(context).surface02 : AppColors.of(context).surface01,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isSelected ? activeColor : AppColors.ghostBorder,
+                      color: isSelected ? (activeColor ?? AppColors.limeText(context)) : AppColors.of(context).ghostBorder,
                       width: 1,
                     ),
                     boxShadow: isSelected
                         ? [
                             BoxShadow(
-                              color: activeColor.withValues(alpha: 0.12),
+                              color: (activeColor ?? AppColors.limeText(context)).withValues(alpha: 0.12),
                               blurRadius: 12,
                             ),
                           ]
@@ -104,7 +104,7 @@ class CategorySelectorGrid extends StatelessWidget {
                       Icon(
                         cat.icon,
                         size: 15,
-                        color: isSelected ? activeColor : cat.iconColor,
+                        color: isSelected ? (activeColor ?? AppColors.limeText(context)) : cat.iconColor,
                       ),
                       const SizedBox(width: 5),
                       Flexible(
@@ -114,8 +114,8 @@ class CategorySelectorGrid extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTypography.labelSm(
                             color: isSelected
-                                ? activeColor
-                                : AppColors.textPrimary,
+                                ? (activeColor ?? AppColors.limeText(context))
+                                : AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                           ).copyWith(
                             fontSize: 11,

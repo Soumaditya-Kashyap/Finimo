@@ -252,8 +252,8 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
     if (amount <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Please enter an amount greater than ₹0'),
-          backgroundColor: AppColors.dangerCoral,
+          content: Text('Please enter an amount greater than ₹0'),
+          backgroundColor: AppColors.of(context).dangerCoral,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
@@ -264,8 +264,8 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
     if (_selectedCategoryId.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Please select a category'),
-          backgroundColor: AppColors.dangerCoral,
+          content: Text('Please select a category'),
+          backgroundColor: AppColors.of(context).dangerCoral,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
@@ -280,8 +280,8 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
     if (payerId.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('No member selected'),
-          backgroundColor: AppColors.dangerCoral,
+          content: Text('No member selected'),
+          backgroundColor: AppColors.of(context).dangerCoral,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
@@ -293,8 +293,8 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
       if (_selectedEvent == null && widget.initialEventId == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Please select or create an active event pool to log event expenses.'),
-            backgroundColor: AppColors.dangerCoral,
+            content: Text('Please select or create an active event pool to log event expenses.'),
+            backgroundColor: AppColors.of(context).dangerCoral,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
@@ -314,7 +314,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
           icon: Icons.receipt_long_outlined,
           iconColor: _selectedType == TransactionType.expense
               ? AppColors.primaryFixed
-              : AppColors.tertiaryFixed,
+              : AppColors.of(context).tertiaryFixed,
         ),
       );
       title = selectedCat.name;
@@ -359,21 +359,21 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
       if (!mounted) return;
 
       final accentColor = widget.isEventExpenseOnly
-          ? AppColors.secondary
-          : (isExpense ? AppColors.primaryFixed : AppColors.tertiaryFixed);
+          ? AppColors.of(context).secondary
+          : (isExpense ? AppColors.primaryFixed : AppColors.of(context).tertiaryFixed);
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(
             children: [
-              const Icon(Icons.check_circle_rounded,
-                  color: AppColors.canvasBase, size: 20),
-              const SizedBox(width: 8),
+              Icon(Icons.check_circle_rounded,
+                  color: AppColors.of(context).canvasBase, size: 20),
+              SizedBox(width: 8),
               Expanded(
                 child: Text(
                   '$title (₹${amount.toStringAsFixed(2)}) recorded successfully!',
-                  style: const TextStyle(
-                      color: AppColors.canvasBase, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                      color: AppColors.of(context).canvasBase, fontWeight: FontWeight.bold),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -393,7 +393,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to record transaction: $e'),
-          backgroundColor: AppColors.dangerCoral,
+          backgroundColor: AppColors.of(context).dangerCoral,
           behavior: SnackBarBehavior.floating,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -414,14 +414,14 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
 
     final isExpense = _selectedType == TransactionType.expense;
     final accentColor = widget.isEventExpenseOnly
-        ? AppColors.secondary
-        : (isExpense ? AppColors.primaryFixed : AppColors.tertiaryFixed);
+        ? AppColors.of(context).secondary
+        : (isExpense ? AppColors.primaryFixed : AppColors.of(context).tertiaryFixed);
 
     return Padding(
       padding: EdgeInsets.only(top: topOffset, bottom: bottomInset),
       child: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.canvasBase,
+        decoration: BoxDecoration(
+          color: AppColors.of(context).canvasBase,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           boxShadow: [
             BoxShadow(
@@ -447,11 +447,11 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                     width: 44,
                     height: 4.5,
                     decoration: BoxDecoration(
-                      color: AppColors.surface03,
+                      color: AppColors.of(context).surface03,
                       borderRadius: BorderRadius.circular(9999),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
 
                   // Bar Row: Dot + Title + Close Button
                   Row(
@@ -474,13 +474,13 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                               ],
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          SizedBox(width: 8),
                           Text(
                             widget.isEventExpenseOnly
                                 ? 'Add Event Expense'
                                 : (isExpense ? 'Add Expense' : 'Add Income'),
                             style: AppTypography.headlineSm(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -488,13 +488,13 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                       ),
                       IconButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.close_rounded,
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           size: 20,
                         ),
                         style: IconButton.styleFrom(
-                          backgroundColor: AppColors.surface02,
+                          backgroundColor: AppColors.of(context).surface02,
                           padding: const EdgeInsets.all(6),
                           minimumSize: const Size(32, 32),
                         ),
@@ -547,7 +547,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                   });
                                 },
                               ),
-                              const SizedBox(height: 14),
+                              SizedBox(height: 14),
                             ],
 
                             // 2. Transaction Value Display & Quick Presets
@@ -559,22 +559,22 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                               onChanged: (_) => setState(() {}),
                             ),
 
-                            const SizedBox(height: 14),
+                            SizedBox(height: 14),
 
                             // Optional Title / Merchant note input
                             Container(
                               decoration: BoxDecoration(
-                                color: AppColors.surface01,
+                                color: AppColors.of(context).surface01,
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                    color: AppColors.ghostBorder, width: 1),
+                                    color: AppColors.of(context).ghostBorder, width: 1),
                               ),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 14, vertical: 2),
                               child: TextField(
                                 controller: _titleController,
                                 style: AppTypography.labelMd(
-                                    color: AppColors.textPrimary),
+                                    color: AppColors.of(context).textPrimary),
                                 decoration: InputDecoration(
                                   border: InputBorder.none,
                                   isDense: true,
@@ -584,17 +584,17 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                       ? 'Optional title / note (e.g. Swiggy, Fuel)'
                                       : 'Optional title / note (e.g. Salary, Client Payout, Bonus)',
                                   hintStyle: AppTypography.bodySm(
-                                      color: AppColors.textMuted),
-                                  icon: const Icon(
+                                      color: AppColors.of(context).textMuted),
+                                  icon: Icon(
                                     Icons.edit_note_rounded,
-                                    color: AppColors.textMuted,
+                                    color: AppColors.of(context).textMuted,
                                     size: 20,
                                   ),
                                 ),
                               ),
                             ),
 
-                            const SizedBox(height: 16),
+                            SizedBox(height: 16),
 
                             // 3. Paid By / Income By Selector (Dynamic members & contextual labels)
                             PaidByPayerSelector(
@@ -612,7 +612,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                               activeColor: accentColor,
                             ),
 
-                            const SizedBox(height: 16),
+                            SizedBox(height: 16),
 
                             // 4. Spent For / Income For (Whom?) Chips (Dynamic members & contextual labels)
                             BeneficiaryChipSelector(
@@ -629,7 +629,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                               activeColor: accentColor,
                             ),
 
-                            const SizedBox(height: 16),
+                            SizedBox(height: 16),
 
                             // 5. Category Selector Grid (Dynamic categories from API)
                             CategorySelectorGrid(
@@ -642,7 +642,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
 
                             // 6. Conjoined Event Tag Card (Only for Event Expense mode)
                             if (widget.isEventExpenseOnly && deps.events.isNotEmpty) ...[
-                              const SizedBox(height: 16),
+                              SizedBox(height: 16),
                               ConjoinedEventTagCard(
                                 events: deps.events,
                                 selectedEvent: _selectedEvent ?? deps.events.firstOrNull,
@@ -654,7 +654,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                               ),
                             ],
 
-                            const SizedBox(height: 20),
+                            SizedBox(height: 20),
 
                             // 7. Record Transaction Primary Action Button
                             InkWell(
@@ -677,11 +677,11 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                 ),
                                 child: Center(
                                   child: _isSubmitting
-                                      ? const SizedBox(
+                                      ? SizedBox(
                                           width: 22,
                                           height: 22,
                                           child: CircularProgressIndicator(
-                                            color: AppColors.canvasBase,
+                                            color: AppColors.of(context).canvasBase,
                                             strokeWidth: 2.5,
                                           ),
                                         )
@@ -695,14 +695,14 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                                       ? 'Record Expense'
                                                       : 'Record Income'),
                                               style: AppTypography.headlineSm(
-                                                color: AppColors.canvasBase,
+                                                color: AppColors.of(context).canvasBase,
                                                 fontWeight: FontWeight.w700,
                                               ),
                                             ),
-                                            const SizedBox(width: 8),
-                                            const Icon(
+                                            SizedBox(width: 8),
+                                            Icon(
                                               Icons.arrow_forward_rounded,
-                                              color: AppColors.canvasBase,
+                                              color: AppColors.of(context).canvasBase,
                                               size: 20,
                                             ),
                                           ],
@@ -723,14 +723,14 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                           crossFadeState: _showStickyAmount
                               ? CrossFadeState.showSecond
                               : CrossFadeState.showFirst,
-                          firstChild: const SizedBox(
+                          firstChild: SizedBox(
                               width: double.infinity, height: 0),
                           secondChild: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 16, vertical: 8),
                             decoration: BoxDecoration(
-                              color: AppColors.surface01,
+                              color: AppColors.of(context).surface01,
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
                                 color: accentColor.withValues(alpha: 0.35),
@@ -754,12 +754,12 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                           horizontal: 6, vertical: 2),
                                       decoration: BoxDecoration(
                                         color: widget.isEventExpenseOnly
-                                            ? AppColors.secondary
+                                            ? AppColors.of(context).secondary
                                                 .withValues(alpha: 0.15)
                                             : (isExpense
                                                 ? AppColors.primaryFixed
                                                     .withValues(alpha: 0.15)
-                                                : AppColors.tertiaryFixed
+                                                : AppColors.of(context).tertiaryFixed
                                                     .withValues(alpha: 0.15)),
                                         borderRadius: BorderRadius.circular(6),
                                       ),
@@ -775,11 +775,11 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                         ).copyWith(fontSize: 9),
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
+                                    SizedBox(width: 8),
                                     Text(
                                       '₹${_amountController.text.trim().isEmpty ? '0.00' : _amountController.text.trim()}',
                                       style: AppTypography.headlineSm(
-                                        color: AppColors.textPrimary,
+                                        color: AppColors.of(context).textPrimary,
                                         fontWeight: FontWeight.w700,
                                       ).copyWith(fontSize: 18),
                                     ),
@@ -797,7 +797,7 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                   child: Text(
                                     'Edit Value',
                                     style: AppTypography.labelSm(
-                                      color: AppColors.textMuted,
+                                      color: AppColors.of(context).textMuted,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),

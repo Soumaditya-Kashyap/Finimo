@@ -20,9 +20,9 @@ class ActiveEventSnapshotCard extends StatelessWidget {
       return Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: AppColors.purpleSubtle,
+          color: AppColors.of(context).purpleSubtle,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.ghostBorder, width: 1),
+          border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
         ),
         padding: const EdgeInsets.all(18),
         child: Row(
@@ -31,12 +31,12 @@ class ActiveEventSnapshotCard extends StatelessWidget {
               width: 42,
               height: 42,
               decoration: BoxDecoration(
-                color: AppColors.secondaryContainer.withValues(alpha: 0.4),
+                color: AppColors.of(context).secondaryContainer.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.celebration_outlined,
-                color: AppColors.secondary,
+                color: AppColors.of(context).secondary,
               ),
             ),
             const SizedBox(width: 14),
@@ -47,14 +47,14 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                   Text(
                     'No Active Sinking Pool',
                     style: AppTypography.labelMd(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'Shared pool for festivals & events will appear here',
-                    style: AppTypography.caption(color: AppColors.textMuted),
+                    style: AppTypography.caption(color: AppColors.of(context).textMuted),
                   ),
                 ],
               ),
@@ -69,12 +69,12 @@ class ActiveEventSnapshotCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: AppColors.purpleSubtle,
+        color: AppColors.of(context).purpleSubtle,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.ghostBorder, width: 1),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
         boxShadow: [
           BoxShadow(
-            color: AppColors.secondary.withValues(alpha: 0.12),
+            color: AppColors.of(context).secondary.withValues(alpha: 0.12),
             blurRadius: 32,
             offset: const Offset(0, 8),
           ),
@@ -93,7 +93,7 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.secondary.withValues(alpha: 0.14),
+                    AppColors.of(context).secondary.withValues(alpha: 0.14),
                     Colors.transparent,
                   ],
                 ),
@@ -116,14 +116,14 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: AppColors.secondaryContainer
+                            color: AppColors.of(context).secondaryContainer
                                 .withValues(alpha: 0.4),
                             borderRadius: BorderRadius.circular(9999),
                           ),
                           child: Text(
                             'EVENT BUDGET',
                             style: AppTypography.labelSm(
-                              color: AppColors.secondary,
+                              color: AppColors.of(context).secondary,
                               fontWeight: FontWeight.w700,
                             ).copyWith(
                               letterSpacing: 0.8,
@@ -131,13 +131,13 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Text('•',
-                            style: TextStyle(color: AppColors.textMuted)),
+                        Text('•',
+                            style: TextStyle(color: AppColors.of(context).textMuted)),
                         const SizedBox(width: 8),
                         Text(
                           currentEvent.title,
                           style: AppTypography.labelMd(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -146,7 +146,7 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                     Text(
                       '${currentEvent.percentageUsed.toStringAsFixed(1)}%',
                       style: AppTypography.labelSm(
-                        color: AppColors.secondary,
+                        color: AppColors.of(context).secondary,
                         fontWeight: FontWeight.w700,
                       ).copyWith(
                         fontSize: 12,
@@ -170,7 +170,7 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                         Text(
                           CurrencyFormatter.formatInr(currentEvent.totalSpent),
                           style: AppTypography.headlineSm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w700,
                           ).copyWith(
                             fontSize: 18,
@@ -180,7 +180,7 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                         Text(
                           'spent of ${CurrencyFormatter.formatInr(currentEvent.budgetCap)} budget',
                           style: AppTypography.bodySm(
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                           ),
                         ),
                       ],
@@ -188,7 +188,7 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                     Text(
                       '${CurrencyFormatter.formatInr(currentEvent.remainingBudget)} left',
                       style: AppTypography.labelSm(
-                        color: AppColors.dangerCoral,
+                        color: AppColors.of(context).dangerCoral,
                         fontWeight: FontWeight.w600,
                       ).copyWith(
                         fontSize: 12,
@@ -204,7 +204,7 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                   width: double.infinity,
                   height: 10,
                   decoration: BoxDecoration(
-                    color: AppColors.surface02.withValues(alpha: 0.9),
+                    color: AppColors.of(context).surface02.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(9999),
                   ),
                   child: FractionallySizedBox(
@@ -214,16 +214,18 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(9999),
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           colors: [
-                            AppColors.secondary,
-                            Color(0xFFE9B3FF),
-                            AppColors.primaryFixed,
+                            AppColors.of(context).secondary,
+                            const Color(0xFFE9B3FF),
+                            (Theme.of(context).brightness == Brightness.light
+                                ? const Color(0xFF4F7300)
+                                : AppColors.primaryFixed),
                           ],
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primaryFixed.withValues(alpha: 0.4),
+                            color: (Theme.of(context).brightness == Brightness.light ? const Color(0xFF4F7300) : AppColors.primaryFixed).withValues(alpha: 0.4),
                             blurRadius: 6,
                           ),
                         ],
@@ -240,16 +242,16 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.group_outlined,
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           size: 16,
                         ),
                         const SizedBox(width: 6),
                         Text(
                           '${currentEvent.contributingMembersCount} members contributing',
                           style: AppTypography.labelSm(
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                             fontWeight: FontWeight.w500,
                           ).copyWith(
                             fontSize: 11,
@@ -264,14 +266,14 @@ class ActiveEventSnapshotCard extends StatelessWidget {
                           Text(
                             'Breakdown',
                             style: AppTypography.labelMd(
-                              color: AppColors.secondary,
+                              color: AppColors.of(context).secondary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(width: 4),
-                          const Icon(
+                          Icon(
                             Icons.arrow_forward_rounded,
-                            color: AppColors.secondary,
+                            color: AppColors.of(context).secondary,
                             size: 16,
                           ),
                         ],

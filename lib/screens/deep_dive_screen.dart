@@ -105,12 +105,12 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
           });
           if (!silent) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text(
                   'Connection issue. Showing cached insights.',
                   style: TextStyle(color: Colors.white),
                 ),
-                backgroundColor: AppColors.surface02,
+                backgroundColor: AppColors.of(context).surface02,
                 duration: Duration(seconds: 2),
               ),
             );
@@ -141,7 +141,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -158,7 +158,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                   child: Text(
                     'SELECT ANALYTICS PERIOD',
                     style: AppTypography.labelSm(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       fontWeight: FontWeight.w700,
                     ).copyWith(letterSpacing: 1.0),
                   ),
@@ -178,14 +178,14 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                           Icons.calendar_month_outlined,
                           color: isSelected
                               ? AppColors.primaryFixed
-                              : AppColors.textMuted,
+                              : AppColors.of(context).textMuted,
                         ),
                         title: Text(
                           item['label'] as String,
                           style: AppTypography.bodyLg(
                             color: isSelected
                                 ? AppColors.primaryFixed
-                                : AppColors.textPrimary,
+                                : AppColors.of(context).textPrimary,
                           ).copyWith(
                             fontWeight: isSelected
                                 ? FontWeight.w700
@@ -193,9 +193,9 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                           ),
                         ),
                         trailing: isSelected
-                            ? const Icon(
+                            ? Icon(
                                 Icons.check_circle_rounded,
-                                color: AppColors.primaryFixed,
+                                color: AppColors.limeText(context),
                                 size: 20,
                               )
                             : null,
@@ -222,7 +222,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
   void _showMemberPickerSheet() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -239,7 +239,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                   child: Text(
                     'FILTER BY MEMBER POOL',
                     style: AppTypography.labelSm(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       fontWeight: FontWeight.w700,
                     ).copyWith(letterSpacing: 1.0),
                   ),
@@ -249,13 +249,13 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                   leading: Container(
                     width: 34,
                     height: 34,
-                    decoration: const BoxDecoration(
-                      color: AppColors.surface02,
+                    decoration: BoxDecoration(
+                      color: AppColors.of(context).surface02,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.group_rounded,
-                      color: AppColors.primaryFixed,
+                      color: AppColors.limeText(context),
                       size: 18,
                     ),
                   ),
@@ -264,7 +264,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     style: AppTypography.bodyLg(
                       color: _selectedMemberId == null
                           ? AppColors.primaryFixed
-                          : AppColors.textPrimary,
+                          : AppColors.of(context).textPrimary,
                     ).copyWith(
                       fontWeight: _selectedMemberId == null
                           ? FontWeight.w700
@@ -272,9 +272,9 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     ),
                   ),
                   trailing: _selectedMemberId == null
-                      ? const Icon(
+                      ? Icon(
                           Icons.check_circle_rounded,
-                          color: AppColors.primaryFixed,
+                          color: AppColors.limeText(context),
                           size: 20,
                         )
                       : null,
@@ -294,12 +294,12 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                       width: 34,
                       height: 34,
                       decoration: BoxDecoration(
-                        color: AppColors.surface02,
+                        color: AppColors.of(context).surface02,
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: isSelected
                               ? AppColors.primaryFixed
-                              : AppColors.ghostBorder,
+                              : AppColors.of(context).ghostBorder,
                         ),
                       ),
                       child: Center(
@@ -308,7 +308,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                           style: TextStyle(
                             color: isSelected
                                 ? AppColors.primaryFixed
-                                : AppColors.textPrimary,
+                                : AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
                           ),
@@ -320,16 +320,16 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                       style: AppTypography.bodyLg(
                         color: isSelected
                             ? AppColors.primaryFixed
-                            : AppColors.textPrimary,
+                            : AppColors.of(context).textPrimary,
                       ).copyWith(
                         fontWeight:
                             isSelected ? FontWeight.w700 : FontWeight.w500,
                       ),
                     ),
                     trailing: isSelected
-                        ? const Icon(
+                        ? Icon(
                             Icons.check_circle_rounded,
-                            color: AppColors.primaryFixed,
+                            color: AppColors.limeText(context),
                             size: 20,
                           )
                         : null,
@@ -373,7 +373,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       appBar: FinimoAppBar(
         onProfileTap: () {
           Navigator.of(context).push(
@@ -390,8 +390,8 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
 
   Widget _buildBody() {
     if (_isLoading && _lastLoadedData == null) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.primaryFixed),
+      return Center(
+        child: CircularProgressIndicator(color: AppColors.limeText(context)),
       );
     }
 
@@ -402,20 +402,20 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline_rounded,
-                color: AppColors.dangerCoral,
+                color: AppColors.of(context).dangerCoral,
                 size: 44,
               ),
               const SizedBox(height: 16),
               Text(
                 'Error loading insights',
-                style: AppTypography.headlineSm(color: AppColors.textPrimary),
+                style: AppTypography.headlineSm(color: AppColors.of(context).textPrimary),
               ),
               const SizedBox(height: 8),
               Text(
                 _errorMessage!,
-                style: AppTypography.bodySm(color: AppColors.textMuted),
+                style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),
@@ -423,12 +423,12 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                 onPressed: () => _loadData(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryFixed,
-                  foregroundColor: AppColors.canvasBase,
+                  foregroundColor: AppColors.of(context).canvasBase,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(9999),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Retry',
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -443,8 +443,8 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
 
     return RefreshIndicator(
       onRefresh: () => _loadData(silent: true),
-      color: AppColors.primaryFixed,
-      backgroundColor: AppColors.surface01,
+      color: AppColors.limeText(context),
+      backgroundColor: AppColors.of(context).surface01,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
@@ -463,7 +463,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     Text(
                       'MONTHLY ANALYTICS',
                       style: AppTypography.labelSm(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w700,
                       ).copyWith(letterSpacing: 1.2),
                     ),
@@ -471,7 +471,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     Text(
                       'INSIGHTS',
                       style: AppTypography.headlineMd(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                       ).copyWith(
                         fontSize: 26,
                         fontWeight: FontWeight.w700,
@@ -490,10 +490,10 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface02,
+                      color: AppColors.of(context).surface02,
                       borderRadius: BorderRadius.circular(9999),
                       border:
-                          Border.all(color: AppColors.ghostBorder, width: 1),
+                          Border.all(color: AppColors.of(context).ghostBorder, width: 1),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -501,14 +501,14 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                         Text(
                           '${_getMonthName(_selectedMonth)} $_selectedYear',
                           style: AppTypography.labelMd(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(width: 4),
-                        const Icon(
+                        Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           size: 18,
                         ),
                       ],
@@ -532,10 +532,10 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface02,
+                      color: AppColors.of(context).surface02,
                       borderRadius: BorderRadius.circular(9999),
                       border:
-                          Border.all(color: AppColors.ghostBorder, width: 0.5),
+                          Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -560,24 +560,24 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                                         i == 0
                                             ? AppColors.primaryFixed
                                             : (i == 1
-                                                ? AppColors.secondary
-                                                : AppColors.tertiaryFixed),
+                                                ? AppColors.of(context).secondary
+                                                : AppColors.of(context).tertiaryFixed),
                                       ),
                                     ),
                                 ],
                               ),
                             )
                           else
-                            const Icon(
+                            Icon(
                               Icons.group_rounded,
                               size: 16,
-                              color: AppColors.primaryFixed,
+                              color: AppColors.limeText(context),
                             ),
                           const SizedBox(width: 8),
                           Text(
                             _selectedMemberName,
                             style: AppTypography.labelSm(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -586,21 +586,21 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                             _selectedMemberName.trim().isNotEmpty
                                 ? _selectedMemberName.trim()[0].toUpperCase()
                                 : 'M',
-                            AppColors.primaryFixed,
+                            AppColors.limeText(context),
                           ),
                           const SizedBox(width: 8),
                           Text(
                             _selectedMemberName,
                             style: AppTypography.labelSm(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
                         const SizedBox(width: 4),
-                        const Icon(
+                        Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           size: 16,
                         ),
                       ],
@@ -617,7 +617,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: AppColors.surface01,
+                color: AppColors.of(context).surface01,
                 borderRadius: BorderRadius.circular(9999),
               ),
               child: Row(
@@ -637,7 +637,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                           boxShadow: _selectedView == 'category'
                               ? [
                                   BoxShadow(
-                                    color: AppColors.primaryFixed
+                                    color: AppColors.limeText(context)
                                         .withValues(alpha: 0.25),
                                     blurRadius: 16,
                                   ),
@@ -651,16 +651,16 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                               Icons.donut_large_rounded,
                               size: 16,
                               color: _selectedView == 'category'
-                                  ? AppColors.canvasBase
-                                  : AppColors.textMuted,
+                                  ? AppColors.of(context).canvasBase
+                                  : AppColors.of(context).textMuted,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               'Category View',
                               style: AppTypography.labelMd(
                                 color: _selectedView == 'category'
-                                    ? AppColors.canvasBase
-                                    : AppColors.textMuted,
+                                    ? AppColors.of(context).canvasBase
+                                    : AppColors.of(context).textMuted,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -685,7 +685,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                           boxShadow: _selectedView == 'family'
                               ? [
                                   BoxShadow(
-                                    color: AppColors.primaryFixed
+                                    color: AppColors.limeText(context)
                                         .withValues(alpha: 0.25),
                                     blurRadius: 16,
                                   ),
@@ -699,16 +699,16 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                               Icons.group_rounded,
                               size: 16,
                               color: _selectedView == 'family'
-                                  ? AppColors.canvasBase
-                                  : AppColors.textMuted,
+                                  ? AppColors.of(context).canvasBase
+                                  : AppColors.of(context).textMuted,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               'Family Member View',
                               style: AppTypography.labelMd(
                                 color: _selectedView == 'family'
-                                    ? AppColors.canvasBase
-                                    : AppColors.textMuted,
+                                    ? AppColors.of(context).canvasBase
+                                    : AppColors.of(context).textMuted,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -739,7 +739,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                   Text(
                     'EXPENSE BREAKDOWN',
                     style: AppTypography.labelSm(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       fontWeight: FontWeight.w700,
                     ).copyWith(letterSpacing: 1.0),
                   ),
@@ -747,7 +747,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     Text(
                       '${data.categories.length} CATEGORIES',
                       style: AppTypography.labelSm(
-                        color: AppColors.primaryFixed,
+                        color: AppColors.limeText(context),
                         fontWeight: FontWeight.w700,
                       ).copyWith(fontSize: 10, letterSpacing: 0.8),
                     ),
@@ -764,28 +764,28 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     vertical: 36,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.surface01,
+                    color: AppColors.of(context).surface01,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+                    border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
                   ),
                   child: Column(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.pie_chart_outline_rounded,
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                         size: 36,
                       ),
                       const SizedBox(height: 12),
                       Text(
                         'No Category Expenses',
                         style: AppTypography.bodyLg(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                         ).copyWith(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'No expenses recorded for ${_getMonthName(_selectedMonth)} $_selectedYear.',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -815,7 +815,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                   Text(
                     'MEMBER-WISE SPENDING',
                     style: AppTypography.labelSm(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       fontWeight: FontWeight.w700,
                     ).copyWith(letterSpacing: 1.0),
                   ),
@@ -823,7 +823,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     Text(
                       '${data.members.length} MEMBERS',
                       style: AppTypography.labelSm(
-                        color: AppColors.primaryFixed,
+                        color: AppColors.limeText(context),
                         fontWeight: FontWeight.w700,
                       ).copyWith(fontSize: 10, letterSpacing: 0.8),
                     ),
@@ -840,28 +840,28 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     vertical: 36,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.surface01,
+                    color: AppColors.of(context).surface01,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+                    border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
                   ),
                   child: Column(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.people_outline_rounded,
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                         size: 36,
                       ),
                       const SizedBox(height: 12),
                       Text(
                         'No Member Spending',
                         style: AppTypography.bodyLg(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                         ).copyWith(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'No member expenses recorded for ${_getMonthName(_selectedMonth)} $_selectedYear.',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -892,9 +892,9 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -902,7 +902,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
           Text(
             'FAMILY SPEND SHARE',
             style: AppTypography.labelSm(
-              color: AppColors.textMuted,
+              color: AppColors.of(context).textMuted,
               fontWeight: FontWeight.w700,
             ).copyWith(letterSpacing: 1.0),
           ),
@@ -910,7 +910,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
           Text(
             'Spend by Family Member',
             style: AppTypography.headlineSm(
-              color: AppColors.textPrimary,
+              color: AppColors.of(context).textPrimary,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -921,7 +921,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
             width: double.infinity,
             height: 14,
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(9999),
             ),
             child: activeContributors.isNotEmpty
@@ -965,7 +965,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
                     Text(
                       '${m.name} (${m.percentageOfTotal.round()}%)',
                       style: AppTypography.labelSm(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -976,7 +976,7 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
           else
             Text(
               'No member activity recorded',
-              style: AppTypography.bodySm(color: AppColors.textMuted),
+              style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
             ),
         ],
       ),
@@ -990,13 +990,13 @@ class _DeepDiveScreenState extends State<DeepDiveScreen> {
       decoration: BoxDecoration(
         color: bg,
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.canvasBase, width: 1.5),
+        border: Border.all(color: AppColors.of(context).canvasBase, width: 1.5),
       ),
       child: Center(
         child: Text(
           text,
-          style: const TextStyle(
-            color: AppColors.canvasBase,
+          style: TextStyle(
+            color: AppColors.of(context).canvasBase,
             fontSize: 8,
             fontWeight: FontWeight.w800,
           ),

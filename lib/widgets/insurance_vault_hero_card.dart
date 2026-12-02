@@ -41,7 +41,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.tertiaryFixed.withValues(alpha: 0.08),
+            color: AppColors.of(context).tertiaryFixed.withValues(alpha: 0.08),
             blurRadius: 30,
             offset: const Offset(0, 8),
           ),
@@ -61,11 +61,11 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                     width: 7,
                     height: 7,
                     decoration: BoxDecoration(
-                      color: AppColors.tertiaryFixed,
+                      color: AppColors.of(context).tertiaryFixed,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.tertiaryFixed.withValues(alpha: 0.8),
+                          color: AppColors.of(context).tertiaryFixed.withValues(alpha: 0.8),
                           blurRadius: 6,
                           spreadRadius: 1,
                         ),
@@ -76,7 +76,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                   Text(
                     'TOTAL FAMILY COVER',
                     style: AppTypography.caption(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ).copyWith(
                       fontSize: 10,
                       letterSpacing: 1.1,
@@ -85,7 +85,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const Icon(
+              Icon(
                 Icons.shield_outlined,
                 color: AppColors.tertiaryFixedDim,
                 size: 18,
@@ -103,7 +103,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
               Text(
                 mainNumber,
                 style: AppTypography.displayLg(
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                 ).copyWith(
                   fontSize: 34,
                   fontWeight: FontWeight.w800,
@@ -114,9 +114,9 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   unit,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'SpaceGrotesk',
-                    color: AppColors.tertiaryFixed,
+                    color: AppColors.of(context).tertiaryFixed,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                   ),
@@ -131,16 +131,16 @@ class InsuranceVaultHeroCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.04),
+              color: AppColors.of(context).ghostBorder,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.groups_outlined,
                   size: 14,
-                  color: AppColors.primaryFixed,
+                  color: AppColors.limeText(context),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -148,7 +148,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       ? '${overview.coveredFamilyMembersCount} Family Members Covered'
                       : 'No Members Currently Insured',
                   style: AppTypography.caption(
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                   ).copyWith(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -167,7 +167,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
               color: const Color(0xFF0A0E12),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.04),
+                color: AppColors.of(context).ghostBorder,
               ),
             ),
             child: Row(
@@ -181,14 +181,14 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       Text(
                         'Annual Premium',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 10),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         CurrencyFormatter.formatInr(overview.annualCostTotal),
                         style: AppTypography.headlineSm(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                           fontWeight: FontWeight.w700,
                         ).copyWith(fontSize: 14),
                         maxLines: 1,
@@ -198,7 +198,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       Text(
                         '₹${overview.monthlyCostEquivalent.toInt()}/mo',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 10),
                       ),
                     ],
@@ -213,14 +213,14 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       Text(
                         'Next Renewal',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 10),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         overview.nextCycleText,
                         style: AppTypography.headlineSm(
-                          color: AppColors.tertiaryFixed,
+                          color: AppColors.of(context).tertiaryFixed,
                           fontWeight: FontWeight.w700,
                         ).copyWith(fontSize: 14),
                         maxLines: 1,
@@ -230,7 +230,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       Text(
                         overview.nextCycleStatus,
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 10),
                       ),
                     ],
@@ -245,14 +245,14 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       Text(
                         'Total Policies',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 10),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         '${overview.policies.length} Active',
                         style: AppTypography.headlineSm(
-                          color: AppColors.primaryFixed,
+                          color: AppColors.limeText(context),
                           fontWeight: FontWeight.w700,
                         ).copyWith(fontSize: 14),
                       ),
@@ -260,7 +260,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       Text(
                         'Live Protection',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 10),
                       ),
                     ],

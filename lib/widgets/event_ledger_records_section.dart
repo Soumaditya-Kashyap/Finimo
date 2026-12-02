@@ -28,7 +28,7 @@ class EventLedgerRecordsSection extends StatelessWidget {
                 Text(
                   'Event Expenses',
                   style: AppTypography.headlineSm(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontWeight: FontWeight.w700,
                   ).copyWith(fontSize: 16),
                 ),
@@ -37,13 +37,13 @@ class EventLedgerRecordsSection extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.06),
+                    color: AppColors.of(context).ghostBorder,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     '${records.length} items',
                     style: AppTypography.caption(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                     ).copyWith(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -59,17 +59,17 @@ class EventLedgerRecordsSection extends StatelessWidget {
                   Text(
                     'Sort Date',
                     style: AppTypography.caption(
-                      color: AppColors.secondary,
+                      color: AppColors.of(context).secondary,
                     ).copyWith(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(width: 2),
-                  const Icon(
+                  Icon(
                     Icons.keyboard_arrow_down_rounded,
                     size: 16,
-                    color: AppColors.secondary,
+                    color: AppColors.of(context).secondary,
                   ),
                 ],
               ),
@@ -87,7 +87,7 @@ class EventLedgerRecordsSection extends StatelessWidget {
           separatorBuilder: (context, index) => const SizedBox(height: 10),
           itemBuilder: (context, index) {
             final record = records[index];
-            return _buildRecordCard(record);
+            return _buildRecordCard(context, record);
           },
         ),
       ],
@@ -111,15 +111,15 @@ class EventLedgerRecordsSection extends StatelessWidget {
     }
   }
 
-  Widget _buildRecordCard(EventLedgerRecord record) {
+  Widget _buildRecordCard(BuildContext context, EventLedgerRecord record) {
     final payerColor = Color(record.paidByColorValue);
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.04),
+          color: AppColors.of(context).ghostBorder,
           width: 1,
         ),
       ),
@@ -133,12 +133,12 @@ class EventLedgerRecordsSection extends StatelessWidget {
             decoration: BoxDecoration(
               color: record.isCreditInflow
                   ? const Color(0xFF16240D)
-                  : AppColors.surface02,
+                  : AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: record.isCreditInflow
                     ? AppColors.primaryFixed.withValues(alpha: 0.25)
-                    : Colors.white.withValues(alpha: 0.04),
+                    : AppColors.of(context).ghostBorder,
               ),
             ),
             child: Icon(
@@ -146,7 +146,7 @@ class EventLedgerRecordsSection extends StatelessWidget {
               color: record.isCreditInflow
                   ? AppColors.primaryFixed
                   : (record.paidByColorValue == 0xFFBF5AF2
-                      ? AppColors.secondary
+                      ? AppColors.of(context).secondary
                       : (record.paidByColorValue == 0xFFCCFF00
                           ? AppColors.primaryFixed
                           : AppColors.tertiaryFixedDim)),
@@ -164,7 +164,7 @@ class EventLedgerRecordsSection extends StatelessWidget {
                 Text(
                   record.title,
                   style: AppTypography.bodyMd(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontWeight: FontWeight.w600,
                   ).copyWith(fontSize: 14),
                   maxLines: 1,
@@ -177,22 +177,22 @@ class EventLedgerRecordsSection extends StatelessWidget {
                       Text(
                         record.dateString,
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 11),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         '•',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(fontSize: 11),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         record.categoryTag,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'SpaceGrotesk',
-                          color: AppColors.secondary,
+                          color: AppColors.of(context).secondary,
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
@@ -201,9 +201,9 @@ class EventLedgerRecordsSection extends StatelessWidget {
                     ] else ...[
                       Text(
                         record.categoryTag,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'SpaceGrotesk',
-                          color: AppColors.primaryFixed,
+                          color: AppColors.limeText(context),
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
@@ -229,7 +229,7 @@ class EventLedgerRecordsSection extends StatelessWidget {
                 style: AppTypography.headlineSm(
                   color: record.isCreditInflow
                       ? AppColors.primaryFixed
-                      : AppColors.textPrimary,
+                      : AppColors.of(context).textPrimary,
                   fontWeight: FontWeight.w700,
                 ).copyWith(fontSize: 15),
               ),
@@ -239,16 +239,16 @@ class EventLedgerRecordsSection extends StatelessWidget {
                 children: [
                   // Payer initial pill or icon
                   if (record.isCreditInflow) ...[
-                    const Icon(
+                    Icon(
                       Icons.check_circle_outline_rounded,
                       size: 11,
-                      color: AppColors.primaryFixed,
+                      color: AppColors.limeText(context),
                     ),
                     const SizedBox(width: 4),
                     Text(
                       record.paidByOrRecipient,
                       style: AppTypography.caption(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                       ).copyWith(fontSize: 10),
                     ),
                   ] else ...[
@@ -279,7 +279,7 @@ class EventLedgerRecordsSection extends StatelessWidget {
                     Text(
                       record.paidByOrRecipient,
                       style: AppTypography.caption(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                       ).copyWith(fontSize: 10),
                     ),
                   ],

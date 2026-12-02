@@ -28,7 +28,7 @@ class MemberEquitySplitSection extends StatelessWidget {
                 Text(
                   'Who Paid How Much',
                   style: AppTypography.headlineSm(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontWeight: FontWeight.w700,
                   ).copyWith(fontSize: 16),
                 ),
@@ -40,14 +40,14 @@ class MemberEquitySplitSection extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: AppColors.secondary.withValues(alpha: 0.6),
+                        color: AppColors.of(context).secondary.withValues(alpha: 0.6),
                         width: 1,
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.info_outline_rounded,
                       size: 11,
-                      color: AppColors.secondary,
+                      color: AppColors.of(context).secondary,
                     ),
                   ),
                 ),
@@ -55,9 +55,9 @@ class MemberEquitySplitSection extends StatelessWidget {
             ),
             Text(
               'LIVE SPLIT',
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'SpaceGrotesk',
-                color: AppColors.primaryFixed,
+                color: AppColors.limeText(context),
                 fontSize: 10,
                 letterSpacing: 0.8,
                 fontWeight: FontWeight.w700,
@@ -100,7 +100,7 @@ class MemberEquitySplitSection extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.surface01,
+                  color: AppColors.of(context).surface01,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: Colors.white.withValues(alpha: 0.05),
@@ -141,7 +141,7 @@ class MemberEquitySplitSection extends StatelessWidget {
                           child: Text(
                             member.name,
                             style: AppTypography.bodySm(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                             ).copyWith(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -172,7 +172,7 @@ class MemberEquitySplitSection extends StatelessWidget {
                         Text(
                           'Ratio',
                           style: AppTypography.caption(
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                           ).copyWith(fontSize: 10),
                         ),
                         Text(

@@ -170,8 +170,9 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppColors.of(context);
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: palette.canvasBase,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -193,13 +194,17 @@ class _AuthScreenState extends State<AuthScreen> {
   // VIEW 1: LOGIN (Image 2)
   // ==========================================
   Widget _buildLoginView() {
+    final palette = AppColors.of(context);
+    final isLight = Theme.of(context).brightness == Brightness.light;
     return Column(
       key: const ValueKey('LoginView'),
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // FINIMO wordmark logo
         Image.asset(
-          'assets/logos/finimo_wordmark.png',
+          isLight
+              ? 'assets/logos/finimo_wordmark_light.png'
+              : 'assets/logos/finimo_wordmark.png',
           width: 175,
           fit: BoxFit.contain,
         ),
@@ -223,10 +228,10 @@ class _AuthScreenState extends State<AuthScreen> {
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: const Color(0xFF101014),
+            color: palette.surface01,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.06),
+              color: palette.ghostBorder,
               width: 1,
             ),
           ),
@@ -356,16 +361,16 @@ class _AuthScreenState extends State<AuthScreen> {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF1B1B22),
+                            color: palette.surface02,
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.08),
+                              color: palette.ghostBorder,
                             ),
                           ),
                           child: Text(
                             'COMING SOON',
                             style: AppTypography.labelSm(
-                              color: AppColors.textMuted,
+                              color: palette.textMuted,
                               fontWeight: FontWeight.w700,
                             ).copyWith(fontSize: 9, letterSpacing: 0.6),
                           ),
@@ -424,10 +429,10 @@ class _AuthScreenState extends State<AuthScreen> {
                 },
                 child: Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFF141419).withValues(alpha: 0.7),
+                    color: palette.surface02.withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.05),
+                      color: palette.ghostBorder,
                     ),
                   ),
                   padding: const EdgeInsets.symmetric(
@@ -440,13 +445,13 @@ class _AuthScreenState extends State<AuthScreen> {
                         width: 38,
                         height: 38,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1B1B22),
+                          color: palette.surface03,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Icon(
                           Icons.fingerprint_rounded,
                           size: 22,
-                          color: AppColors.primaryFixed.withValues(alpha: 0.5),
+                          color: palette.primaryFixed.withValues(alpha: 0.65),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -457,7 +462,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             Text(
                               'FaceID & TouchID',
                               style: AppTypography.bodyMd(
-                                color: AppColors.textPrimary
+                                color: palette.textPrimary
                                     .withValues(alpha: 0.75),
                                 fontWeight: FontWeight.w600,
                               ).copyWith(fontSize: 14),
@@ -466,7 +471,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             Text(
                               'Secure Biometric Login',
                               style: AppTypography.caption(
-                                color: AppColors.textMuted,
+                                color: palette.textMuted,
                               ).copyWith(fontSize: 11),
                             ),
                           ],
@@ -478,16 +483,16 @@ class _AuthScreenState extends State<AuthScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1B1B22),
+                          color: palette.surface03,
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.08),
+                            color: palette.ghostBorder,
                           ),
                         ),
                         child: Text(
                           'COMING SOON',
                           style: AppTypography.labelSm(
-                            color: AppColors.textMuted,
+                            color: palette.textMuted,
                             fontWeight: FontWeight.w700,
                           ).copyWith(fontSize: 9, letterSpacing: 0.6),
                         ),
@@ -552,13 +557,17 @@ class _AuthScreenState extends State<AuthScreen> {
   // VIEW 2: GET STARTED / SIGN UP (Image 1)
   // ==========================================
   Widget _buildSignUpView() {
+    final palette = AppColors.of(context);
+    final isLight = Theme.of(context).brightness == Brightness.light;
     return Column(
       key: const ValueKey('SignUpView'),
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // FINIMO wordmark logo
         Image.asset(
-          'assets/logos/finimo_wordmark.png',
+          isLight
+              ? 'assets/logos/finimo_wordmark_light.png'
+              : 'assets/logos/finimo_wordmark.png',
           width: 175,
           fit: BoxFit.contain,
         ),
@@ -578,10 +587,10 @@ class _AuthScreenState extends State<AuthScreen> {
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: const Color(0xFF101014),
+            color: palette.surface01,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.06),
+              color: palette.ghostBorder,
               width: 1,
             ),
           ),

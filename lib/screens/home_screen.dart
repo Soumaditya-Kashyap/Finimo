@@ -129,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: AppColors.of(context).canvasBase,
       appBar: FinimoAppBar(
         onNotificationTap: () {
           // Future notification tray
@@ -163,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     'Error loading dashboard: ${snapshot.error}',
-                    style: const TextStyle(color: AppColors.dangerCoral),
+                    style: TextStyle(color: AppColors.of(context).dangerCoral),
                   ),
                   const SizedBox(height: 12),
                   ElevatedButton(
@@ -173,7 +173,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       backgroundColor: AppColors.primaryFixed,
                       foregroundColor: Colors.black,
                     ),
-                    child: const Text('Retry'),
+                    child: Text('Retry'),
                   ),
                 ],
               ),
@@ -184,7 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           return RefreshIndicator(
             color: AppColors.primaryFixed,
-            backgroundColor: AppColors.surface01,
+            backgroundColor: AppColors.of(context).surface01,
             onRefresh: () async {
               _loadData(selectedMemberId: _selectedMemberId);
               await _futureData;
@@ -321,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _showFamilySelectorSheet(List<FamilyMember> members) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surface01,
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -336,10 +336,10 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Whose View?',
                   style: TextStyle(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),
@@ -347,16 +347,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 16),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const CircleAvatar(
-                    backgroundColor: AppColors.surface03,
+                  leading: CircleAvatar(
+                    backgroundColor: AppColors.of(context).surface03,
                     child: Icon(Icons.group, color: AppColors.primaryFixed),
                   ),
-                  title: const Text(
+                  title: Text(
                     'Family (All)',
-                    style: TextStyle(color: AppColors.textPrimary),
+                    style: TextStyle(color: AppColors.of(context).textPrimary),
                   ),
                   trailing: _selectedFamilyScope == 'Family (All)'
-                      ? const Icon(Icons.check, color: AppColors.primaryFixed)
+                      ? Icon(Icons.check, color: AppColors.primaryFixed)
                       : null,
                   onTap: () {
                     setState(() {
@@ -371,10 +371,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   (m) => ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: CircleAvatar(
-                      backgroundColor: AppColors.surface02,
+                      backgroundColor: AppColors.of(context).surface02,
                       child: Text(
                         m.initial,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.secondary,
                           fontWeight: FontWeight.bold,
                         ),
@@ -382,15 +382,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     title: Text(
                       m.name,
-                      style: const TextStyle(color: AppColors.textPrimary),
+                      style: TextStyle(color: AppColors.of(context).textPrimary),
                     ),
                     subtitle: Text(
                       m.relationType.name.toUpperCase(),
-                      style: const TextStyle(
-                          color: AppColors.textMuted, fontSize: 11),
+                      style: TextStyle(
+                          color: AppColors.of(context).textMuted, fontSize: 11),
                     ),
                     trailing: _selectedFamilyScope == m.name
-                        ? const Icon(Icons.check, color: AppColors.primaryFixed)
+                        ? Icon(Icons.check, color: AppColors.primaryFixed)
                         : null,
                     onTap: () {
                       setState(() {

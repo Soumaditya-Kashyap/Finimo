@@ -64,9 +64,9 @@ class _AnimatedConcentricBudgetGaugeState
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.ghostBorder, width: 1),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.5),
@@ -88,7 +88,7 @@ class _AnimatedConcentricBudgetGaugeState
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.primaryFixed.withValues(alpha: 0.12),
+                    AppColors.limeText(context).withValues(alpha: 0.12),
                     Colors.transparent,
                   ],
                 ),
@@ -105,7 +105,7 @@ class _AnimatedConcentricBudgetGaugeState
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.tertiaryFixed.withValues(alpha: 0.1),
+                    AppColors.of(context).tertiaryFixed.withValues(alpha: 0.1),
                     Colors.transparent,
                   ],
                 ),
@@ -122,18 +122,18 @@ class _AnimatedConcentricBudgetGaugeState
                       widget.data.hasMasterBudget && widget.data.safeCapAmount > 0;
                   final (statusText, statusColor) = !hasBudget
                       ? ('NO MASTER BUDGET SET (${widget.data.daysLeft} DAYS LEFT)',
-                          AppColors.textMuted)
+                          AppColors.of(context).textMuted)
                       : widget.data.budgetRemainingPct <= 0
-                          ? ('BUDGET EXCEEDED', AppColors.dangerCoral)
+                          ? ('BUDGET EXCEEDED', AppColors.of(context).dangerCoral)
                           : widget.data.budgetRemainingPct <= 20
                               ? ('CAUTION (LOW BUFFER)', const Color(0xFFFF9500))
                               : ('ON TRACK (${widget.data.daysLeft} DAYS LEFT)',
-                                  AppColors.primaryFixed);
+                                  AppColors.limeText(context));
 
                   return Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                     decoration: BoxDecoration(
-                      color: AppColors.surface02,
+                      color: AppColors.of(context).surface02,
                       borderRadius: BorderRadius.circular(9999),
                     ),
                     child: Row(
@@ -188,6 +188,9 @@ class _AnimatedConcentricBudgetGaugeState
                       painter: _ConcentricGaugePainter(
                         runwayProgress: widget.data.runwayProgress * progress,
                         pacingProgress: widget.data.pacingProgress * progress,
+                        trackColor: AppColors.of(context).surface02,
+                        runwayColor: AppColors.of(context).tertiaryFixed,
+                        pacingColor: AppColors.limeText(context),
                       ),
                       child: Center(
                         child: Column(
@@ -198,7 +201,7 @@ class _AnimatedConcentricBudgetGaugeState
                                   ? '${(widget.data.budgetRemainingPct * progress).round()}%'
                                   : '0%',
                               style: AppTypography.displayLg(
-                                color: AppColors.textPrimary,
+                                color: AppColors.of(context).textPrimary,
                               ).copyWith(
                                 fontSize: 44,
                                 fontWeight: FontWeight.w800,
@@ -208,7 +211,7 @@ class _AnimatedConcentricBudgetGaugeState
                             Text(
                               hasBudget ? 'BUDGET REMAINING' : 'NO MASTER BUDGET',
                               style: AppTypography.labelSm(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                                 fontWeight: FontWeight.w700,
                               ).copyWith(
                                 fontSize: 9.5,
@@ -222,8 +225,8 @@ class _AnimatedConcentricBudgetGaugeState
                                   : 'Set cap below to activate',
                               style: AppTypography.labelMd(
                                 color: hasBudget
-                                    ? AppColors.primaryFixed
-                                    : AppColors.textMuted,
+                                    ? AppColors.limeText(context)
+                                    : AppColors.of(context).textMuted,
                                 fontWeight: FontWeight.w600,
                               ).copyWith(fontSize: 12),
                             ),
@@ -242,7 +245,7 @@ class _AnimatedConcentricBudgetGaugeState
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: AppColors.surface02.withValues(alpha: 0.6),
+                  color: AppColors.of(context).surface02.withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -253,29 +256,29 @@ class _AnimatedConcentricBudgetGaugeState
                         Container(
                           width: 8,
                           height: 8,
-                          decoration: const BoxDecoration(
-                            color: AppColors.primaryFixed,
+                          decoration: BoxDecoration(
+                            color: AppColors.limeText(context),
                             shape: BoxShape.circle,
                           ),
                         ),
                         const SizedBox(width: 6),
                         Text(
                           'Spend Speed',
-                          style: AppTypography.bodySm(color: AppColors.textPrimary),
+                          style: AppTypography.bodySm(color: AppColors.of(context).textPrimary),
                         ),
                         const SizedBox(width: 12),
                         Container(
                           width: 8,
                           height: 8,
-                          decoration: const BoxDecoration(
-                            color: AppColors.tertiaryFixed,
+                          decoration: BoxDecoration(
+                            color: AppColors.of(context).tertiaryFixed,
                             shape: BoxShape.circle,
                           ),
                         ),
                         const SizedBox(width: 6),
                         Text(
                           'Budget Left',
-                          style: AppTypography.bodySm(color: AppColors.textPrimary),
+                          style: AppTypography.bodySm(color: AppColors.of(context).textPrimary),
                         ),
                       ],
                     ),
@@ -283,12 +286,12 @@ class _AnimatedConcentricBudgetGaugeState
                       children: [
                         Text(
                           'Safe Limit: ',
-                          style: AppTypography.bodySm(color: AppColors.textMuted),
+                          style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                         ),
                         Text(
                           CurrencyFormatter.formatInr(widget.data.safeCapAmount),
                           style: AppTypography.bodySm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                           ).copyWith(fontWeight: FontWeight.w700),
                         ),
                       ],
@@ -307,10 +310,16 @@ class _AnimatedConcentricBudgetGaugeState
 class _ConcentricGaugePainter extends CustomPainter {
   final double runwayProgress; // Outer Cyber Cyan
   final double pacingProgress; // Inner Electric Lime
+  final Color trackColor;
+  final Color runwayColor;
+  final Color pacingColor;
 
   _ConcentricGaugePainter({
     required this.runwayProgress,
     required this.pacingProgress,
+    required this.trackColor,
+    required this.runwayColor,
+    required this.pacingColor,
   });
 
   @override
@@ -322,7 +331,7 @@ class _ConcentricGaugePainter extends CustomPainter {
 
     // Background track paint
     final trackPaint = Paint()
-      ..color = AppColors.surface02
+      ..color = trackColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -337,7 +346,7 @@ class _ConcentricGaugePainter extends CustomPainter {
     // Outer Arc: Cyber Cyan (Runway)
     if (runwayProgress > 0) {
       final outerPaint = Paint()
-        ..color = AppColors.tertiaryFixed
+        ..color = runwayColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = strokeWidth
         ..strokeCap = StrokeCap.round;
@@ -355,7 +364,7 @@ class _ConcentricGaugePainter extends CustomPainter {
     // Inner Arc: Electric Lime (Pacing)
     if (pacingProgress > 0) {
       final innerPaint = Paint()
-        ..color = AppColors.primaryFixed
+        ..color = pacingColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = strokeWidth
         ..strokeCap = StrokeCap.round;

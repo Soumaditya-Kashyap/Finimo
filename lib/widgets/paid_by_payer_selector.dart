@@ -9,7 +9,7 @@ class PaidByPayerSelector extends StatelessWidget {
   final ValueChanged<String> onSelected;
   final String title;
   final String subtitle;
-  final Color activeColor;
+  final Color? activeColor;
 
   const PaidByPayerSelector({
     super.key,
@@ -18,7 +18,7 @@ class PaidByPayerSelector extends StatelessWidget {
     required this.onSelected,
     this.title = 'Paid By',
     this.subtitle = 'Family Account',
-    this.activeColor = AppColors.primaryFixed,
+    this.activeColor,
   });
 
   String _formatRole(FamilyMember member) {
@@ -44,10 +44,10 @@ class PaidByPayerSelector extends StatelessWidget {
     }
   }
 
-  Color _getAvatarBg(int index) {
-    const palette = [
+  Color _getAvatarBg(BuildContext context, int index) {
+    final palette = [
       AppColors.secondaryContainer,
-      AppColors.surface03,
+      AppColors.of(context).surface03,
       Color(0xFF1E293B),
       Color(0xFF282828),
       Color(0xFF1A3322),
@@ -67,14 +67,14 @@ class PaidByPayerSelector extends StatelessWidget {
             Text(
               title,
               style: AppTypography.labelMd(
-                color: AppColors.textMuted,
+                color: AppColors.of(context).textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
             Text(
               subtitle,
               style: AppTypography.labelSm(
-                color: activeColor,
+                color: (activeColor ?? AppColors.limeText(context)),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -84,8 +84,7 @@ class PaidByPayerSelector extends StatelessWidget {
         const SizedBox(height: 10),
 
         if (members.isEmpty)
-          _buildPayerCard(
-            memberId: 'self',
+          _buildPayerCard(context, memberId: 'self',
             name: 'Self',
             role: 'Primary',
             initial: 'U',
@@ -98,13 +97,12 @@ class PaidByPayerSelector extends StatelessWidget {
               for (int i = 0; i < members.length; i++) ...[
                 if (i > 0) const SizedBox(width: 10),
                 Expanded(
-                  child: _buildPayerCard(
-                    memberId: members[i].id,
+                  child: _buildPayerCard(context, memberId: members[i].id,
                     name: members[i].name,
                     role: _formatRole(members[i]),
                     initial: members[i].initial,
                     isSelected: selectedMemberId == members[i].id,
-                    avatarBg: _getAvatarBg(i),
+                    avatarBg: _getAvatarBg(context, i),
                   ),
                 ),
               ],
@@ -120,13 +118,12 @@ class PaidByPayerSelector extends StatelessWidget {
                   if (i > 0) const SizedBox(width: 10),
                   SizedBox(
                     width: 160,
-                    child: _buildPayerCard(
-                      memberId: members[i].id,
+                    child: _buildPayerCard(context, memberId: members[i].id,
                       name: members[i].name,
                       role: _formatRole(members[i]),
                       initial: members[i].initial,
                       isSelected: selectedMemberId == members[i].id,
-                      avatarBg: _getAvatarBg(i),
+                      avatarBg: _getAvatarBg(context, i),
                     ),
                   ),
                 ],
@@ -137,7 +134,7 @@ class PaidByPayerSelector extends StatelessWidget {
     );
   }
 
-  Widget _buildPayerCard({
+  Widget _buildPayerCard(BuildContext context, {
     required String memberId,
     required String name,
     required String role,
@@ -152,18 +149,18 @@ class PaidByPayerSelector extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.surface02 : AppColors.surface01,
+          color: isSelected ? AppColors.of(context).surface02 : AppColors.of(context).surface01,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected
-                ? activeColor.withValues(alpha: 0.3)
-                : AppColors.ghostBorder,
+                ? (activeColor ?? AppColors.limeText(context)).withValues(alpha: 0.3)
+                : AppColors.of(context).ghostBorder,
             width: 1,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: activeColor.withValues(alpha: 0.12),
+                    color: (activeColor ?? AppColors.limeText(context)).withValues(alpha: 0.12),
                     blurRadius: 16,
                   ),
                 ]
@@ -179,14 +176,14 @@ class PaidByPayerSelector extends StatelessWidget {
                 color: avatarBg,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? activeColor : Colors.transparent,
+                  color: isSelected ? (activeColor ?? AppColors.limeText(context)) : Colors.transparent,
                   width: 2,
                 ),
               ),
               child: Center(
                 child: Text(
                   initial,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -207,7 +204,7 @@ class PaidByPayerSelector extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelMd(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -217,7 +214,7 @@ class PaidByPayerSelector extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.bodySm(
-                      color: isSelected ? activeColor : AppColors.textMuted,
+                      color: isSelected ? (activeColor ?? AppColors.limeText(context)) : AppColors.of(context).textMuted,
                     ).copyWith(
                       fontSize: 11,
                     ),
@@ -232,8 +229,8 @@ class PaidByPayerSelector extends StatelessWidget {
                   ? Icons.check_circle_rounded
                   : Icons.radio_button_unchecked_rounded,
               color: isSelected
-                  ? activeColor
-                  : AppColors.textMuted.withValues(alpha: 0.4),
+                  ? (activeColor ?? AppColors.limeText(context))
+                  : AppColors.of(context).textMuted.withValues(alpha: 0.4),
               size: 20,
             ),
           ],

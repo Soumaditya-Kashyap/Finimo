@@ -29,7 +29,7 @@ class SecurityControlsSection extends StatelessWidget {
             Text(
               'SECURITY & CONTROLS',
               style: AppTypography.caption(
-                color: AppColors.textMuted,
+                color: AppColors.of(context).textMuted,
               ).copyWith(
                 fontSize: 11,
                 letterSpacing: 1.2,
@@ -39,7 +39,7 @@ class SecurityControlsSection extends StatelessWidget {
             Text(
               'Biometric Ready',
               style: AppTypography.caption(
-                color: AppColors.textMuted,
+                color: AppColors.of(context).textMuted,
               ).copyWith(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
@@ -52,10 +52,10 @@ class SecurityControlsSection extends StatelessWidget {
         // Main Container wrapping the 3 security tiles
         Container(
           decoration: BoxDecoration(
-            color: AppColors.surface01,
+            color: AppColors.of(context).surface01,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.06),
+              color: AppColors.of(context).ghostBorder,
               width: 1,
             ),
           ),
@@ -65,10 +65,10 @@ class SecurityControlsSection extends StatelessWidget {
               // 1. Biometric Security with Electric Lime Switch
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface02,
+                  color: AppColors.of(context).surface02,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.04),
+                    color: AppColors.of(context).ghostBorder,
                   ),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -78,10 +78,10 @@ class SecurityControlsSection extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: AppColors.surface03,
+                        color: AppColors.of(context).surface03,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.fingerprint_rounded,
                         size: 22,
                         color: AppColors.primaryFixed,
@@ -95,7 +95,7 @@ class SecurityControlsSection extends StatelessWidget {
                           Text(
                             'Biometric Security',
                             style: AppTypography.bodyMd(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w600,
                             ).copyWith(fontSize: 15),
                           ),
@@ -103,7 +103,7 @@ class SecurityControlsSection extends StatelessWidget {
                           Text(
                             'FaceID / TouchID unlock',
                             style: AppTypography.bodySm(
-                              color: AppColors.textMuted,
+                              color: AppColors.of(context).textMuted,
                             ).copyWith(fontSize: 12),
                           ),
                         ],
@@ -115,10 +115,10 @@ class SecurityControlsSection extends StatelessWidget {
                       child: Switch(
                         value: biometricEnabled,
                         onChanged: onBiometricChanged,
-                        activeThumbColor: AppColors.canvasBase,
+                        activeThumbColor: AppColors.of(context).canvasBase,
                         activeTrackColor: AppColors.primaryFixed,
-                        inactiveThumbColor: AppColors.textMuted,
-                        inactiveTrackColor: AppColors.surface03,
+                        inactiveThumbColor: AppColors.of(context).textMuted,
+                        inactiveTrackColor: AppColors.of(context).surface03,
                         trackOutlineColor:
                             WidgetStateProperty.all(Colors.transparent),
                       ),
@@ -134,10 +134,10 @@ class SecurityControlsSection extends StatelessWidget {
                 onTap: onCredentialManagementTap,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: AppColors.surface02,
+                    color: AppColors.of(context).surface02,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.04),
+                      color: AppColors.of(context).ghostBorder,
                     ),
                   ),
                   padding:
@@ -148,10 +148,10 @@ class SecurityControlsSection extends StatelessWidget {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: AppColors.surface03,
+                          color: AppColors.of(context).surface03,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.lock_reset_rounded,
                           size: 20,
                           color: AppColors.secondary,
@@ -165,7 +165,7 @@ class SecurityControlsSection extends StatelessWidget {
                             Text(
                               'Password & Security',
                               style: AppTypography.bodyMd(
-                                color: AppColors.textPrimary,
+                                color: AppColors.of(context).textPrimary,
                                 fontWeight: FontWeight.w600,
                               ).copyWith(fontSize: 15),
                             ),
@@ -173,16 +173,16 @@ class SecurityControlsSection extends StatelessWidget {
                             Text(
                               'Change password & security',
                               style: AppTypography.bodySm(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                               ).copyWith(fontSize: 12),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.chevron_right_rounded,
                         size: 20,
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                       ),
                     ],
                   ),
@@ -194,10 +194,10 @@ class SecurityControlsSection extends StatelessWidget {
               // 3. App Version Tile
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface02,
+                  color: AppColors.of(context).surface02,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.04),
+                    color: AppColors.of(context).ghostBorder,
                   ),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
@@ -207,13 +207,13 @@ class SecurityControlsSection extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: AppColors.surface03,
+                        color: AppColors.of(context).surface03,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.info_outline_rounded,
                         size: 20,
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -224,7 +224,7 @@ class SecurityControlsSection extends StatelessWidget {
                           Text(
                             'App Version',
                             style: AppTypography.bodyMd(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w600,
                             ).copyWith(fontSize: 15),
                           ),
@@ -232,7 +232,7 @@ class SecurityControlsSection extends StatelessWidget {
                           Text(
                             'Release information',
                             style: AppTypography.bodySm(
-                              color: AppColors.textMuted,
+                              color: AppColors.of(context).textMuted,
                             ).copyWith(fontSize: 12),
                           ),
                         ],
@@ -245,10 +245,10 @@ class SecurityControlsSection extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF13131A),
+                        color: AppColors.of(context).surface03,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.06),
+                          color: AppColors.of(context).ghostBorder,
                         ),
                       ),
                       child: Column(
@@ -256,9 +256,9 @@ class SecurityControlsSection extends StatelessWidget {
                         children: [
                           Text(
                             profile.appVersion,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'SpaceGrotesk',
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                             ),
@@ -266,7 +266,7 @@ class SecurityControlsSection extends StatelessWidget {
                           Text(
                             profile.appPhase,
                             style: AppTypography.caption(
-                              color: AppColors.textMuted,
+                              color: AppColors.of(context).textMuted,
                             ).copyWith(fontSize: 9),
                           ),
                         ],

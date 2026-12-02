@@ -160,7 +160,7 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                   ? 'Master Monthly Budget set to ₹${CurrencyFormatter.formatInr(amount)}!'
                   : 'Target "$name" created successfully!',
             ),
-            backgroundColor: AppColors.surface03,
+            backgroundColor: AppColors.of(context).surface03,
           ),
         );
       }
@@ -195,11 +195,11 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
       ),
       child: Container(
         padding: EdgeInsets.fromLTRB(20, 12, 20, effectiveBottom),
-        decoration: const BoxDecoration(
-          color: AppColors.canvasBase,
+        decoration: BoxDecoration(
+          color: AppColors.of(context).canvasBase,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           border: Border(
-            top: BorderSide(color: AppColors.ghostBorder, width: 1),
+            top: BorderSide(color: AppColors.of(context).ghostBorder, width: 1),
           ),
         ),
         child: SingleChildScrollView(
@@ -213,12 +213,12 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                   width: 38,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.surface03,
+                    color: AppColors.of(context).surface03,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -228,40 +228,40 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                         ? 'Set Spending Target'
                         : 'Set Master Monthly Budget',
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 20),
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded,
-                        color: AppColors.textMuted),
+                    icon: Icon(Icons.close_rounded,
+                        color: AppColors.of(context).textMuted),
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
 
               if (!widget.hasMasterBudget)
                 Container(
                   margin: const EdgeInsets.only(bottom: 14),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryFixed.withValues(alpha: 0.12),
+                    color: AppColors.limeText(context).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: AppColors.primaryFixed.withValues(alpha: 0.35),
+                      color: AppColors.limeText(context).withValues(alpha: 0.35),
                     ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.account_balance_wallet_outlined,
-                          color: AppColors.primaryFixed, size: 20),
-                      const SizedBox(width: 10),
+                      Icon(Icons.account_balance_wallet_outlined,
+                          color: AppColors.limeText(context), size: 20),
+                      SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           'Step 1: Set your Family Master Monthly Budget. All family expenses will track against this cap.',
                           style: AppTypography.bodySm(
-                            color: AppColors.textPrimary,
+                            color: AppColors.of(context).textPrimary,
                           ).copyWith(fontSize: 12),
                         ),
                       ),
@@ -274,20 +274,20 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppColors.surface01,
+                    color: AppColors.of(context).surface01,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppColors.ghostBorder),
+                    border: Border.all(color: AppColors.of(context).ghostBorder),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         'Master: ₹${CurrencyFormatter.formatInr(widget.masterBudgetAmount ?? 0)}',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                       ),
                       Text(
                         'Available Cushion: ₹${CurrencyFormatter.formatInr(unallocatedBuffer)}',
-                        style: AppTypography.bodySm(color: AppColors.primaryFixed)
+                        style: AppTypography.bodySm(color: AppColors.limeText(context))
                             .copyWith(fontWeight: FontWeight.w700),
                       ),
                     ],
@@ -298,95 +298,95 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.dangerCoral.withValues(alpha: 0.15),
+                    color: AppColors.of(context).dangerCoral.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline,
-                          color: AppColors.dangerCoral, size: 18),
-                      const SizedBox(width: 8),
+                      Icon(Icons.error_outline,
+                          color: AppColors.of(context).dangerCoral, size: 18),
+                      SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           _errorMessage!,
-                          style: const TextStyle(
-                              color: AppColors.dangerCoral, fontSize: 13),
+                          style: TextStyle(
+                              color: AppColors.of(context).dangerCoral, fontSize: 13),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
               ],
 
               // Target Name Field
               Text('TARGET NAME',
-                  style: AppTypography.labelSm(color: AppColors.textMuted)),
-              const SizedBox(height: 6),
+                  style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
+              SizedBox(height: 6),
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface01,
+                  color: AppColors.of(context).surface01,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.ghostBorder),
+                  border: Border.all(color: AppColors.of(context).ghostBorder),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: TextField(
                   controller: _nameController,
-                  style: const TextStyle(color: AppColors.textPrimary),
-                  decoration: const InputDecoration(
+                  style: TextStyle(color: AppColors.of(context).textPrimary),
+                  decoration: InputDecoration(
                     hintText: 'e.g. Master Monthly Budget, Groceries',
                     hintStyle:
-                        TextStyle(color: AppColors.textMuted, fontSize: 14),
+                        TextStyle(color: AppColors.of(context).textMuted, fontSize: 14),
                     border: InputBorder.none,
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Limit Amount
               Text('LIMIT AMOUNT (₹)',
-                  style: AppTypography.labelSm(color: AppColors.textMuted)),
-              const SizedBox(height: 6),
+                  style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
+              SizedBox(height: 6),
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surface01,
+                  color: AppColors.of(context).surface01,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.ghostBorder),
+                  border: Border.all(color: AppColors.of(context).ghostBorder),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: TextField(
                   controller: _amountController,
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
-                  style: const TextStyle(
-                    color: AppColors.primaryFixed,
+                  style: TextStyle(
+                    color: AppColors.limeText(context),
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     prefixText: '₹ ',
                     prefixStyle:
-                        TextStyle(color: AppColors.primaryFixed, fontSize: 20),
+                        TextStyle(color: AppColors.limeText(context), fontSize: 20),
                     hintText: '20000',
                     hintStyle:
-                        TextStyle(color: AppColors.textMuted, fontSize: 18),
+                        TextStyle(color: AppColors.of(context).textMuted, fontSize: 18),
                     border: InputBorder.none,
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Category Selector
               Text(
                 widget.hasMasterBudget
                     ? 'CATEGORY ALLOCATION'
                     : 'CATEGORY (MANDATORY MASTER BUDGET)',
-                style: AppTypography.labelSm(color: AppColors.textMuted),
+                style: AppTypography.labelSm(color: AppColors.of(context).textMuted),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               if (_isLoadingCategories)
-                const Center(
-                    child: CircularProgressIndicator(color: AppColors.primaryFixed))
+                Center(
+                    child: CircularProgressIndicator(color: AppColors.limeText(context)))
               else
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -395,14 +395,14 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(
-                          label: const Text('All Expenses (Family Cap)'),
+                          label: Text('All Expenses (Family Cap)'),
                           selected: _selectedCategoryId == null,
                           selectedColor: AppColors.primaryFixed,
-                          backgroundColor: AppColors.surface01,
+                          backgroundColor: AppColors.of(context).surface01,
                           labelStyle: TextStyle(
                             color: _selectedCategoryId == null
-                                ? AppColors.canvasBase
-                                : AppColors.textMuted,
+                                ? AppColors.of(context).canvasBase
+                                : AppColors.of(context).textMuted,
                             fontWeight: FontWeight.w700,
                           ),
                           onSelected: (_) {
@@ -430,19 +430,19 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                                   Icon(cat.icon,
                                       size: 14,
                                       color: isSel
-                                          ? AppColors.canvasBase
+                                          ? AppColors.of(context).canvasBase
                                           : cat.iconColor),
-                                  const SizedBox(width: 4),
+                                  SizedBox(width: 4),
                                   Text(cat.name),
                                 ],
                               ),
                               selected: isSel,
                               selectedColor: AppColors.primaryFixed,
-                              backgroundColor: AppColors.surface01,
+                              backgroundColor: AppColors.of(context).surface01,
                               labelStyle: TextStyle(
                                 color: isSel
-                                    ? AppColors.canvasBase
-                                    : AppColors.textPrimary,
+                                    ? AppColors.of(context).canvasBase
+                                    : AppColors.of(context).textPrimary,
                                 fontWeight:
                                     isSel ? FontWeight.w700 : FontWeight.w500,
                               ),
@@ -458,12 +458,12 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                     ],
                   ),
                 ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Time Frame (Monthly / Weekly)
               Text('TIMEFRAME',
-                  style: AppTypography.labelSm(color: AppColors.textMuted)),
-              const SizedBox(height: 8),
+                  style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
+              SizedBox(height: 8),
               Row(
                 children: ['MONTHLY', 'WEEKLY', 'DAILY'].map((tf) {
                   final isSel = _timeFrame == tf;
@@ -472,11 +472,11 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                     child: ChoiceChip(
                       label: Text(tf),
                       selected: isSel,
-                      selectedColor: AppColors.secondary,
-                      backgroundColor: AppColors.surface01,
+                      selectedColor: AppColors.of(context).secondary,
+                      backgroundColor: AppColors.of(context).surface01,
                       labelStyle: TextStyle(
                         color:
-                            isSel ? AppColors.canvasBase : AppColors.textMuted,
+                            isSel ? AppColors.of(context).canvasBase : AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w700,
                       ),
                       onSelected: (_) => setState(() => _timeFrame = tf),
@@ -484,17 +484,17 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
 
               // Notify Threshold (Slider or Pills)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('NOTIFY THRESHOLD',
-                      style: AppTypography.labelSm(color: AppColors.textMuted)),
+                      style: AppTypography.labelSm(color: AppColors.of(context).textMuted)),
                   Text('$_notifyThreshold%',
-                      style: const TextStyle(
-                          color: AppColors.dangerCoral,
+                      style: TextStyle(
+                          color: AppColors.of(context).dangerCoral,
                           fontWeight: FontWeight.bold)),
                 ],
               ),
@@ -503,12 +503,12 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                 min: 50,
                 max: 100,
                 divisions: 10,
-                activeColor: AppColors.dangerCoral,
-                inactiveColor: AppColors.surface03,
+                activeColor: AppColors.of(context).dangerCoral,
+                inactiveColor: AppColors.of(context).surface03,
                 onChanged: (val) =>
                     setState(() => _notifyThreshold = val.round()),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
 
               // Submit Button
               SizedBox(
@@ -518,23 +518,23 @@ class _CreateTargetSheetState extends State<CreateTargetSheet> {
                   onPressed: _isSubmitting ? null : _submitTarget,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryFixed,
-                    foregroundColor: AppColors.canvasBase,
+                    foregroundColor: AppColors.of(context).canvasBase,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14)),
                   ),
                   child: _isSubmitting
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 24,
                           height: 24,
                           child: CircularProgressIndicator(
-                              color: AppColors.canvasBase, strokeWidth: 2),
+                              color: AppColors.of(context).canvasBase, strokeWidth: 2),
                         )
                       : Text(
                           widget.hasMasterBudget
                               ? 'Save Spending Limit'
                               : 'Set Master Monthly Budget',
                           style: AppTypography.headlineSm(
-                            color: AppColors.canvasBase,
+                            color: AppColors.of(context).canvasBase,
                             fontWeight: FontWeight.w700,
                           ).copyWith(fontSize: 16),
                         ),

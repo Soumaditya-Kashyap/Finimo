@@ -21,9 +21,9 @@ class LiquidityHeroCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.ghostBorder, width: 1),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.6),
@@ -45,7 +45,7 @@ class LiquidityHeroCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.tertiaryFixedDim.withValues(alpha: 0.18),
+                    AppColors.of(context).tertiaryFixedDim.withValues(alpha: 0.18),
                     Colors.transparent,
                   ],
                 ),
@@ -63,7 +63,7 @@ class LiquidityHeroCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.primaryFixed.withValues(alpha: 0.08),
+                    (Theme.of(context).brightness == Brightness.light ? const Color(0xFF4F7300) : AppColors.primaryFixed).withValues(alpha: 0.08),
                     Colors.transparent,
                   ],
                 ),
@@ -87,11 +87,11 @@ class LiquidityHeroCard extends StatelessWidget {
                           width: 6,
                           height: 6,
                           decoration: BoxDecoration(
-                            color: AppColors.tertiaryFixed,
+                            color: AppColors.of(context).tertiaryFixed,
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.tertiaryFixed.withValues(alpha: 0.8),
+                                color: AppColors.of(context).tertiaryFixed.withValues(alpha: 0.8),
                                 blurRadius: 6,
                                 spreadRadius: 1,
                               ),
@@ -102,7 +102,7 @@ class LiquidityHeroCard extends StatelessWidget {
                         Text(
                           'TOTAL AVAILABLE BALANCE',
                           style: AppTypography.labelSm(
-                            color: AppColors.textMuted,
+                            color: AppColors.of(context).textMuted,
                             fontWeight: FontWeight.w700,
                           ).copyWith(
                             letterSpacing: 1.0,
@@ -113,13 +113,13 @@ class LiquidityHeroCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: AppColors.surface02,
+                        color: AppColors.of(context).surface02,
                         borderRadius: BorderRadius.circular(9999),
                       ),
                       child: Text(
                         'LIVE ${data.livePingSeconds}',
                         style: AppTypography.labelSm(
-                          color: AppColors.tertiaryFixed,
+                          color: AppColors.of(context).tertiaryFixed,
                           fontWeight: FontWeight.w700,
                         ).copyWith(
                           fontSize: 9.5,
@@ -140,7 +140,7 @@ class LiquidityHeroCard extends StatelessWidget {
                     Text(
                       mainAmount,
                       style: AppTypography.displayLg(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                       ).copyWith(
                         fontSize: 34,
                         fontWeight: FontWeight.w800,
@@ -150,7 +150,7 @@ class LiquidityHeroCard extends StatelessWidget {
                     Text(
                       decimalPart,
                       style: AppTypography.headlineSm(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w400,
                       ).copyWith(
                         fontSize: 20,
@@ -164,7 +164,7 @@ class LiquidityHeroCard extends StatelessWidget {
                 Text(
                   'Across ${data.jointAccountsCount} accounts and cash reserves',
                   style: AppTypography.bodySm(
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                   ),
                 ),
 
@@ -175,36 +175,33 @@ class LiquidityHeroCard extends StatelessWidget {
                   children: [
                     // Income Sub-pill
                     Expanded(
-                      child: _buildTelemetryPill(
-                        icon: Icons.arrow_downward_rounded,
-                        iconColor: AppColors.primaryFixed,
+                      child: _buildTelemetryPill(context, icon: Icons.arrow_downward_rounded,
+                        iconColor: (Theme.of(context).brightness == Brightness.light ? const Color(0xFF4F7300) : AppColors.primaryFixed),
                         label: 'INCOME',
                         value: '+${CurrencyFormatter.formatInr(data.monthlyInflow)}',
-                        valueColor: AppColors.primaryFixed,
+                        valueColor: (Theme.of(context).brightness == Brightness.light ? const Color(0xFF4F7300) : AppColors.primaryFixed),
                       ),
                     ),
                     const SizedBox(width: 8),
 
                     // Spent Sub-pill
                     Expanded(
-                      child: _buildTelemetryPill(
-                        icon: Icons.arrow_upward_rounded,
-                        iconColor: AppColors.dangerCoral,
+                      child: _buildTelemetryPill(context, icon: Icons.arrow_upward_rounded,
+                        iconColor: AppColors.of(context).dangerCoral,
                         label: 'SPENT',
                         value: CurrencyFormatter.formatInr(data.monthlySpent),
-                        valueColor: AppColors.dangerCoral,
+                        valueColor: AppColors.of(context).dangerCoral,
                       ),
                     ),
                     const SizedBox(width: 8),
 
                     // Daily Safe Sub-pill
                     Expanded(
-                      child: _buildTelemetryPill(
-                        icon: Icons.bolt_rounded,
-                        iconColor: AppColors.tertiaryFixed,
+                      child: _buildTelemetryPill(context, icon: Icons.bolt_rounded,
+                        iconColor: AppColors.of(context).tertiaryFixed,
                         label: 'DAILY SAFE',
                         value: '${CurrencyFormatter.formatInr(data.dailySafeBurn)}/day',
-                        valueColor: AppColors.tertiaryFixed,
+                        valueColor: AppColors.of(context).tertiaryFixed,
                       ),
                     ),
                   ],
@@ -217,7 +214,7 @@ class LiquidityHeroCard extends StatelessWidget {
     );
   }
 
-  Widget _buildTelemetryPill({
+  Widget _buildTelemetryPill(BuildContext context, {
     required IconData icon,
     required Color iconColor,
     required String label,
@@ -227,7 +224,7 @@ class LiquidityHeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface02.withValues(alpha: 0.95),
+        color: AppColors.of(context).surface02.withValues(alpha: 0.95),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -245,7 +242,7 @@ class LiquidityHeroCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelSm(
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                     fontWeight: FontWeight.w700,
                   ).copyWith(
                     fontSize: 9,

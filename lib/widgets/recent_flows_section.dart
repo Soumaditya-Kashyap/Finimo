@@ -27,7 +27,7 @@ class RecentFlowsSection extends StatelessWidget {
               Text(
                 'Recent Activity',
                 style: AppTypography.headlineSm(
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -36,7 +36,7 @@ class RecentFlowsSection extends StatelessWidget {
                 child: Text(
                   'View All',
                   style: AppTypography.labelMd(
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -52,23 +52,23 @@ class RecentFlowsSection extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
             decoration: BoxDecoration(
-              color: AppColors.surface01,
+              color: AppColors.of(context).surface01,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.04),
+                color: AppColors.of(context).ghostBorder,
               ),
             ),
             child: Column(
               children: [
-                const Icon(
+                Icon(
                   Icons.receipt_long_outlined,
-                  color: AppColors.textMuted,
+                  color: AppColors.of(context).textMuted,
                   size: 28,
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'No recent flows yet',
-                  style: AppTypography.bodySm(color: AppColors.textMuted),
+                  style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                 ),
               ],
             ),
@@ -82,18 +82,18 @@ class RecentFlowsSection extends StatelessWidget {
             separatorBuilder: (_, index) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final item = items[index];
-              return _buildTransactionCard(item);
+              return _buildTransactionCard(context, item);
             },
           ),
       ],
     );
   }
 
-  Widget _buildTransactionCard(TransactionItem item) {
+  Widget _buildTransactionCard(BuildContext context, TransactionItem item) {
     final (tagTextColor, tagBgColor) = switch (item.attributionTagColor) {
-      'purple' => (AppColors.secondary, AppColors.surface02),
-      'cyan' => (AppColors.tertiaryFixed, AppColors.surface02),
-      _ => (AppColors.primaryFixed, AppColors.surface02),
+      'purple' => (AppColors.of(context).secondary, AppColors.of(context).surface02),
+      'cyan' => (AppColors.of(context).tertiaryFixed, AppColors.of(context).surface02),
+      _ => (AppColors.limeText(context), AppColors.of(context).surface02),
     };
 
     final iconData = switch (item.iconKey) {
@@ -106,7 +106,7 @@ class RecentFlowsSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -116,12 +116,12 @@ class RecentFlowsSection extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               iconData,
-              color: AppColors.textPrimary,
+              color: AppColors.of(context).textPrimary,
               size: 20,
             ),
           ),
@@ -138,7 +138,7 @@ class RecentFlowsSection extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodyMd(
-                    color: AppColors.textPrimary,
+                    color: AppColors.of(context).textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -148,7 +148,7 @@ class RecentFlowsSection extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodySm(
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                   ),
                 ),
               ],
@@ -166,8 +166,8 @@ class RecentFlowsSection extends StatelessWidget {
                 '${item.type == TransactionType.income ? '+' : '-'}${CurrencyFormatter.format(item.amount)}',
                 style: AppTypography.headlineSm(
                   color: item.type == TransactionType.income
-                      ? AppColors.primaryFixed
-                      : AppColors.dangerCoral,
+                      ? AppColors.limeText(context)
+                      : AppColors.of(context).dangerCoral,
                   fontWeight: FontWeight.w700,
                 ).copyWith(
                   fontSize: 16,

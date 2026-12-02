@@ -20,8 +20,8 @@ class FinimoBottomNavBar extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        color: AppColors.surface01, // 100% solid, opaque
+      decoration: BoxDecoration(
+        color: AppColors.of(context).surface01, // 100% solid, opaque
         border: Border(
           top: BorderSide(
             color: Color(0x1AFFFFFF), // Clean 0.5px subtle hairline top border
@@ -36,22 +36,22 @@ class FinimoBottomNavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(
+          _buildNavItem(context, 
             index: 0,
             label: 'HOME',
             icon: Icons.grid_view_rounded,
           ),
-          _buildNavItem(
+          _buildNavItem(context, 
             index: 1,
             label: 'ACTIVITY',
             icon: Icons.swap_horiz_rounded,
           ),
-          _buildNavItem(
+          _buildNavItem(context, 
             index: 2,
             label: 'TARGETS',
             icon: Icons.track_changes_rounded,
           ),
-          _buildNavItem(
+          _buildNavItem(context, 
             index: 3,
             label: 'INSIGHTS',
             icon: Icons.insights_rounded,
@@ -61,13 +61,13 @@ class FinimoBottomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildNavItem({
+  Widget _buildNavItem(BuildContext context, {
     required int index,
     required String label,
     required IconData icon,
   }) {
     final isSelected = currentIndex == index;
-    final color = isSelected ? AppColors.primaryFixed : AppColors.textMuted;
+    final color = isSelected ? AppColors.limeText(context) : AppColors.of(context).textMuted;
 
     return Expanded(
       child: InkWell(

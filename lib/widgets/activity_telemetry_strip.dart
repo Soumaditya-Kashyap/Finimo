@@ -28,9 +28,9 @@ class ActivityTelemetryStrip extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.ghostBorder, width: 1),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
       ),
       child: Column(
         children: [
@@ -43,8 +43,8 @@ class ActivityTelemetryStrip extends StatelessWidget {
                   Container(
                     width: 6,
                     height: 6,
-                    decoration: const BoxDecoration(
-                      color: AppColors.primaryFixed,
+                    decoration: BoxDecoration(
+                      color: AppColors.limeText(context),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -52,7 +52,7 @@ class ActivityTelemetryStrip extends StatelessWidget {
                   Text(
                     'THIS MONTH • ${summary.totalCount} TRANSACTIONS',
                     style: AppTypography.labelSm(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       fontWeight: FontWeight.w700,
                     ).copyWith(
                       fontSize: 10,
@@ -65,8 +65,8 @@ class ActivityTelemetryStrip extends StatelessWidget {
                 'NET: $netPrefix${CurrencyFormatter.formatInr(summary.netAmount.abs())}',
                 style: AppTypography.labelMd(
                   color: summary.netAmount >= 0
-                      ? AppColors.primaryFixed
-                      : AppColors.dangerCoral,
+                      ? AppColors.limeText(context)
+                      : AppColors.of(context).dangerCoral,
                   fontWeight: FontWeight.w700,
                 ).copyWith(
                   fontSize: 12,
@@ -87,13 +87,13 @@ class ActivityTelemetryStrip extends StatelessWidget {
                 children: [
                   Text(
                     'Expenses',
-                    style: AppTypography.bodySm(color: AppColors.textMuted),
+                    style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     CurrencyFormatter.formatInr(summary.outflowAmount),
                     style: AppTypography.headlineSm(
-                      color: AppColors.dangerCoral,
+                      color: AppColors.of(context).dangerCoral,
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 18),
                   ),
@@ -102,7 +102,7 @@ class ActivityTelemetryStrip extends StatelessWidget {
               Container(
                 height: 16,
                 width: 1,
-                color: AppColors.surface03,
+                color: AppColors.of(context).surface03,
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -110,13 +110,13 @@ class ActivityTelemetryStrip extends StatelessWidget {
                 children: [
                   Text(
                     'Income',
-                    style: AppTypography.bodySm(color: AppColors.textMuted),
+                    style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     '+${CurrencyFormatter.formatInr(summary.inflowAmount)}',
                     style: AppTypography.headlineSm(
-                      color: AppColors.primaryFixed,
+                      color: AppColors.limeText(context),
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 18),
                   ),
@@ -132,7 +132,7 @@ class ActivityTelemetryStrip extends StatelessWidget {
             width: double.infinity,
             height: 4,
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(9999),
             ),
             child: total > 0
@@ -144,14 +144,14 @@ class ActivityTelemetryStrip extends StatelessWidget {
                           Expanded(
                             flex: (outflowRatio * 1000).round().clamp(1, 1000),
                             child: Container(
-                              color: AppColors.dangerCoral,
+                              color: AppColors.of(context).dangerCoral,
                             ),
                           ),
                         if (summary.inflowAmount > 0)
                           Expanded(
                             flex: (inflowRatio * 1000).round().clamp(1, 1000),
                             child: Container(
-                              color: AppColors.primaryFixed,
+                              color: AppColors.limeText(context),
                             ),
                           ),
                       ],

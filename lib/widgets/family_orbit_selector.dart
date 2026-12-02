@@ -51,7 +51,7 @@ class FamilyOrbitSelector extends StatelessWidget {
               Text(
                 'OPERATING ORBIT',
                 style: AppTypography.labelSm(
-                  color: AppColors.textMuted,
+                  color: AppColors.of(context).textMuted,
                   fontWeight: FontWeight.w600,
                 ).copyWith(
                   letterSpacing: 1.2,
@@ -63,7 +63,7 @@ class FamilyOrbitSelector extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.headlineSm(
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                   fontWeight: FontWeight.w700,
                 ).copyWith(
                   letterSpacing: -0.4,
@@ -82,9 +82,9 @@ class FamilyOrbitSelector extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(9999),
-              border: Border.all(color: AppColors.ghostBorder, width: 1),
+              border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.35),
@@ -96,7 +96,7 @@ class FamilyOrbitSelector extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _buildAvatarGroup(isFamilyScope, selectedMember),
+                _buildAvatarGroup(context, isFamilyScope, selectedMember),
                 const SizedBox(width: 8),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 120),
@@ -105,15 +105,15 @@ class FamilyOrbitSelector extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelMd(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(
+                Icon(
                   Icons.keyboard_arrow_down_rounded,
-                  color: AppColors.textMuted,
+                  color: AppColors.of(context).textMuted,
                   size: 18,
                 ),
               ],
@@ -124,13 +124,12 @@ class FamilyOrbitSelector extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatarGroup(bool isFamilyScope, FamilyMember? selectedMember) {
+  Widget _buildAvatarGroup(BuildContext context, bool isFamilyScope, FamilyMember? selectedMember) {
     if (!isFamilyScope) {
       // Single Selected Member Avatar
       final initial = selectedMember?.initial ??
           (selectedLabel.isNotEmpty ? selectedLabel[0].toUpperCase() : 'U');
-      return _buildAvatarBadge(
-        initial: initial,
+      return _buildAvatarBadge(context, initial: initial,
         bgColor: AppColors.secondaryContainer,
         textColor: AppColors.secondary,
       );
@@ -142,11 +141,11 @@ class FamilyOrbitSelector extends StatelessWidget {
         width: 22,
         height: 22,
         decoration: BoxDecoration(
-          color: AppColors.surface03,
+          color: AppColors.of(context).surface03,
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.surface02, width: 1.5),
+          border: Border.all(color: AppColors.of(context).surface02, width: 1.5),
         ),
-        child: const Center(
+        child: Center(
           child: Icon(
             Icons.group_rounded,
             color: AppColors.primaryFixed,
@@ -160,7 +159,7 @@ class FamilyOrbitSelector extends StatelessWidget {
     final badgeColors = [
       (AppColors.secondaryContainer, AppColors.secondary),
       (AppColors.onTertiaryContainer, AppColors.tertiaryFixed),
-      (AppColors.surface03, AppColors.primaryFixed),
+      (AppColors.of(context).surface03, AppColors.primaryFixed),
     ];
 
     final stackWidth = displayMembers.length == 1
@@ -175,8 +174,7 @@ class FamilyOrbitSelector extends StatelessWidget {
           for (int i = 0; i < displayMembers.length; i++)
             Positioned(
               left: i * 13.0,
-              child: _buildAvatarBadge(
-                initial: displayMembers[i].initial.isNotEmpty
+              child: _buildAvatarBadge(context, initial: displayMembers[i].initial.isNotEmpty
                     ? displayMembers[i].initial
                     : (displayMembers[i].name.isNotEmpty
                         ? displayMembers[i].name[0].toUpperCase()
@@ -190,7 +188,7 @@ class FamilyOrbitSelector extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatarBadge({
+  Widget _buildAvatarBadge(BuildContext context, {
     required String initial,
     required Color bgColor,
     required Color textColor,
@@ -201,7 +199,7 @@ class FamilyOrbitSelector extends StatelessWidget {
       decoration: BoxDecoration(
         color: bgColor,
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.surface02, width: 1.5),
+        border: Border.all(color: AppColors.of(context).surface02, width: 1.5),
       ),
       child: Center(
         child: Text(

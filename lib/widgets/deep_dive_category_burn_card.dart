@@ -18,9 +18,9 @@ class DeepDiveCategoryBurnCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -50,7 +50,7 @@ class DeepDiveCategoryBurnCard extends StatelessWidget {
                       Text(
                         category.categoryName,
                         style: AppTypography.bodyLg(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                         ).copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
@@ -61,7 +61,7 @@ class DeepDiveCategoryBurnCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         '${category.percentage.toStringAsFixed(1)}% of total spend',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                       ),
                     ],
                   ),
@@ -79,7 +79,7 @@ class DeepDiveCategoryBurnCard extends StatelessWidget {
               Text(
                 CurrencyFormatter.formatInr(category.amount),
                 style: AppTypography.headlineSm(
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                   fontWeight: FontWeight.w700,
                 ).copyWith(fontSize: 16),
               ),

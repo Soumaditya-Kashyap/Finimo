@@ -20,9 +20,9 @@ class DeepDiveMemberBurnCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.ghostBorder, width: 0.5),
+        border: Border.all(color: AppColors.of(context).ghostBorder, width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +58,7 @@ class DeepDiveMemberBurnCard extends StatelessWidget {
                       Text(
                         member.name,
                         style: AppTypography.bodyLg(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                         ).copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: 15,
@@ -67,7 +67,7 @@ class DeepDiveMemberBurnCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         'Family Contributor',
-                        style: AppTypography.bodySm(color: AppColors.textMuted),
+                        style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                       ),
                     ],
                   ),
@@ -81,7 +81,7 @@ class DeepDiveMemberBurnCard extends StatelessWidget {
                   Text(
                     CurrencyFormatter.formatInr(member.totalPaid),
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ).copyWith(fontSize: 16),
                   ),
@@ -105,7 +105,7 @@ class DeepDiveMemberBurnCard extends StatelessWidget {
             width: double.infinity,
             height: 8,
             decoration: BoxDecoration(
-              color: AppColors.surface02,
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(9999),
             ),
             child: FractionallySizedBox(
@@ -134,32 +134,32 @@ class DeepDiveMemberBurnCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.arrow_upward_rounded,
                     size: 14,
-                    color: AppColors.textMuted,
+                    color: AppColors.of(context).textMuted,
                   ),
                   const SizedBox(width: 4),
                   Text(
                     'Paid: ${CurrencyFormatter.formatInr(member.totalPaid)}',
                     style: AppTypography.bodySm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                     ).copyWith(fontWeight: FontWeight.w600, fontSize: 12),
                   ),
                 ],
               ),
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.arrow_downward_rounded,
                     size: 14,
-                    color: AppColors.primaryFixed,
+                    color: AppColors.limeText(context),
                   ),
                   const SizedBox(width: 4),
                   Text(
                     'Benefited: ${CurrencyFormatter.formatInr(member.totalBenefited)}',
                     style: AppTypography.bodySm(
-                      color: AppColors.primaryFixed,
+                      color: AppColors.limeText(context),
                     ).copyWith(fontWeight: FontWeight.w600, fontSize: 12),
                   ),
                 ],

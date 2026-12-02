@@ -9,6 +9,7 @@ import '../services/family_repository.dart';
 import '../services/home_repository.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
+import '../theme/theme_controller.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/household_space_section.dart';
 import '../widgets/profile_header_card.dart';
@@ -156,8 +157,9 @@ class _UserProfileScreenState extends State<UserProfileScreen>
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppColors.of(context);
     return Scaffold(
-      backgroundColor: AppColors.canvasBase,
+      backgroundColor: palette.canvasBase,
       body: SafeArea(
         bottom: false,
         child: FutureBuilder<UserProfileData>(
@@ -258,7 +260,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF161014),
+                              color: palette.dangerCoral.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
                                 color: AppColors.dangerCoral
@@ -297,14 +299,14 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                               textAlign: TextAlign.center,
                               text: TextSpan(
                                 style: AppTypography.caption(
-                                  color: AppColors.textMuted,
+                                  color: palette.textMuted,
                                 ).copyWith(fontSize: 11, height: 1.4),
                                 children: [
                                   const TextSpan(text: 'Signed in as '),
                                   TextSpan(
                                     text: profile.email,
-                                    style: const TextStyle(
-                                      color: AppColors.textPrimary,
+                                    style: TextStyle(
+                                      color: palette.textPrimary,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -341,9 +343,9 @@ class _UserProfileScreenState extends State<UserProfileScreen>
             children: [
               IconButton(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(
+                icon: Icon(
                   Icons.arrow_back_ios_new_rounded,
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                   size: 20,
                 ),
                 padding: EdgeInsets.zero,
@@ -353,7 +355,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
               Text(
                 'USER PROFILE',
                 style: AppTypography.headlineSm(
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                   fontWeight: FontWeight.w700,
                 ).copyWith(
                   letterSpacing: 0.5,
@@ -375,7 +377,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                     Icons.sync_rounded,
                     color: _isSyncing
                         ? AppColors.primaryFixed
-                        : AppColors.textPrimary,
+                        : AppColors.of(context).textPrimary,
                     size: 22,
                   ),
                 ),
@@ -384,15 +386,13 @@ class _UserProfileScreenState extends State<UserProfileScreen>
               ),
               const SizedBox(width: 4),
 
-              // Settings Button (Separated & Disabled for now)
+              // Settings Button (Theme Selector: System, Dark, Light)
               IconButton(
-                onPressed: () {
-                  _showNotification('Settings coming in Phase 2');
-                },
-                tooltip: 'Settings (Coming soon)',
+                onPressed: () => _showThemeSettingsSheet(context),
+                tooltip: 'Appearance & Theme',
                 icon: Icon(
                   Icons.settings_outlined,
-                  color: AppColors.textMuted.withValues(alpha: 0.4),
+                  color: AppColors.of(context).textPrimary,
                   size: 22,
                 ),
                 padding: EdgeInsets.zero,
@@ -402,14 +402,14 @@ class _UserProfileScreenState extends State<UserProfileScreen>
               Container(
                 width: 34,
                 height: 34,
-                decoration: const BoxDecoration(
-                  color: AppColors.textPrimary,
+                decoration: BoxDecoration(
+                  color: AppColors.of(context).textPrimary,
                   shape: BoxShape.circle,
                 ),
-                child: const Center(
+                child: Center(
                   child: Icon(
                     Icons.person,
-                    color: AppColors.canvasBase,
+                    color: AppColors.of(context).canvasBase,
                     size: 20,
                   ),
                 ),
@@ -417,6 +417,179 @@ class _UserProfileScreenState extends State<UserProfileScreen>
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  // ==========================================
+  // ACTION 0: THEME SETTINGS (System / Dark / Light)
+  // ==========================================
+  void _showThemeSettingsSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        return ValueListenableBuilder<ThemeMode>(
+          valueListenable: ThemeController.instance,
+          builder: (context, currentMode, _) {
+            final palette = AppColors.of(context);
+            final systemBottom = MediaQuery.viewPaddingOf(ctx).bottom > 0
+                ? MediaQuery.viewPaddingOf(ctx).bottom
+                : MediaQuery.paddingOf(ctx).bottom;
+
+            return Container(
+              decoration: BoxDecoration(
+                color: palette.surface01,
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(24)),
+                border: Border(
+                  top: BorderSide(color: palette.ghostBorder, width: 1),
+                ),
+              ),
+              padding: EdgeInsets.fromLTRB(20, 14, 20, 20 + systemBottom),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: palette.surface03,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    'APPEARANCE',
+                    style: AppTypography.labelSm(
+                      color: palette.textMuted,
+                      fontWeight: FontWeight.w700,
+                    ).copyWith(letterSpacing: 1.0),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'App Theme',
+                    style: AppTypography.headlineSm(
+                      color: palette.textPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _buildThemeOptionTile(
+                    ctx: ctx,
+                    palette: palette,
+                    mode: ThemeMode.system,
+                    currentMode: currentMode,
+                    icon: Icons.brightness_auto_rounded,
+                    title: 'System',
+                    subtitle: 'Match device display settings',
+                  ),
+                  const SizedBox(height: 8),
+                  _buildThemeOptionTile(
+                    ctx: ctx,
+                    palette: palette,
+                    mode: ThemeMode.dark,
+                    currentMode: currentMode,
+                    icon: Icons.dark_mode_rounded,
+                    title: 'Dark',
+                    subtitle: 'OLED black high-contrast theme',
+                  ),
+                  const SizedBox(height: 8),
+                  _buildThemeOptionTile(
+                    ctx: ctx,
+                    palette: palette,
+                    mode: ThemeMode.light,
+                    currentMode: currentMode,
+                    icon: Icons.light_mode_rounded,
+                    title: 'Light',
+                    subtitle: 'Clean white daylight theme',
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildThemeOptionTile({
+    required BuildContext ctx,
+    required FinimoPalette palette,
+    required ThemeMode mode,
+    required ThemeMode currentMode,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+  }) {
+    final isSelected = currentMode == mode;
+    return InkWell(
+      onTap: () async {
+        await ThemeController.instance.setThemeMode(mode);
+        if (ctx.mounted) Navigator.of(ctx).pop();
+      },
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? palette.primaryFixed.withValues(alpha: 0.14)
+              : palette.surface02,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isSelected ? palette.primaryFixed : palette.ghostBorder,
+            width: isSelected ? 1.2 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: isSelected ? palette.primaryFixed : palette.surface03,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                icon,
+                size: 20,
+                color:
+                    isSelected ? palette.onPrimaryFixed : palette.textPrimary,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTypography.bodyMd(
+                      color: palette.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: AppTypography.caption(
+                      color: palette.textMuted,
+                    ).copyWith(fontSize: 11),
+                  ),
+                ],
+              ),
+            ),
+            if (isSelected)
+              Icon(
+                Icons.check_circle_rounded,
+                color: palette.secondary,
+                size: 22,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -432,7 +605,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF101014),
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -457,7 +630,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.2),
+                        color: AppColors.of(context).ghostBorder,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -466,14 +639,14 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                   Text(
                     'Edit Family Name',
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     'Update the household space name for your family circle.',
-                    style: AppTypography.bodySm(color: AppColors.textMuted),
+                    style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                   ),
                   const SizedBox(height: 20),
                   AuthTextField(
@@ -489,16 +662,16 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                         child: OutlinedButton(
                           onPressed: () => Navigator.of(ctx).pop(),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.textPrimary,
+                            foregroundColor: AppColors.of(context).textPrimary,
                             side: BorderSide(
-                              color: Colors.white.withValues(alpha: 0.15),
+                              color: AppColors.of(context).ghostBorder,
                             ),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Text('Cancel'),
+                          child: Text('Cancel'),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -550,7 +723,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                     color: Colors.black,
                                   ),
                                 )
-                              : const Text(
+                              : Text(
                                   'Save Changes',
                                   style: TextStyle(fontWeight: FontWeight.w700),
                                 ),
@@ -595,7 +768,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF101014),
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -618,7 +791,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.2),
+                        color: AppColors.of(context).ghostBorder,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -627,19 +800,19 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                   Text(
                     'Currency & Timezone',
                     style: AppTypography.headlineSm(
-                      color: AppColors.textPrimary,
+                      color: AppColors.of(context).textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     'Select ledger currency and accounting timezone for transactions.',
-                    style: AppTypography.bodySm(color: AppColors.textMuted),
+                    style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                   ),
                   const SizedBox(height: 18),
                   Text(
                     'PRIMARY CURRENCY',
-                    style: AppTypography.caption(color: AppColors.textMuted)
+                    style: AppTypography.caption(color: AppColors.of(context).textMuted)
                         .copyWith(fontSize: 10, letterSpacing: 1.1),
                   ),
                   const SizedBox(height: 8),
@@ -653,18 +826,18 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           style: TextStyle(
                             color: isSelected
                                 ? Colors.black
-                                : AppColors.textPrimary,
+                                : AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                             fontSize: 13,
                           ),
                         ),
                         selected: isSelected,
                         selectedColor: AppColors.primaryFixed,
-                        backgroundColor: AppColors.surface02,
+                        backgroundColor: AppColors.of(context).surface02,
                         side: BorderSide(
                           color: isSelected
                               ? AppColors.primaryFixed
-                              : Colors.white.withValues(alpha: 0.1),
+                              : AppColors.of(context).ghostBorder,
                         ),
                         onSelected: (val) {
                           setSheetState(() {
@@ -677,7 +850,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                   const SizedBox(height: 18),
                   Text(
                     'OPERATIONAL TIMEZONE',
-                    style: AppTypography.caption(color: AppColors.textMuted)
+                    style: AppTypography.caption(color: AppColors.of(context).textMuted)
                         .copyWith(fontSize: 10, letterSpacing: 1.1),
                   ),
                   const SizedBox(height: 8),
@@ -692,18 +865,18 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           style: TextStyle(
                             color: isSelected
                                 ? Colors.black
-                                : AppColors.textPrimary,
+                                : AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                             fontSize: 12,
                           ),
                         ),
                         selected: isSelected,
                         selectedColor: AppColors.tertiaryFixed,
-                        backgroundColor: AppColors.surface02,
+                        backgroundColor: AppColors.of(context).surface02,
                         side: BorderSide(
                           color: isSelected
                               ? AppColors.tertiaryFixed
-                              : Colors.white.withValues(alpha: 0.1),
+                              : AppColors.of(context).ghostBorder,
                         ),
                         onSelected: (val) {
                           setSheetState(() {
@@ -720,16 +893,16 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                         child: OutlinedButton(
                           onPressed: () => Navigator.of(ctx).pop(),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.textPrimary,
+                            foregroundColor: AppColors.of(context).textPrimary,
                             side: BorderSide(
-                              color: Colors.white.withValues(alpha: 0.15),
+                              color: AppColors.of(context).ghostBorder,
                             ),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Text('Cancel'),
+                          child: Text('Cancel'),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -776,7 +949,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                     color: Colors.black,
                                   ),
                                 )
-                              : const Text(
+                              : Text(
                                   'Save Settings',
                                   style: TextStyle(fontWeight: FontWeight.w700),
                                 ),
@@ -810,7 +983,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF101014),
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -836,7 +1009,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                         width: 40,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
+                          color: AppColors.of(context).ghostBorder,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -845,14 +1018,14 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                     Text(
                       '+ Add Family Member',
                       style: AppTypography.headlineSm(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       'Add a dependent to the household or send an invitation link.',
-                      style: AppTypography.bodySm(color: AppColors.textMuted),
+                      style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                     ),
                     const SizedBox(height: 16),
 
@@ -860,7 +1033,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: AppColors.surface02,
+                        color: AppColors.of(context).surface02,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -875,7 +1048,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                     const EdgeInsets.symmetric(vertical: 8),
                                 decoration: BoxDecoration(
                                   color: !isInviteMode
-                                      ? AppColors.surface03
+                                      ? AppColors.of(context).surface03
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -885,7 +1058,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                   style: TextStyle(
                                     color: !isInviteMode
                                         ? AppColors.primaryFixed
-                                        : AppColors.textMuted,
+                                        : AppColors.of(context).textMuted,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 12,
                                   ),
@@ -903,7 +1076,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                     const EdgeInsets.symmetric(vertical: 8),
                                 decoration: BoxDecoration(
                                   color: isInviteMode
-                                      ? AppColors.surface03
+                                      ? AppColors.of(context).surface03
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -913,7 +1086,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                   style: TextStyle(
                                     color: isInviteMode
                                         ? AppColors.primaryFixed
-                                        : AppColors.textMuted,
+                                        : AppColors.of(context).textMuted,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 12,
                                   ),
@@ -938,7 +1111,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
 
                     Text(
                       'RELATION TO OWNER',
-                      style: AppTypography.caption(color: AppColors.textMuted)
+                      style: AppTypography.caption(color: AppColors.of(context).textMuted)
                           .copyWith(fontSize: 10, letterSpacing: 1.1),
                     ),
                     const SizedBox(height: 8),
@@ -952,18 +1125,18 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                             style: TextStyle(
                               color: isSelected
                                   ? Colors.black
-                                  : AppColors.textPrimary,
+                                  : AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w600,
                               fontSize: 12,
                             ),
                           ),
                           selected: isSelected,
                           selectedColor: AppColors.tertiaryFixed,
-                          backgroundColor: AppColors.surface02,
+                          backgroundColor: AppColors.of(context).surface02,
                           side: BorderSide(
                             color: isSelected
                                 ? AppColors.tertiaryFixed
-                                : Colors.white.withValues(alpha: 0.1),
+                                : AppColors.of(context).ghostBorder,
                           ),
                           onSelected: (val) {
                             setSheetState(() => selectedRelation = rel);
@@ -984,21 +1157,21 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                       const SizedBox(height: 14),
                       Text(
                         'ACCESS ROLE',
-                        style: AppTypography.caption(color: AppColors.textMuted)
+                        style: AppTypography.caption(color: AppColors.of(context).textMuted)
                             .copyWith(fontSize: 10, letterSpacing: 1.1),
                       ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
                           ChoiceChip(
-                            label: const Text('MEMBER'),
+                            label: Text('MEMBER'),
                             selected: selectedRole == 'MEMBER',
                             selectedColor: AppColors.primaryFixed,
-                            backgroundColor: AppColors.surface02,
+                            backgroundColor: AppColors.of(context).surface02,
                             labelStyle: TextStyle(
                               color: selectedRole == 'MEMBER'
                                   ? Colors.black
-                                  : AppColors.textPrimary,
+                                  : AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w700,
                               fontSize: 11,
                             ),
@@ -1008,14 +1181,14 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           ),
                           const SizedBox(width: 8),
                           ChoiceChip(
-                            label: const Text('ADMIN'),
+                            label: Text('ADMIN'),
                             selected: selectedRole == 'ADMIN',
                             selectedColor: AppColors.primaryFixed,
-                            backgroundColor: AppColors.surface02,
+                            backgroundColor: AppColors.of(context).surface02,
                             labelStyle: TextStyle(
                               color: selectedRole == 'ADMIN'
                                   ? Colors.black
-                                  : AppColors.textPrimary,
+                                  : AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w700,
                               fontSize: 11,
                             ),
@@ -1035,16 +1208,16 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           child: OutlinedButton(
                             onPressed: () => Navigator.of(ctx).pop(),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.textPrimary,
+                              foregroundColor: AppColors.of(context).textPrimary,
                               side: BorderSide(
-                                color: Colors.white.withValues(alpha: 0.15),
+                                color: AppColors.of(context).ghostBorder,
                               ),
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            child: const Text('Cancel'),
+                            child: Text('Cancel'),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -1122,7 +1295,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                     isInviteMode
                                         ? 'Send Invite'
                                         : 'Add to Family',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontWeight: FontWeight.w700),
                                   ),
                           ),
@@ -1150,7 +1323,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF101014),
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -1177,7 +1350,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                         width: 40,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
+                          color: AppColors.of(context).ghostBorder,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -1194,7 +1367,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                             Text(
                               'Family Circle Members',
                               style: AppTypography.headlineSm(
-                                color: AppColors.textPrimary,
+                                color: AppColors.of(context).textPrimary,
                                 fontWeight: FontWeight.w700,
                               ).copyWith(fontSize: 18),
                             ),
@@ -1202,7 +1375,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                             Text(
                               'Manage household access & dependents',
                               style: AppTypography.caption(
-                                color: AppColors.textMuted,
+                                color: AppColors.of(context).textMuted,
                               ).copyWith(fontSize: 12),
                             ),
                           ],
@@ -1229,7 +1402,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.add_rounded,
                                   size: 15,
                                   color: AppColors.primaryFixed,
@@ -1280,7 +1453,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                     Text(
                                       'Failed to load members',
                                       style: AppTypography.bodySm(
-                                        color: AppColors.dangerCoral,
+                                        color: AppColors.of(context).dangerCoral,
                                       ),
                                     ),
                                     const SizedBox(height: 8),
@@ -1291,7 +1464,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                               _familyRepo.getFamilyMembers();
                                         });
                                       },
-                                      child: const Text('Retry'),
+                                      child: Text('Retry'),
                                     ),
                                   ],
                                 ),
@@ -1307,7 +1480,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                 child: Text(
                                   'No family members found.',
                                   style: AppTypography.bodyMd(
-                                    color: AppColors.textMuted,
+                                    color: AppColors.of(context).textMuted,
                                   ),
                                 ),
                               ),
@@ -1333,7 +1506,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                   vertical: 12,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surface02,
+                                  color: AppColors.of(context).surface02,
                                   borderRadius: BorderRadius.circular(14),
                                   border: Border.all(
                                     color: Colors.white.withValues(alpha: 0.05),
@@ -1348,7 +1521,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                       height: 42,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
-                                        color: AppColors.surface03,
+                                        color: AppColors.of(context).surface03,
                                         border: Border.all(
                                           color: isOwnerOrAdmin
                                               ? AppColors.primaryFixed
@@ -1365,7 +1538,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                             fontFamily: 'SpaceGrotesk',
                                             color: isOwnerOrAdmin
                                                 ? AppColors.primaryFixed
-                                                : AppColors.textPrimary,
+                                                : AppColors.of(context).textPrimary,
                                             fontWeight: FontWeight.w700,
                                             fontSize: 16,
                                           ),
@@ -1383,7 +1556,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                           Text(
                                             member.name,
                                             style: AppTypography.headlineSm(
-                                              color: AppColors.textPrimary,
+                                              color: AppColors.of(context).textPrimary,
                                               fontWeight: FontWeight.w600,
                                             ).copyWith(fontSize: 15),
                                             maxLines: 1,
@@ -1409,7 +1582,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                                       width: 0.8,
                                                     ),
                                                   ),
-                                                  child: const Text(
+                                                  child: Text(
                                                     'Owner / Admin',
                                                     style: TextStyle(
                                                       fontFamily: 'SpaceGrotesk',
@@ -1440,7 +1613,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                                     member.relationType.name
                                                         .toUpperCase(),
                                                     style: AppTypography.caption(
-                                                      color: AppColors.textMuted,
+                                                      color: AppColors.of(context).textMuted,
                                                     ).copyWith(
                                                       fontSize: 10,
                                                       fontWeight: FontWeight.w600,
@@ -1453,7 +1626,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                                 Text(
                                                   '· ${member.status}',
                                                   style: AppTypography.caption(
-                                                    color: AppColors.textMuted,
+                                                    color: AppColors.of(context).textMuted,
                                                   ).copyWith(fontSize: 10),
                                                 ),
                                               ],
@@ -1471,23 +1644,23 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                           vertical: 4,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withValues(alpha: 0.04),
+                                          color: AppColors.of(context).ghostBorder,
                                           borderRadius: BorderRadius.circular(6),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
-                                          children: const [
+                                          children: [
                                             Icon(
                                               Icons.shield_outlined,
                                               size: 13,
-                                              color: AppColors.textMuted,
+                                              color: AppColors.of(context).textMuted,
                                             ),
-                                            SizedBox(width: 4),
+                                            const SizedBox(width: 4),
                                             Text(
                                               'Primary',
                                               style: TextStyle(
                                                 fontFamily: 'SpaceGrotesk',
-                                                color: AppColors.textMuted,
+                                                color: AppColors.of(context).textMuted,
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w600,
                                               ),
@@ -1498,10 +1671,10 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                     else
                                       IconButton(
                                         tooltip: 'Remove from Family',
-                                        icon: const Icon(
+                                        icon: Icon(
                                           Icons.delete_outline_rounded,
                                           size: 19,
-                                          color: AppColors.dangerCoral,
+                                          color: AppColors.of(context).dangerCoral,
                                         ),
                                         onPressed: () => _confirmDeleteMember(
                                           context,
@@ -1545,18 +1718,18 @@ class _UserProfileScreenState extends State<UserProfileScreen>
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              backgroundColor: const Color(0xFF141419),
+              backgroundColor: AppColors.of(context).surface02,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: AppColors.of(context).ghostBorder,
                 ),
               ),
               title: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.person_remove_outlined,
-                    color: AppColors.dangerCoral,
+                    color: AppColors.of(context).dangerCoral,
                     size: 22,
                   ),
                   const SizedBox(width: 10),
@@ -1564,7 +1737,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                     child: Text(
                       'Remove ${member.name}?',
                       style: AppTypography.headlineSm(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                         fontWeight: FontWeight.w700,
                       ).copyWith(fontSize: 16),
                     ),
@@ -1573,7 +1746,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
               ),
               content: Text(
                 'Are you sure you want to remove ${member.name} from the family circle? Their historical transactions and ledger records will be preserved.',
-                style: AppTypography.bodySm(color: AppColors.textMuted).copyWith(
+                style: AppTypography.bodySm(color: AppColors.of(context).textMuted).copyWith(
                   height: 1.4,
                   fontSize: 13,
                 ),
@@ -1584,10 +1757,10 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                 TextButton(
                   onPressed:
                       isDeleting ? null : () => Navigator.of(dialogCtx).pop(),
-                  child: const Text(
+                  child: Text(
                     'Cancel',
                     style: TextStyle(
-                      color: AppColors.textMuted,
+                      color: AppColors.of(context).textMuted,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1618,7 +1791,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           }
                         },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.dangerCoral,
+                    backgroundColor: AppColors.of(context).dangerCoral,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -1637,7 +1810,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                             color: Colors.white,
                           ),
                         )
-                      : const Text(
+                      : Text(
                           'Remove Member',
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
@@ -1664,7 +1837,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF101014),
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -1690,7 +1863,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                         width: 40,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
+                          color: AppColors.of(context).ghostBorder,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -1699,14 +1872,14 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                     Text(
                       'Password & Security',
                       style: AppTypography.headlineSm(
-                        color: AppColors.textPrimary,
+                        color: AppColors.of(context).textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       'Update your password. For your security, other active sessions will be revoked.',
-                      style: AppTypography.bodySm(color: AppColors.textMuted),
+                      style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
                     ),
                     const SizedBox(height: 20),
 
@@ -1722,7 +1895,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           obscureCurrent
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           size: 20,
                         ),
                         onPressed: () {
@@ -1747,7 +1920,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           obscureNew
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                           size: 20,
                         ),
                         onPressed: () {
@@ -1775,16 +1948,16 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           child: OutlinedButton(
                             onPressed: () => Navigator.of(ctx).pop(),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.textPrimary,
+                              foregroundColor: AppColors.of(context).textPrimary,
                               side: BorderSide(
-                                color: Colors.white.withValues(alpha: 0.15),
+                                color: AppColors.of(context).ghostBorder,
                               ),
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            child: const Text('Cancel'),
+                            child: Text('Cancel'),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -1866,7 +2039,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                                       color: Colors.black,
                                     ),
                                   )
-                                : const Text(
+                                : Text(
                                     'Update Password',
                                     style: TextStyle(fontWeight: FontWeight.w700),
                                   ),
@@ -1890,7 +2063,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
   void _showLogoutConfirmation(BuildContext context, UserProfileData profile) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF101014),
+      backgroundColor: AppColors.of(context).surface01,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -1909,7 +2082,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.2),
+                  color: AppColors.of(context).ghostBorder,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1917,7 +2090,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
               Text(
                 'Log Out?',
                 style: AppTypography.headlineSm(
-                  color: AppColors.textPrimary,
+                  color: AppColors.of(context).textPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -1925,7 +2098,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
               Text(
                 'You will need to sign in again to access ${profile.familyEntityName}.',
                 textAlign: TextAlign.center,
-                style: AppTypography.bodySm(color: AppColors.textMuted),
+                style: AppTypography.bodySm(color: AppColors.of(context).textMuted),
               ),
               const SizedBox(height: 24),
               Row(
@@ -1934,16 +2107,16 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                     child: OutlinedButton(
                       onPressed: () => Navigator.of(bottomSheetContext).pop(),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textPrimary,
+                        foregroundColor: AppColors.of(context).textPrimary,
                         side: BorderSide(
-                          color: Colors.white.withValues(alpha: 0.15),
+                          color: AppColors.of(context).ghostBorder,
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text('Cancel'),
+                      child: Text('Cancel'),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -1965,14 +2138,14 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.dangerCoral,
+                        backgroundColor: AppColors.of(context).dangerCoral,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Log Out',
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),

@@ -15,10 +15,10 @@ class ProfileHeaderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface01,
+        color: AppColors.of(context).surface01,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.06),
+          color: AppColors.of(context).ghostBorder,
           width: 1,
         ),
       ),
@@ -36,9 +36,9 @@ class ProfileHeaderCard extends StatelessWidget {
                 height: 62,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.surface02,
+                  color: AppColors.of(context).surface02,
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: AppColors.of(context).ghostBorder,
                     width: 1.5,
                   ),
                 ),
@@ -68,7 +68,7 @@ class ProfileHeaderCard extends StatelessWidget {
                           child: Text(
                             profile.fullName,
                             style: AppTypography.headlineSm(
-                              color: AppColors.textPrimary,
+                              color: AppColors.of(context).textPrimary,
                               fontWeight: FontWeight.w700,
                             ).copyWith(fontSize: 18),
                             overflow: TextOverflow.ellipsis,
@@ -106,7 +106,7 @@ class ProfileHeaderCard extends StatelessWidget {
                     Text(
                       profile.email,
                       style: AppTypography.bodySm(
-                        color: AppColors.textMuted,
+                        color: AppColors.of(context).textMuted,
                       ).copyWith(fontSize: 13),
                     ),
                     const SizedBox(height: 6),
@@ -132,7 +132,7 @@ class ProfileHeaderCard extends StatelessWidget {
                           Text(
                             '· ID ${profile.finimoId}',
                             style: AppTypography.caption(
-                              color: AppColors.textMuted,
+                              color: AppColors.of(context).textMuted,
                             ).copyWith(fontSize: 11),
                           ),
                         ],
@@ -150,10 +150,10 @@ class ProfileHeaderCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFF0D0D10),
+              color: AppColors.of(context).surface02,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.04),
+                color: AppColors.of(context).ghostBorder,
               ),
             ),
             child: Row(
@@ -166,7 +166,7 @@ class ProfileHeaderCard extends StatelessWidget {
                       Text(
                         'ACCOUNT STATUS',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(
                           fontSize: 10,
                           letterSpacing: 1.1,
@@ -202,7 +202,7 @@ class ProfileHeaderCard extends StatelessWidget {
                 Container(
                   width: 1,
                   height: 30,
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: AppColors.of(context).ghostBorder,
                 ),
                 const SizedBox(width: 16),
 
@@ -214,7 +214,7 @@ class ProfileHeaderCard extends StatelessWidget {
                       Text(
                         'DEVICE SESSION',
                         style: AppTypography.caption(
-                          color: AppColors.textMuted,
+                          color: AppColors.of(context).textMuted,
                         ).copyWith(
                           fontSize: 10,
                           letterSpacing: 1.1,
@@ -225,7 +225,7 @@ class ProfileHeaderCard extends StatelessWidget {
                       Text(
                         profile.sessionNode,
                         style: AppTypography.bodyMd(
-                          color: AppColors.textPrimary,
+                          color: AppColors.of(context).textPrimary,
                           fontWeight: FontWeight.w600,
                         ).copyWith(fontSize: 13),
                         maxLines: 1,
