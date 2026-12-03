@@ -264,39 +264,52 @@ class _ConjoinedEventDetailScreenState
                             _loadDetail();
                           }
                         },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          decoration: BoxDecoration(
-                            color: AppColors.limeText(context),
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.limeText(context)
-                                    .withValues(alpha: 0.35),
-                                blurRadius: 20,
-                                spreadRadius: 1,
-                                offset: const Offset(0, 4),
+                        child: Builder(
+                          builder: (context) {
+                            final isDark = Theme.of(context).brightness ==
+                                Brightness.dark;
+                            final btnBg = isDark
+                                ? AppColors.limeText(context)
+                                : const Color(0xFFB4F000);
+                            final btnFg = isDark
+                                ? Colors.black
+                                : const Color(0xFF0F172A);
+                            return Container(
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              decoration: BoxDecoration(
+                                color: btnBg,
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: isDark
+                                    ? [
+                                        BoxShadow(
+                                          color: btnBg.withValues(alpha: 0.35),
+                                          blurRadius: 20,
+                                          spreadRadius: 1,
+                                          offset: const Offset(0, 4),
+                                        ),
+                                      ]
+                                    : const [],
                               ),
-                            ],
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.add_rounded,
-                                color: Colors.black,
-                                size: 20,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.add_rounded,
+                                    color: btnFg,
+                                    size: 20,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    'Add Expense to Event',
+                                    style: AppTypography.headlineSm(
+                                      color: btnFg,
+                                      fontWeight: FontWeight.w800,
+                                    ).copyWith(fontSize: 15),
+                                  ),
+                                ],
                               ),
-                              SizedBox(width: 8),
-                              Text(
-                                'Add Expense to Event',
-                                style: AppTypography.headlineSm(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.w800,
-                                ).copyWith(fontSize: 15),
-                              ),
-                            ],
-                          ),
+                            );
+                          },
                         ),
                       ),
                     ),

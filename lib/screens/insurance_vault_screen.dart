@@ -1322,7 +1322,9 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                 Text(
                   '${filteredPolicies.length} POLICIES',
                   style: AppTypography.caption(
-                    color: AppColors.limeText(context),
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? AppColors.limeText(context)
+                        : const Color(0xFF15803D),
                   ).copyWith(
                     fontSize: 10,
                     letterSpacing: 0.8,
@@ -1374,8 +1376,18 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                         icon: Icon(Icons.add_rounded, size: 18),
                         label: Text('Add First Policy'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primaryFixed,
-                          foregroundColor: AppColors.of(context).onPrimaryFixed,
+                          backgroundColor:
+                              Theme.of(context).brightness == Brightness.dark
+                                  ? AppColors.primaryFixed
+                                  : const Color(0xFFB4F000),
+                          foregroundColor:
+                              Theme.of(context).brightness == Brightness.dark
+                                  ? AppColors.of(context).onPrimaryFixed
+                                  : const Color(0xFF0F172A),
+                          elevation:
+                              Theme.of(context).brightness == Brightness.dark
+                                  ? null
+                                  : 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(9999),
                           ),
@@ -1500,7 +1512,9 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
                     'FAMILY PROTECTION',
                     style: TextStyle(
                       fontFamily: 'SpaceGrotesk',
-                      color: AppColors.tertiaryFixedDim,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? AppColors.tertiaryFixedDim
+                          : const Color(0xFF0E7490),
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
@@ -1525,8 +1539,14 @@ class _InsuranceVaultScreenState extends State<InsuranceVaultScreen> {
             icon: Icon(Icons.add_rounded, size: 16),
             label: Text('Add Policy'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryFixed,
-              foregroundColor: AppColors.of(context).onPrimaryFixed,
+              backgroundColor: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.primaryFixed
+                  : const Color(0xFFB4F000),
+              foregroundColor: Theme.of(context).brightness == Brightness.dark
+                  ? AppColors.of(context).onPrimaryFixed
+                  : const Color(0xFF0F172A),
+              elevation:
+                  Theme.of(context).brightness == Brightness.dark ? null : 0,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(9999),

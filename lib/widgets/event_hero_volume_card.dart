@@ -14,28 +14,34 @@ class EventHeroVolumeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFF140F1D), // Dark purple atmospheric container
+        color: isDark ? const Color(0xFF140F1D) : const Color(0xFFF5F3FF),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppColors.of(context).secondary.withValues(alpha: 0.18),
+          color: isDark
+              ? AppColors.of(context).secondary.withValues(alpha: 0.18)
+              : const Color(0xFFDDD6FE),
           width: 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.secondaryContainer.withValues(alpha: 0.22),
-            blurRadius: 36,
-            spreadRadius: 2,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        boxShadow: isDark
+            ? [
+                BoxShadow(
+                  color: AppColors.secondaryContainer.withValues(alpha: 0.22),
+                  blurRadius: 36,
+                  spreadRadius: 2,
+                  offset: const Offset(0, 10),
+                ),
+              ]
+            : const [],
       ),
       child: Stack(
         children: [
-          // Background Atmospheric Violet Glow on top-left
-          Positioned(
+          // Background Atmospheric Violet Glow on top-left (dark mode only)
+          if (isDark)
+            Positioned(
             top: -40,
             left: -40,
             child: Container(
@@ -68,15 +74,21 @@ class EventHeroVolumeCard extends StatelessWidget {
                           width: 8,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: AppColors.of(context).secondary,
+                            color: isDark
+                                ? AppColors.of(context).secondary
+                                : const Color(0xFF6D28D9),
                             shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.of(context).secondary.withValues(alpha: 0.9),
-                                blurRadius: 8,
-                                spreadRadius: 1,
-                              ),
-                            ],
+                            boxShadow: isDark
+                                ? [
+                                    BoxShadow(
+                                      color: AppColors.of(context)
+                                          .secondary
+                                          .withValues(alpha: 0.9),
+                                      blurRadius: 8,
+                                      spreadRadius: 1,
+                                    ),
+                                  ]
+                                : const [],
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -84,7 +96,9 @@ class EventHeroVolumeCard extends StatelessWidget {
                           detail.poolTag,
                           style: TextStyle(
                             fontFamily: 'SpaceGrotesk',
-                            color: AppColors.of(context).secondary,
+                            color: isDark
+                                ? AppColors.of(context).secondary
+                                : const Color(0xFF6D28D9),
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.8,
@@ -128,7 +142,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                     Text(
                       CurrencyFormatter.format(detail.totalSunkVolume),
                       style: AppTypography.displayLg(
-                        color: Colors.white,
+                        color: isDark ? Colors.white : const Color(0xFF0F172A),
                       ).copyWith(
                         fontSize: 34,
                         fontWeight: FontWeight.w700,
@@ -140,7 +154,9 @@ class EventHeroVolumeCard extends StatelessWidget {
                       'INR',
                       style: TextStyle(
                         fontFamily: 'SpaceGrotesk',
-                        color: AppColors.of(context).secondary,
+                        color: isDark
+                            ? AppColors.of(context).secondary
+                            : const Color(0xFF6D28D9),
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
@@ -161,7 +177,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                       TextSpan(
                         text: CurrencyFormatter.format(detail.budgetCap),
                         style: TextStyle(
-                          color: Colors.white,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -226,10 +242,14 @@ class EventHeroVolumeCard extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0D0A13),
+                    color: isDark
+                        ? const Color(0xFF0D0A13)
+                        : const Color(0xFFEDE9FE),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: AppColors.of(context).ghostBorder,
+                      color: isDark
+                          ? AppColors.of(context).ghostBorder
+                          : const Color(0xFFDDD6FE),
                     ),
                   ),
                   child: Row(
@@ -254,7 +274,9 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               '₹${detail.remainingBuffer.toInt()}',
                               style: AppTypography.headlineSm(
-                                color: AppColors.tertiaryFixedDim,
+                                color: isDark
+                                    ? AppColors.tertiaryFixedDim
+                                    : const Color(0xFF0369A1),
                                 fontWeight: FontWeight.w700,
                               ).copyWith(fontSize: 16),
                             ),
@@ -290,7 +312,9 @@ class EventHeroVolumeCard extends StatelessWidget {
                                 Text(
                                   '${detail.activeMembersCount}',
                                   style: AppTypography.headlineSm(
-                                    color: Colors.white,
+                                    color: isDark
+                                        ? Colors.white
+                                        : const Color(0xFF0F172A),
                                     fontWeight: FontWeight.w700,
                                   ).copyWith(fontSize: 16),
                                 ),
@@ -342,7 +366,9 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               '₹${detail.avgDailyBurn.toInt()}',
                               style: AppTypography.headlineSm(
-                                color: Colors.white,
+                                color: isDark
+                                    ? Colors.white
+                                    : const Color(0xFF0F172A),
                                 fontWeight: FontWeight.w700,
                               ).copyWith(fontSize: 16),
                             ),

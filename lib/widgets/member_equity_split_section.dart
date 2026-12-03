@@ -57,7 +57,9 @@ class MemberEquitySplitSection extends StatelessWidget {
               'LIVE SPLIT',
               style: TextStyle(
                 fontFamily: 'SpaceGrotesk',
-                color: AppColors.limeText(context),
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? AppColors.limeText(context)
+                    : const Color(0xFF15803D),
                 fontSize: 10,
                 letterSpacing: 0.8,
                 fontWeight: FontWeight.w700,
