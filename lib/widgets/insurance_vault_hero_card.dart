@@ -103,7 +103,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
               Text(
                 mainNumber,
                 style: AppTypography.displayLg(
-                  color: AppColors.of(context).textPrimary,
+                  color: Colors.white,
                 ).copyWith(
                   fontSize: 34,
                   fontWeight: FontWeight.w800,
@@ -188,7 +188,7 @@ class InsuranceVaultHeroCard extends StatelessWidget {
                       Text(
                         CurrencyFormatter.formatInr(overview.annualCostTotal),
                         style: AppTypography.headlineSm(
-                          color: AppColors.of(context).textPrimary,
+                          color: Colors.white,
                           fontWeight: FontWeight.w700,
                         ).copyWith(fontSize: 14),
                         maxLines: 1,

@@ -128,7 +128,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                     Text(
                       CurrencyFormatter.format(detail.totalSunkVolume),
                       style: AppTypography.displayLg(
-                        color: AppColors.of(context).textPrimary,
+                        color: Colors.white,
                       ).copyWith(
                         fontSize: 34,
                         fontWeight: FontWeight.w700,
@@ -161,7 +161,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                       TextSpan(
                         text: CurrencyFormatter.format(detail.budgetCap),
                         style: TextStyle(
-                          color: AppColors.of(context).textPrimary,
+                          color: Colors.white,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -290,7 +290,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                                 Text(
                                   '${detail.activeMembersCount}',
                                   style: AppTypography.headlineSm(
-                                    color: AppColors.of(context).textPrimary,
+                                    color: Colors.white,
                                     fontWeight: FontWeight.w700,
                                   ).copyWith(fontSize: 16),
                                 ),
@@ -342,7 +342,7 @@ class EventHeroVolumeCard extends StatelessWidget {
                             Text(
                               '₹${detail.avgDailyBurn.toInt()}',
                               style: AppTypography.headlineSm(
-                                color: AppColors.of(context).textPrimary,
+                                color: Colors.white,
                                 fontWeight: FontWeight.w700,
                               ).copyWith(fontSize: 16),
                             ),
