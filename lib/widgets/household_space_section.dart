@@ -38,11 +38,13 @@ class HouseholdSpaceSection extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const Text(
+            Text(
               'FINIMO CIRCLE',
               style: TextStyle(
                 fontFamily: 'SpaceGrotesk',
-                color: AppColors.primaryFixed,
+                color: Theme.of(context).brightness == Brightness.light
+                    ? const Color(0xFF3F6212)
+                    : AppColors.primaryFixed,
                 fontSize: 10,
                 letterSpacing: 0.8,
                 fontWeight: FontWeight.w700,
@@ -93,7 +95,9 @@ class HouseholdSpaceSection extends StatelessWidget {
               // 2. Currency & Timezone Row
               _buildEntityTile(context, 
                 icon: Icons.public_outlined,
-                iconColor: AppColors.tertiaryFixed,
+                iconColor: Theme.of(context).brightness == Brightness.light
+                    ? const Color(0xFF0E7490)
+                    : AppColors.tertiaryFixed,
                 label: 'CURRENCY & TIMEZONE',
                 value: profile.localeAndBasis,
                 onTap: onEditCurrencyTap,

@@ -65,6 +65,7 @@ class ConjoinedEventTagCard extends StatelessWidget {
     final activeEvent = selectedEvent ?? events.firstOrNull;
     final showDetails = isMandatory || isTagged;
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -103,14 +104,18 @@ class ConjoinedEventTagCard extends StatelessWidget {
                         height: 22,
                         decoration: BoxDecoration(
                           color: showDetails
-                              ? AppColors.secondaryContainer
+                              ? (isDark
+                                  ? AppColors.secondaryContainer
+                                  : const Color(0xFF7C3AED))
                               : AppColors.of(context).surface02,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: showDetails
                             ? Icon(
                                 Icons.check_rounded,
-                                color: AppColors.of(context).secondary,
+                                color: isDark
+                                    ? AppColors.of(context).secondary
+                                    : Colors.white,
                                 size: 16,
                               )
                             : null,
@@ -119,7 +124,7 @@ class ConjoinedEventTagCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           isMandatory
-                              ? 'Event Pool (Required)'
+                              ? 'Select Event *'
                               : 'Tag to Shared Event',
                           overflow: TextOverflow.ellipsis,
                           style: AppTypography.labelMd(
@@ -136,13 +141,17 @@ class ConjoinedEventTagCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: AppColors.secondaryContainer.withValues(alpha: 0.4),
+                  color: isDark
+                      ? AppColors.secondaryContainer.withValues(alpha: 0.4)
+                      : const Color(0xFFEDE9FE),
                   borderRadius: BorderRadius.circular(9999),
                 ),
                 child: Text(
-                  isMandatory ? 'ISOLATED POOL' : 'Event Pool',
+                  isMandatory ? 'Separate Budget' : 'Event Pool',
                   style: AppTypography.labelSm(
-                    color: AppColors.of(context).secondary,
+                    color: isDark
+                        ? AppColors.of(context).secondary
+                        : const Color(0xFF5B21B6),
                     fontWeight: FontWeight.w700,
                   ).copyWith(fontSize: 10),
                 ),
@@ -155,14 +164,6 @@ class ConjoinedEventTagCard extends StatelessWidget {
 
             // Event Selector if multiple events exist
             if (events.length > 1) ...[
-              Text(
-                'SELECT EVENT POOL',
-                style: AppTypography.labelSm(
-                  color: AppColors.of(context).textMuted,
-                  fontWeight: FontWeight.w700,
-                ).copyWith(fontSize: 10),
-              ),
-              const SizedBox(height: 8),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -175,17 +176,28 @@ class ConjoinedEventTagCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 150),
+                          constraints: const BoxConstraints(minHeight: 44),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 6),
+                              horizontal: 14, vertical: 10),
                           decoration: BoxDecoration(
-                            color: isSelected
-                                ? AppColors.of(context).secondary.withValues(alpha: 0.25)
-                                : AppColors.of(context).surface02,
+                            color: isDark
+                                ? (isSelected
+                                    ? AppColors.of(context)
+                                        .secondary
+                                        .withValues(alpha: 0.25)
+                                    : AppColors.of(context).surface02)
+                                : (isSelected
+                                    ? const Color(0xFF7C3AED)
+                                    : Colors.white),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: isSelected
-                                  ? AppColors.of(context).secondary
-                                  : AppColors.of(context).ghostBorder,
+                              color: isDark
+                                  ? (isSelected
+                                      ? AppColors.of(context).secondary
+                                      : AppColors.of(context).ghostBorder)
+                                  : (isSelected
+                                      ? const Color(0xFF7C3AED)
+                                      : const Color(0xFFCBD5E1)),
                               width: isSelected ? 1.5 : 1,
                             ),
                           ),
@@ -194,23 +206,41 @@ class ConjoinedEventTagCard extends StatelessWidget {
                             children: [
                               Icon(
                                 Icons.celebration_rounded,
-                                size: 14,
-                                color: isSelected
-                                    ? AppColors.of(context).secondary
-                                    : AppColors.of(context).textMuted,
+                                size: 15,
+                                color: isDark
+                                    ? (isSelected
+                                        ? AppColors.of(context).secondary
+                                        : AppColors.of(context).textMuted)
+                                    : (isSelected
+                                        ? Colors.white
+                                        : const Color(0xFF334155)),
                               ),
                               const SizedBox(width: 6),
                               Text(
                                 ev.title,
                                 style: AppTypography.labelSm(
-                                  color: isSelected
-                                      ? AppColors.of(context).textPrimary
-                                      : AppColors.of(context).textMuted,
+                                  color: isDark
+                                      ? (isSelected
+                                          ? AppColors.of(context).textPrimary
+                                          : AppColors.of(context).textMuted)
+                                      : (isSelected
+                                          ? Colors.white
+                                          : const Color(0xFF334155)),
                                   fontWeight: isSelected
                                       ? FontWeight.w700
                                       : FontWeight.w500,
                                 ),
                               ),
+                              if (isSelected) ...[
+                                const SizedBox(width: 6),
+                                Icon(
+                                  Icons.check_rounded,
+                                  size: 14,
+                                  color: isDark
+                                      ? AppColors.of(context).secondary
+                                      : Colors.white,
+                                ),
+                              ],
                             ],
                           ),
                         ),
@@ -325,7 +355,7 @@ class ConjoinedEventTagCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'This expense is isolated to ${activeEvent.title} and will NOT deduct from your monthly living budget.',
+                    "Won't affect your regular monthly budget.",
                     style: AppTypography.bodySm(color: AppColors.of(context).textMuted)
                         .copyWith(fontSize: 11),
                   ),

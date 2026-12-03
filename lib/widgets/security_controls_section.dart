@@ -84,7 +84,9 @@ class SecurityControlsSection extends StatelessWidget {
                       child: Icon(
                         Icons.fingerprint_rounded,
                         size: 22,
-                        color: AppColors.primaryFixed,
+                        color: Theme.of(context).brightness == Brightness.light
+                            ? const Color(0xFF15803D)
+                            : AppColors.primaryFixed,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -112,15 +114,28 @@ class SecurityControlsSection extends StatelessWidget {
                     // Electric Lime Custom-styled Switch
                     Transform.scale(
                       scale: 0.85,
-                      child: Switch(
-                        value: biometricEnabled,
-                        onChanged: onBiometricChanged,
-                        activeThumbColor: AppColors.of(context).canvasBase,
-                        activeTrackColor: AppColors.primaryFixed,
-                        inactiveThumbColor: AppColors.of(context).textMuted,
-                        inactiveTrackColor: AppColors.of(context).surface03,
-                        trackOutlineColor:
-                            WidgetStateProperty.all(Colors.transparent),
+                      child: Builder(
+                        builder: (context) {
+                          final isLight =
+                              Theme.of(context).brightness == Brightness.light;
+                          return Switch(
+                            value: biometricEnabled,
+                            onChanged: onBiometricChanged,
+                            activeThumbColor: isLight
+                                ? Colors.white
+                                : AppColors.of(context).canvasBase,
+                            activeTrackColor: isLight
+                                ? const Color(0xFF84CC16)
+                                : AppColors.primaryFixed,
+                            inactiveThumbColor: AppColors.of(context).textMuted,
+                            inactiveTrackColor: AppColors.of(context).surface03,
+                            trackOutlineColor: WidgetStateProperty.all(
+                              isLight
+                                  ? AppColors.of(context).ghostBorder
+                                  : Colors.transparent,
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ],

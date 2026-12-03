@@ -13,6 +13,9 @@ class ProfileHeaderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final greenAccent = isLight ? const Color(0xFF15803D) : AppColors.primaryFixed;
+
     return Container(
       decoration: BoxDecoration(
         color: AppColors.of(context).surface01,
@@ -36,18 +39,24 @@ class ProfileHeaderCard extends StatelessWidget {
                 height: 62,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.of(context).surface02,
+                  color: isLight
+                      ? const Color(0xFF064E3B)
+                      : AppColors.of(context).surface02,
                   border: Border.all(
-                    color: AppColors.of(context).ghostBorder,
+                    color: isLight
+                        ? const Color(0xFF064E3B)
+                        : AppColors.of(context).ghostBorder,
                     width: 1.5,
                   ),
                 ),
                 child: Center(
                   child: Text(
                     profile.initials,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'SpaceGrotesk',
-                      color: AppColors.primaryFixed,
+                      color: isLight
+                          ? const Color(0xFFA3E635)
+                          : AppColors.primaryFixed,
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       letterSpacing: 0.5,
@@ -112,16 +121,16 @@ class ProfileHeaderCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.verified_user_outlined,
                           size: 13,
-                          color: AppColors.primaryFixed,
+                          color: greenAccent,
                         ),
                         const SizedBox(width: 5),
                         Text(
                           'Primary Account Owner',
                           style: AppTypography.bodySm(
-                            color: AppColors.primaryFixed,
+                            color: greenAccent,
                           ).copyWith(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -179,8 +188,8 @@ class ProfileHeaderCard extends StatelessWidget {
                           Container(
                             width: 6,
                             height: 6,
-                            decoration: const BoxDecoration(
-                              color: AppColors.primaryFixed,
+                            decoration: BoxDecoration(
+                              color: greenAccent,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -188,7 +197,7 @@ class ProfileHeaderCard extends StatelessWidget {
                           Text(
                             profile.syncState,
                             style: AppTypography.headlineSm(
-                              color: AppColors.primaryFixed,
+                              color: greenAccent,
                               fontWeight: FontWeight.w700,
                             ).copyWith(fontSize: 15),
                           ),
