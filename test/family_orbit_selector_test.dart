@@ -4,105 +4,77 @@ import 'package:finimo/models/family_member.dart';
 import 'package:finimo/widgets/family_orbit_selector.dart';
 
 void main() {
+  final sampleMembers = [
+    const FamilyMember(
+      id: 'm1',
+      name: 'Arjun Mehta',
+      initial: 'A',
+      relationType: MemberRelation.self,
+    ),
+    const FamilyMember(
+      id: 'm2',
+      name: 'Priya Mehta',
+      initial: 'P',
+      relationType: MemberRelation.spouse,
+    ),
+  ];
+
   group('FamilyOrbitSelector Widget Tests', () {
-    final singleMember = [
-      const FamilyMember(
-        id: 'user-ram-1',
-        name: 'ram',
-        initial: 'R',
-        relationType: MemberRelation.self,
-      ),
-    ];
+    testWidgets('Renders Family, You, and Others tabs when other members exist',
+        (tester) async {
+      FamilyMember? selectedScope = sampleMembers.first;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FamilyOrbitSelector(
+              members: sampleMembers,
+              selectedMemberId: null,
+              onScopeChanged: (m) => selectedScope = m,
+            ),
+          ),
+        ),
+      );
 
-    final multiMembers = [
-      const FamilyMember(
-        id: 'user-ram-1',
-        name: 'Ram',
-        initial: 'R',
-        relationType: MemberRelation.self,
-      ),
-      const FamilyMember(
-        id: 'user-priya-2',
-        name: 'Priya',
-        initial: 'P',
-        relationType: MemberRelation.spouse,
-      ),
-      const FamilyMember(
-        id: 'user-arav-3',
-        name: 'Arav',
-        initial: 'A',
-        relationType: MemberRelation.child,
-      ),
-    ];
+      expect(find.text('Family'), findsOneWidget);
+      expect(find.text('You (Arjun)'), findsOneWidget);
+      expect(find.text('Others'), findsOneWidget);
 
-    testWidgets('Renders real single member initial when Family (All) is selected',
+      await tester.tap(find.text('You (Arjun)'));
+      expect(selectedScope?.id, 'm1');
+    });
+
+    testWidgets('Hides Others tab when user has no other family members',
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: FamilyOrbitSelector(
-              members: singleMember,
-              selectedLabel: 'Family (All)',
+              members: [sampleMembers.first],
               selectedMemberId: null,
             ),
           ),
         ),
       );
 
-      // Verify Operating Orbit & Family Vault
-      expect(find.text('OPERATING ORBIT'), findsOneWidget);
-      expect(find.text('Family Vault'), findsOneWidget);
-      expect(find.text('Family (All)'), findsOneWidget);
-
-      // Verify real single member initial 'R' is rendered and NOT hardcoded 'A', 'C'
-      expect(find.text('R'), findsOneWidget);
-      expect(find.text('C'), findsNothing);
+      expect(find.text('Family'), findsOneWidget);
+      expect(find.text('You (Arjun)'), findsOneWidget);
+      expect(find.text('Others'), findsNothing);
     });
 
-    testWidgets('Renders multiple real member initials when multiple members exist',
+    testWidgets('Shows selected other member name on Others tab',
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: FamilyOrbitSelector(
-              members: multiMembers,
-              selectedLabel: 'Family (All)',
-              selectedMemberId: null,
+              members: sampleMembers,
+              selectedMemberId: 'm2',
             ),
           ),
         ),
       );
 
-      expect(find.text('Family Vault'), findsOneWidget);
-      expect(find.text('R'), findsOneWidget);
-      expect(find.text('P'), findsOneWidget);
-      expect(find.text('A'), findsOneWidget);
-      expect(find.text('C'), findsNothing);
-    });
-
-    testWidgets('Switches to personal user profile orbit when specific member is selected',
-        (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: FamilyOrbitSelector(
-              members: multiMembers,
-              selectedLabel: 'Ram',
-              selectedMemberId: 'user-ram-1',
-            ),
-          ),
-        ),
-      );
-
-      // Title switches to member's personal vault
-      expect(find.text("Ram's Vault"), findsOneWidget);
-      expect(find.text('Family Vault'), findsNothing);
-
-      // Pill displays selected member name and their single avatar badge
-      expect(find.text('Ram'), findsOneWidget);
-      expect(find.text('R'), findsOneWidget);
-      expect(find.text('P'), findsNothing);
-      expect(find.text('A'), findsNothing);
+      expect(find.text('Priya'), findsOneWidget);
     });
   });
 }

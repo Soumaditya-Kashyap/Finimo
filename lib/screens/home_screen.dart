@@ -197,12 +197,40 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 1. Operating Orbit & Family Vault Selector
+                  // 1. Simplified Family / You / Others Toggle Bar
                   FamilyOrbitSelector(
                     members: data.members,
                     selectedLabel: _selectedFamilyScope,
                     selectedMemberId: _selectedMemberId,
-                    onTap: () => _showFamilySelectorSheet(data.members),
+                    onScopeChanged: (member) {
+                      setState(() {
+                        if (member == null) {
+                          _selectedFamilyScope = 'Family (All)';
+                          _selectedMemberId = null;
+                        } else {
+                          _selectedFamilyScope = member.name;
+                          _selectedMemberId = member.id;
+                        }
+                      });
+                      _loadData(selectedMemberId: _selectedMemberId);
+                    },
+                    onTap: () {
+                      FamilyMember? selfMember;
+                      for (final m in data.members) {
+                        if (m.relationType == MemberRelation.self) {
+                          selfMember = m;
+                          break;
+                        }
+                      }
+                      selfMember ??=
+                          data.members.isNotEmpty ? data.members.first : null;
+                      final others = selfMember == null
+                          ? <FamilyMember>[]
+                          : data.members
+                              .where((m) => m.id != selfMember!.id)
+                              .toList();
+                      _showFamilySelectorSheet(others);
+                    },
                   ),
 
                   const SizedBox(height: 18),

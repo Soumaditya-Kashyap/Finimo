@@ -3,11 +3,16 @@ import '../models/family_member.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 
+/// Simplified 3-segment scope toggle bar for HomeScreen:
+/// - **Family**: Combined household view (`selectedMemberId == null`)
+/// - **You**: Logged-in / primary self member view
+/// - **Others ▾**: Shown only when other family members exist; opens member picker
 class FamilyOrbitSelector extends StatelessWidget {
   final List<FamilyMember> members;
   final String selectedLabel;
   final String? selectedMemberId;
   final VoidCallback? onTap;
+  final ValueChanged<FamilyMember?>? onScopeChanged;
 
   const FamilyOrbitSelector({
     super.key,
@@ -15,200 +20,155 @@ class FamilyOrbitSelector extends StatelessWidget {
     this.selectedLabel = 'Family (All)',
     this.selectedMemberId,
     this.onTap,
+    this.onScopeChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isFamilyScope = selectedMemberId == null ||
-        selectedLabel.toLowerCase().contains('family');
+    final palette = AppColors.of(context);
 
-    FamilyMember? selectedMember;
-    if (!isFamilyScope) {
-      for (final m in members) {
-        if (m.id == selectedMemberId || m.name == selectedLabel) {
-          selectedMember = m;
+    FamilyMember? selfMember;
+    for (final m in members) {
+      if (m.relationType == MemberRelation.self) {
+        selfMember = m;
+        break;
+      }
+    }
+    selfMember ??= members.isNotEmpty ? members.first : null;
+
+    final otherMembers = selfMember == null
+        ? <FamilyMember>[]
+        : members.where((m) => m.id != selfMember!.id).toList();
+
+    final isFamilySelected = selectedMemberId == null;
+    final isSelfSelected = !isFamilySelected &&
+        selfMember != null &&
+        selectedMemberId == selfMember.id;
+    final isOtherSelected = !isFamilySelected && !isSelfSelected;
+
+    FamilyMember? selectedOther;
+    if (isOtherSelected) {
+      for (final m in otherMembers) {
+        if (m.id == selectedMemberId) {
+          selectedOther = m;
           break;
         }
       }
     }
 
-    final vaultTitle = isFamilyScope
-        ? 'Family Vault'
-        : (selectedMember != null
-            ? '${selectedMember.name}\'s Vault'
-            : '$selectedLabel\'s Vault');
+    final selfFirstName = selfMember != null
+        ? selfMember.name.trim().split(' ').first
+        : '';
+    final youLabel =
+        selfFirstName.isNotEmpty && selfFirstName.length <= 10
+            ? 'You ($selfFirstName)'
+            : 'You';
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        // Left Title Lockup
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'OPERATING ORBIT',
-                style: AppTypography.labelSm(
-                  color: AppColors.of(context).textMuted,
-                  fontWeight: FontWeight.w600,
-                ).copyWith(
-                  letterSpacing: 1.2,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                vaultTitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.headlineSm(
-                  color: AppColors.of(context).textPrimary,
-                  fontWeight: FontWeight.w700,
-                ).copyWith(
-                  letterSpacing: -0.4,
-                ),
-              ),
-            ],
-          ),
-        ),
+    final otherLabel = selectedOther != null
+        ? selectedOther.name.trim().split(' ').first
+        : 'Others';
 
-        const SizedBox(width: 8),
-
-        // Right Pill Selector
-        InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(9999),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.of(context).surface02,
-              borderRadius: BorderRadius.circular(9999),
-              border: Border.all(color: AppColors.of(context).ghostBorder, width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.35),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildAvatarGroup(context, isFamilyScope, selectedMember),
-                const SizedBox(width: 8),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 120),
-                  child: Text(
-                    selectedLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelMd(
-                      color: AppColors.of(context).textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: AppColors.of(context).textMuted,
-                  size: 18,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAvatarGroup(BuildContext context, bool isFamilyScope, FamilyMember? selectedMember) {
-    if (!isFamilyScope) {
-      // Single Selected Member Avatar
-      final initial = selectedMember?.initial ??
-          (selectedLabel.isNotEmpty ? selectedLabel[0].toUpperCase() : 'U');
-      return _buildAvatarBadge(context, initial: initial,
-        bgColor: AppColors.secondaryContainer,
-        textColor: AppColors.secondary,
-      );
-    }
-
-    // Family Scope: Render actual available members
-    if (members.isEmpty) {
-      return Container(
-        width: 22,
-        height: 22,
-        decoration: BoxDecoration(
-          color: AppColors.of(context).surface03,
-          shape: BoxShape.circle,
-          border: Border.all(color: AppColors.of(context).surface02, width: 1.5),
-        ),
-        child: Center(
-          child: Icon(
-            Icons.group_rounded,
-            color: AppColors.primaryFixed,
-            size: 13,
-          ),
-        ),
-      );
-    }
-
-    final displayMembers = members.take(3).toList();
-    final badgeColors = [
-      (AppColors.secondaryContainer, AppColors.secondary),
-      (AppColors.onTertiaryContainer, AppColors.tertiaryFixed),
-      (AppColors.of(context).surface03, AppColors.primaryFixed),
-    ];
-
-    final stackWidth = displayMembers.length == 1
-        ? 22.0
-        : 22.0 + (displayMembers.length - 1) * 13.0;
-
-    return SizedBox(
-      width: stackWidth,
-      height: 22,
-      child: Stack(
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: palette.surface01,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: palette.ghostBorder, width: 1),
+      ),
+      child: Row(
         children: [
-          for (int i = 0; i < displayMembers.length; i++)
-            Positioned(
-              left: i * 13.0,
-              child: _buildAvatarBadge(context, initial: displayMembers[i].initial.isNotEmpty
-                    ? displayMembers[i].initial
-                    : (displayMembers[i].name.isNotEmpty
-                        ? displayMembers[i].name[0].toUpperCase()
-                        : 'M'),
-                bgColor: badgeColors[i % badgeColors.length].$1,
-                textColor: badgeColors[i % badgeColors.length].$2,
+          Expanded(
+            child: _buildSegmentTab(
+              context: context,
+              palette: palette,
+              label: 'Family',
+              icon: Icons.group_rounded,
+              isSelected: isFamilySelected,
+              onTap: () => onScopeChanged?.call(null),
+            ),
+          ),
+          const SizedBox(width: 4),
+          Expanded(
+            child: _buildSegmentTab(
+              context: context,
+              palette: palette,
+              label: youLabel,
+              icon: Icons.person_rounded,
+              isSelected: isSelfSelected,
+              onTap: selfMember == null
+                  ? null
+                  : () => onScopeChanged?.call(selfMember),
+            ),
+          ),
+          if (otherMembers.isNotEmpty) ...[
+            const SizedBox(width: 4),
+            Expanded(
+              child: _buildSegmentTab(
+                context: context,
+                palette: palette,
+                label: otherLabel,
+                icon: Icons.people_outline_rounded,
+                hasDropdown: true,
+                isSelected: isOtherSelected,
+                onTap: onTap,
               ),
             ),
+          ],
         ],
       ),
     );
   }
 
-  Widget _buildAvatarBadge(BuildContext context, {
-    required String initial,
-    required Color bgColor,
-    required Color textColor,
+  Widget _buildSegmentTab({
+    required BuildContext context,
+    required FinimoPalette palette,
+    required String label,
+    required IconData icon,
+    required bool isSelected,
+    bool hasDropdown = false,
+    VoidCallback? onTap,
   }) {
-    return Container(
-      width: 22,
-      height: 22,
-      decoration: BoxDecoration(
-        color: bgColor,
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.of(context).surface02, width: 1.5),
-      ),
-      child: Center(
-        child: Text(
-          initial,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-            color: textColor,
-          ),
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.primaryFixed : Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 15,
+              color: isSelected ? palette.onPrimaryFixed : palette.textMuted,
+            ),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.labelMd(
+                  color:
+                      isSelected ? palette.onPrimaryFixed : palette.textMuted,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                ).copyWith(fontSize: 12.5),
+              ),
+            ),
+            if (hasDropdown) ...[
+              const SizedBox(width: 2),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 16,
+                color: isSelected ? palette.onPrimaryFixed : palette.textMuted,
+              ),
+            ],
+          ],
         ),
       ),
     );
