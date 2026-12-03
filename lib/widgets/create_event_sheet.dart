@@ -97,21 +97,28 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
     }
   }
 
+  Widget _datePickerBuilder(BuildContext context, Widget? child) {
+    final baseTheme = Theme.of(context);
+    final appColors = AppColors.of(context);
+    return Theme(
+      data: baseTheme.copyWith(
+        colorScheme: baseTheme.colorScheme.copyWith(
+          primary: appColors.secondary,
+          surface: appColors.surface02,
+          onSurface: appColors.textPrimary,
+        ),
+      ),
+      child: child!,
+    );
+  }
+
   Future<void> _pickStartDate() async {
     final picked = await showDatePicker(
       context: context,
       initialDate: _startDate,
       firstDate: DateTime(2020),
       lastDate: DateTime(2030),
-      builder: (context, child) => Theme(
-        data: ThemeData.dark().copyWith(
-          colorScheme: ColorScheme.dark(
-            primary: AppColors.of(context).secondary,
-            surface: AppColors.of(context).surface02,
-          ),
-        ),
-        child: child!,
-      ),
+      builder: _datePickerBuilder,
     );
     if (picked != null && mounted) {
       setState(() => _startDate = picked);
@@ -124,15 +131,7 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
       initialDate: _endDate ?? _startDate.add(const Duration(days: 14)),
       firstDate: _startDate,
       lastDate: DateTime(2030),
-      builder: (context, child) => Theme(
-        data: ThemeData.dark().copyWith(
-          colorScheme: ColorScheme.dark(
-            primary: AppColors.of(context).secondary,
-            surface: AppColors.of(context).surface02,
-          ),
-        ),
-        child: child!,
-      ),
+      builder: _datePickerBuilder,
     );
     if (picked != null && mounted) {
       setState(() => _endDate = picked);

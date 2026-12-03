@@ -885,17 +885,16 @@ class _ActivityScreenState extends State<ActivityScreen> {
                         const SizedBox(height: 20),
                         OutlinedButton.icon(
                           onPressed: () async {
-                            await Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (ctx) => AddExpenseIncomeScreen(
-                                  repository: widget.repository,
-                                  initialType: TransactionType.expense,
-                                  transactionRepository: _transactionRepo,
-                                  familyRepository: _familyRepo,
-                                ),
-                              ),
+                            final recorded = await AddExpenseIncomeScreen.show(
+                              context,
+                              repository: widget.repository,
+                              initialType: TransactionType.expense,
+                              transactionRepository: _transactionRepo,
+                              familyRepository: _familyRepo,
                             );
-                            _fetchTransactions(reset: true);
+                            if (recorded == true) {
+                              _fetchTransactions(reset: true);
+                            }
                           },
                           icon: Icon(Icons.add,
                               color: AppColors.limeText(context), size: 18),

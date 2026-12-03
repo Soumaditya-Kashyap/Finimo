@@ -1126,7 +1126,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppColors.purpleSubtle,
+                      color: AppColors.of(context).purpleSubtle,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.of(context).ghostBorder),
                     ),
