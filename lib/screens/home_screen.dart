@@ -11,7 +11,7 @@ import '../services/home_repository.dart';
 import '../services/transaction_repository.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
-import '../widgets/active_event_snapshot_card.dart';
+import '../widgets/active_events_carousel.dart';
 import '../widgets/create_event_sheet.dart';
 import '../widgets/family_orbit_selector.dart';
 import '../widgets/finimo_app_bar.dart';
@@ -102,11 +102,16 @@ class _HomeScreenState extends State<HomeScreen> {
           }
           return widget.repository.getDashboardMetrics();
         }),
-        _dashboardRepo.getActiveConjoinedEvent().catchError((_) async {
+        _eventRepo.getEvents(status: 'ACTIVE').then((list) {
+          return list
+              .map((e) => ConjoinedEventSummary.fromJson(e))
+              .toList();
+        }).catchError((_) async {
           if (_lastLoadedData != null) {
-            return _lastLoadedData!.activeEvent;
+            return _lastLoadedData!.activeEvents;
           }
-          return widget.repository.getActiveConjoinedEvent();
+          final fallback = await widget.repository.getActiveConjoinedEvent();
+          return [fallback];
         }),
         _transactionRepo
             .getRecentTransactions(limit: 5, memberId: selectedMemberId)
@@ -120,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
         final data = _HomeScreenData(
           members: results[0] as List<FamilyMember>,
           dashboard: results[1] as HomeDashboardData,
-          activeEvent: results[2] as ConjoinedEventSummary?,
+          activeEvents: results[2] as List<ConjoinedEventSummary>,
           recentFlows: results[3] as List<TransactionItem>,
         );
         _lastLoadedData = data;
@@ -296,26 +301,24 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   const SizedBox(height: 18),
 
-                  // 4. Conjoined Sinking Fund Card
-                  ActiveEventSnapshotCard(
-                    event: data.activeEvent,
-                    onBreakdownTap: data.activeEvent != null
-                        ? () async {
-                            final result = await Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (ctx) => ConjoinedEventDetailScreen(
-                                  repository: widget.repository,
-                                  eventId: data.activeEvent!.id,
-                                  eventTitle: data.activeEvent!.title,
-                                  backLabel: 'Home',
-                                ),
-                              ),
-                            );
-                            if (result == true && mounted) {
-                              _loadData(selectedMemberId: _selectedMemberId);
-                            }
-                          }
-                        : null,
+                  // 4. Conjoined Sinking Fund Carousel
+                  ActiveEventsCarousel(
+                    events: data.activeEvents,
+                    onBreakdownTap: (event) async {
+                      final result = await Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (ctx) => ConjoinedEventDetailScreen(
+                            repository: widget.repository,
+                            eventId: event.id,
+                            eventTitle: event.title,
+                            backLabel: 'Home',
+                          ),
+                        ),
+                      );
+                      if (result == true && mounted) {
+                        _loadData(selectedMemberId: _selectedMemberId);
+                      }
+                    },
                   ),
 
                   const SizedBox(height: 22),
@@ -586,13 +589,13 @@ class _HomeScreenState extends State<HomeScreen> {
 class _HomeScreenData {
   final List<FamilyMember> members;
   final HomeDashboardData dashboard;
-  final ConjoinedEventSummary? activeEvent;
+  final List<ConjoinedEventSummary> activeEvents;
   final List<TransactionItem> recentFlows;
 
   _HomeScreenData({
     required this.members,
     required this.dashboard,
-    this.activeEvent,
+    required this.activeEvents,
     required this.recentFlows,
   });
 }
