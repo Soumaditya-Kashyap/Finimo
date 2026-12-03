@@ -149,15 +149,20 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
         ? MediaQuery.viewPaddingOf(context).bottom
         : MediaQuery.paddingOf(context).bottom;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final effectiveBottom =
-        bottomInset > 0 ? bottomInset + 16 : systemBottom + 24;
+    final effectiveBottom = bottomInset > 0 ? 16.0 : systemBottom + 24;
+    final maxSheetHeight = MediaQuery.sizeOf(context).height -
+        MediaQuery.paddingOf(context).top -
+        bottomInset -
+        16;
 
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: bottomInset > 0 ? bottomInset : 0,
-      ),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(20, 12, 20, effectiveBottom),
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: maxSheetHeight > 200 ? maxSheetHeight : 200,
+        ),
+        child: Container(
+          padding: EdgeInsets.fromLTRB(20, 12, 20, effectiveBottom),
         decoration: BoxDecoration(
           color: AppColors.of(context).canvasBase,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -390,6 +395,7 @@ class _CreateEventSheetState extends State<CreateEventSheet> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

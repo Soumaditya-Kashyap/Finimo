@@ -7,6 +7,7 @@ class QuickActionGrid extends StatelessWidget {
   final VoidCallback? onIncomeTap;
   final VoidCallback? onEventBillTap;
   final VoidCallback? onPolicyTap;
+  final bool isEventLoading;
 
   const QuickActionGrid({
     super.key,
@@ -14,6 +15,7 @@ class QuickActionGrid extends StatelessWidget {
     this.onIncomeTap,
     this.onEventBillTap,
     this.onPolicyTap,
+    this.isEventLoading = false,
   });
 
   @override
@@ -55,7 +57,8 @@ class QuickActionGrid extends StatelessWidget {
                 icon: Icons.celebration_rounded,
                 iconColor: AppColors.of(context).secondary,
                 iconBgColor: AppColors.of(context).purpleSubtle,
-                onTap: onEventBillTap,
+                isLoading: isEventLoading,
+                onTap: isEventLoading ? null : onEventBillTap,
               ),
             ),
             const SizedBox(width: 10),
@@ -152,6 +155,7 @@ class QuickActionGrid extends StatelessWidget {
     required IconData icon,
     required Color iconColor,
     required Color iconBgColor,
+    bool isLoading = false,
     required VoidCallback? onTap,
   }) {
     return InkWell(
@@ -203,11 +207,20 @@ class QuickActionGrid extends StatelessWidget {
                 color: iconBgColor,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                color: iconColor,
-                size: 19,
-              ),
+              child: isLoading
+                  ? SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: iconColor,
+                      ),
+                    )
+                  : Icon(
+                      icon,
+                      color: iconColor,
+                      size: 19,
+                    ),
             ),
           ],
         ),

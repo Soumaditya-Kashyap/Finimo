@@ -10,7 +10,9 @@ import '../services/family_repository.dart';
 import '../services/home_repository.dart';
 import '../services/transaction_repository.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_typography.dart';
 import '../widgets/active_event_snapshot_card.dart';
+import '../widgets/create_event_sheet.dart';
 import '../widgets/family_orbit_selector.dart';
 import '../widgets/finimo_app_bar.dart';
 import '../widgets/liquidity_hero_card.dart';
@@ -58,6 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
   _HomeScreenData? _lastLoadedData;
   String _selectedFamilyScope = 'Family (All)';
   String? _selectedMemberId;
+  bool _isCheckingEvents = false;
 
   @override
   void initState() {
@@ -244,6 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // 3. Quick Action Grid (Expense, Income, Event Bill, Policy)
                   QuickActionGrid(
+                    isEventLoading: _isCheckingEvents,
                     onExpenseTap: () async {
                       final result = await AddExpenseIncomeScreen.show(
                         context,
@@ -274,22 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         _loadData(selectedMemberId: _selectedMemberId);
                       }
                     },
-                    onEventBillTap: () async {
-                      final result = await AddExpenseIncomeScreen.show(
-                        context,
-                        repository: widget.repository,
-                        familyRepository: _familyRepo,
-                        categoryRepository: _categoryRepo,
-                        transactionRepository: _transactionRepo,
-                        dashboardRepository: _dashboardRepo,
-                        eventRepository: _eventRepo,
-                        initialType: TransactionType.expense,
-                        isEventExpenseOnly: true,
-                      );
-                      if (result == true && mounted) {
-                        _loadData(selectedMemberId: _selectedMemberId);
-                      }
-                    },
+                    onEventBillTap: _handleEventExpenseTap,
                     onPolicyTap: () async {
                       await Navigator.of(context).push(
                         MaterialPageRoute(
@@ -432,6 +421,161 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _handleEventExpenseTap() async {
+    if (_isCheckingEvents) return;
+    setState(() => _isCheckingEvents = true);
+    try {
+      final activeEvents = await _eventRepo.getEvents(status: 'ACTIVE');
+      if (!mounted) return;
+      if (activeEvents.isNotEmpty) {
+        await _openAddEventExpenseSheet();
+      } else {
+        await _showNoActiveEventsSheet();
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Could not check active events. Please try again.'),
+          backgroundColor: AppColors.of(context).dangerCoral,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isCheckingEvents = false);
+    }
+  }
+
+  Future<void> _openAddEventExpenseSheet({String? initialEventId}) async {
+    final result = await AddExpenseIncomeScreen.show(
+      context,
+      repository: widget.repository,
+      familyRepository: _familyRepo,
+      categoryRepository: _categoryRepo,
+      transactionRepository: _transactionRepo,
+      dashboardRepository: _dashboardRepo,
+      eventRepository: _eventRepo,
+      initialType: TransactionType.expense,
+      initialEventId: initialEventId,
+      isEventExpenseOnly: true,
+    );
+    if (result == true && mounted) {
+      _loadData(selectedMemberId: _selectedMemberId);
+    }
+  }
+
+  Future<void> _showNoActiveEventsSheet() {
+    return showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetCtx) {
+        final isDark = Theme.of(sheetCtx).brightness == Brightness.dark;
+        return Container(
+          padding: EdgeInsets.fromLTRB(
+            24,
+            16,
+            24,
+            MediaQuery.paddingOf(sheetCtx).bottom + 24,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.of(sheetCtx).surface01,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            border: Border.all(color: AppColors.of(sheetCtx).ghostBorder),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.of(sheetCtx).ghostBorder,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? AppColors.of(sheetCtx).purpleSubtle
+                      : const Color(0xFFEDE9FE),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.celebration_rounded,
+                  color: isDark
+                      ? AppColors.of(sheetCtx).secondary
+                      : const Color(0xFF7C3AED),
+                  size: 26,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'No Active Events',
+                style: AppTypography.headlineSm(
+                  color: AppColors.of(sheetCtx).textPrimary,
+                  fontWeight: FontWeight.w700,
+                ).copyWith(fontSize: 18),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                "You don't have any active event yet. Create an event budget first to track event expenses.",
+                textAlign: TextAlign.center,
+                style: AppTypography.bodySm(
+                  color: AppColors.of(sheetCtx).textMuted,
+                ).copyWith(fontSize: 13),
+              ),
+              const SizedBox(height: 22),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.of(sheetCtx).pop();
+                    CreateEventSheet.show(
+                      context,
+                      eventRepository: _eventRepo,
+                      onEventCreated: () async {
+                        if (!mounted) return;
+                        _loadData(selectedMemberId: _selectedMemberId);
+                        try {
+                          final updatedEvents =
+                              await _eventRepo.getEvents(status: 'ACTIVE');
+                          if (!mounted) return;
+                          final newEventId = updatedEvents.isNotEmpty
+                              ? updatedEvents.first['id']?.toString()
+                              : null;
+                          await _openAddEventExpenseSheet(
+                            initialEventId: newEventId,
+                          );
+                        } catch (_) {}
+                      },
+                    );
+                  },
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: const Text('Create an Event'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF7C3AED),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    textStyle: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         );
       },
