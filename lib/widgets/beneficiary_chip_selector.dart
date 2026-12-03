@@ -40,7 +40,10 @@ class BeneficiaryChipSelector extends StatelessWidget {
             Text(
               subtitle,
               style: AppTypography.labelSm(
-                color: (activeColor ?? AppColors.of(context).tertiaryFixed),
+                color: (Theme.of(context).brightness == Brightness.light &&
+                        activeColor == AppColors.primaryFixed)
+                    ? const Color(0xFF15803D)
+                    : (activeColor ?? AppColors.of(context).tertiaryFixed),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -113,7 +116,12 @@ class BeneficiaryChipSelector extends StatelessWidget {
               Icon(
                 Icons.group_rounded,
                 size: 16,
-                color: isSelected ? (activeColor ?? AppColors.of(context).tertiaryFixed) : AppColors.of(context).textMuted,
+                color: isSelected
+                    ? ((Theme.of(context).brightness == Brightness.light &&
+                            activeColor == AppColors.primaryFixed)
+                        ? const Color(0xFF15803D)
+                        : (activeColor ?? AppColors.of(context).tertiaryFixed))
+                    : AppColors.of(context).textMuted,
               )
             else
               Container(
@@ -128,7 +136,12 @@ class BeneficiaryChipSelector extends StatelessWidget {
             Text(
               label,
               style: AppTypography.labelMd(
-                color: isSelected ? (activeColor ?? AppColors.of(context).tertiaryFixed) : AppColors.of(context).textMuted,
+                color: isSelected
+                    ? ((Theme.of(context).brightness == Brightness.light &&
+                            activeColor == AppColors.primaryFixed)
+                        ? const Color(0xFF15803D)
+                        : (activeColor ?? AppColors.of(context).tertiaryFixed))
+                    : AppColors.of(context).textMuted,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),

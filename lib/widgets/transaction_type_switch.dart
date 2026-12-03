@@ -51,13 +51,21 @@ class TransactionTypeSegmentedSwitch extends StatelessWidget {
                     Icon(
                       Icons.arrow_outward_rounded,
                       size: 16,
-                      color: isExpense ? AppColors.of(context).canvasBase : AppColors.of(context).textMuted,
+                      color: isExpense
+                          ? (Theme.of(context).brightness == Brightness.light
+                              ? const Color(0xFF0F172A)
+                              : AppColors.of(context).canvasBase)
+                          : AppColors.of(context).textMuted,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       'Expense',
                       style: AppTypography.labelMd(
-                        color: isExpense ? AppColors.of(context).canvasBase : AppColors.of(context).textMuted,
+                        color: isExpense
+                            ? (Theme.of(context).brightness == Brightness.light
+                                ? const Color(0xFF0F172A)
+                                : AppColors.of(context).canvasBase)
+                            : AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -92,13 +100,21 @@ class TransactionTypeSegmentedSwitch extends StatelessWidget {
                     Icon(
                       Icons.south_west_rounded,
                       size: 16,
-                      color: !isExpense ? AppColors.of(context).canvasBase : AppColors.of(context).textMuted,
+                      color: !isExpense
+                          ? (Theme.of(context).brightness == Brightness.light
+                              ? const Color(0xFF0F172A)
+                              : AppColors.of(context).canvasBase)
+                          : AppColors.of(context).textMuted,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       'Income',
                       style: AppTypography.labelMd(
-                        color: !isExpense ? AppColors.of(context).canvasBase : AppColors.of(context).textMuted,
+                        color: !isExpense
+                            ? (Theme.of(context).brightness == Brightness.light
+                                ? const Color(0xFF0F172A)
+                                : AppColors.of(context).canvasBase)
+                            : AppColors.of(context).textMuted,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

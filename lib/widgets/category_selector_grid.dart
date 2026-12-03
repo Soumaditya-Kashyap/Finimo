@@ -104,7 +104,12 @@ class CategorySelectorGrid extends StatelessWidget {
                       Icon(
                         cat.icon,
                         size: 15,
-                        color: isSelected ? (activeColor ?? AppColors.limeText(context)) : cat.iconColor,
+                        color: isSelected
+                            ? ((Theme.of(context).brightness == Brightness.light &&
+                                    activeColor == AppColors.primaryFixed)
+                                ? const Color(0xFF15803D)
+                                : (activeColor ?? AppColors.limeText(context)))
+                            : cat.iconColor,
                       ),
                       const SizedBox(width: 5),
                       Flexible(
@@ -114,7 +119,10 @@ class CategorySelectorGrid extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTypography.labelSm(
                             color: isSelected
-                                ? (activeColor ?? AppColors.limeText(context))
+                                ? ((Theme.of(context).brightness == Brightness.light &&
+                                        activeColor == AppColors.primaryFixed)
+                                    ? const Color(0xFF15803D)
+                                    : (activeColor ?? AppColors.limeText(context)))
                                 : AppColors.of(context).textPrimary,
                             fontWeight: FontWeight.w600,
                           ).copyWith(

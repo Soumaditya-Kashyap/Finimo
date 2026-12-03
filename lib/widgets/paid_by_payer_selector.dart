@@ -74,7 +74,10 @@ class PaidByPayerSelector extends StatelessWidget {
             Text(
               subtitle,
               style: AppTypography.labelSm(
-                color: (activeColor ?? AppColors.limeText(context)),
+                color: (Theme.of(context).brightness == Brightness.light &&
+                        activeColor == AppColors.primaryFixed)
+                    ? const Color(0xFF15803D)
+                    : (activeColor ?? AppColors.limeText(context)),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -214,7 +217,12 @@ class PaidByPayerSelector extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.bodySm(
-                      color: isSelected ? (activeColor ?? AppColors.limeText(context)) : AppColors.of(context).textMuted,
+                      color: isSelected
+                          ? ((Theme.of(context).brightness == Brightness.light &&
+                                  activeColor == AppColors.primaryFixed)
+                              ? const Color(0xFF15803D)
+                              : (activeColor ?? AppColors.limeText(context)))
+                          : AppColors.of(context).textMuted,
                     ).copyWith(
                       fontSize: 11,
                     ),

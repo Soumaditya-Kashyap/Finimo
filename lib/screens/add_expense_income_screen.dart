@@ -676,37 +676,45 @@ class _AddExpenseIncomeScreenState extends State<AddExpenseIncomeScreen> {
                                   ],
                                 ),
                                 child: Center(
-                                  child: _isSubmitting
-                                      ? SizedBox(
-                                          width: 22,
-                                          height: 22,
-                                          child: CircularProgressIndicator(
-                                            color: AppColors.of(context).canvasBase,
-                                            strokeWidth: 2.5,
-                                          ),
-                                        )
-                                      : Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              widget.isEventExpenseOnly
-                                                  ? 'Record Event Expense'
-                                                  : (isExpense
-                                                      ? 'Record Expense'
-                                                      : 'Record Income'),
-                                              style: AppTypography.headlineSm(
-                                                color: AppColors.of(context).canvasBase,
-                                                fontWeight: FontWeight.w700,
+                                  child: Builder(
+                                    builder: (context) {
+                                      final isLight = Theme.of(context).brightness == Brightness.light;
+                                      final ctaFgColor = (isLight && accentColor == AppColors.primaryFixed)
+                                          ? const Color(0xFF0F172A)
+                                          : AppColors.of(context).canvasBase;
+                                      return _isSubmitting
+                                          ? SizedBox(
+                                              width: 22,
+                                              height: 22,
+                                              child: CircularProgressIndicator(
+                                                color: ctaFgColor,
+                                                strokeWidth: 2.5,
                                               ),
-                                            ),
-                                            SizedBox(width: 8),
-                                            Icon(
-                                              Icons.arrow_forward_rounded,
-                                              color: AppColors.of(context).canvasBase,
-                                              size: 20,
-                                            ),
-                                          ],
-                                        ),
+                                            )
+                                          : Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Text(
+                                                  widget.isEventExpenseOnly
+                                                      ? 'Record Event Expense'
+                                                      : (isExpense
+                                                          ? 'Record Expense'
+                                                          : 'Record Income'),
+                                                  style: AppTypography.headlineSm(
+                                                    color: ctaFgColor,
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Icon(
+                                                  Icons.arrow_forward_rounded,
+                                                  color: ctaFgColor,
+                                                  size: 20,
+                                                ),
+                                              ],
+                                            );
+                                    },
+                                  ),
                                 ),
                               ),
                             ),
